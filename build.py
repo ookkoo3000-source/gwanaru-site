@@ -490,11 +490,54 @@ def build_keyword_pages(posts):
 
 
 # ---------------------------------------------------------------- 지역별 페이지 (data/schools.json)
+def seoul_neighborhoods(region, names, source):
+    district = region["sgg"]
+    slug = region["slug"]
+    schools_by_dong = {}
+    for school in region["schools"]:
+        schools_by_dong.setdefault(school["dong"], []).append(school)
+    links = []
+    other_names = []
+    for dong in sorted(names):
+        schools = schools_by_dong.get(dong, [])
+        if not schools:
+            other_names.append(esc(dong))
+            continue
+        path = f"area/{slug}/{dong}/"
+        label = f"{district} {dong}"
+        school_items = []
+        for school in schools:
+            school_items.append(f'<li>{esc(school["name"])} <small>{esc(school["level"])} · {esc(school["type"])}</small></li>')
+        title = f"{label} 중학생·고등학생 과외 | 수학·영어 방문 수업 상담 | {D.SITE_NAME}"
+        desc = f'{label}에서 1:1 방문·화상 과외를 찾는 가정을 위한 안내. {schools[0]["name"]} 등 동네 학교 목록, 중등 수학과 고등 영어 내신 수업, 방문 일정 상담을 확인하세요.'
+        nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
+        body = f"""{nav}
+<h1>{esc(label)} 중학생·고등학생 과외</h1>
+<p class="lead">{esc(dong)}에서 수학이나 영어 방문과외를 찾으시면 과외나루에 다니는 학교, 학년, 희망 요일을 알려 주세요. 상담을 통해 해당 시간에 방문할 수 있는 선생님을 확인합니다.</p>
+<h2>{esc(dong)}에 있는 중·고등학교</h2>
+<ul class="schools">{"".join(school_items)}</ul>
+<p class="note">학교 소재지는 {esc(source["name"])} {esc(source["date"])} 기준입니다. 다른 동에 있는 학교에 다녀도 재학 중인 학교 기준으로 상담합니다.</p>
+<h2>아이에게 맞는 수업 알아보기</h2>
+<ul class="plain"><li><a href="../../../middle-math/">중학생 수학 과외</a> 상담에는 최근 틀린 문제와 풀이를 준비해 주세요. 계산 실수인지, 식을 세우는 과정에서 막혔는지 함께 살펴봅니다.</li>
+<li><a href="../../../high-english/">고등학생 영어 내신 과외</a>는 학교 교과서와 시험 범위에 맞춰 상담합니다. 시험에 들어가는 부교재나 모의고사 지문이 있다면 함께 알려 주세요.</li>
+<li><a href="../../../middle-english/">중등 영어</a> · <a href="../../../high-math/">고등 수학</a> · <a href="../../../cost/">수업료 안내</a></li></ul>
+<p><a class="btn btn--primary" href="../../../contact/">방문 가능 시간과 무료 체험 문의</a></p>"""
+        full = f'<div class="page container"><article class="page__main">{body}</article></div>'
+        write(path + "index.html", head(title, desc, path, depth=3) + full + foot(3))
+        pages.append((path, lastmod_for(path, body), "0.6"))
+        links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 과외</a> · 중·고등학교 {len(schools)}곳</li>')
+    directory = f'<h2>{esc(district)} 동별 과외 상담</h2><ul class="schools">{"".join(links)}</ul>'
+    if other_names:
+        directory += f'<p>{" · ".join(other_names)}에 거주하는 학생도 <a href="../../contact/">방문 가능 여부를 문의</a>할 수 있습니다. 다니는 학교와 희망 요일을 알려 주세요.</p>'
+    return directory
+
+
 def build_area(posts):
     import shutil
     if (OUT / "area").exists(): shutil.rmtree(OUT / "area")   # 지역 구분이 바뀌면 옛 페이지가 남지 않게
     S = json.loads(read("data/schools.json")); regs = S["regions"]; src = S["source"]
     Q = lambda x: urllib.parse.quote(x, safe="/-_.")   # 한글 슬러그 링크는 퍼센트 인코딩
+    seoul_dongs = json.loads(read("data/seoul_dongs.json"))["districts"]
     by_sido = {}
     for r in regs: by_sido.setdefault((r["sido"], r["sido_short"]), []).append(r)
     subj_links = "".join(f'<li><a href="../../{gk}-{sk}/">{g["name"]} {s["name"]} 과외</a></li>' for gk, g in D.GRADES.items() if gk != "elementary" for sk, s in D.SUBJECTS.items() if sk in ("math", "english", "korean"))
@@ -512,6 +555,7 @@ def build_area(posts):
                 if not items: return f"<p class=\"muted\">{level} 없음</p>"
                 return '<ul class="schools">' + "".join(f'<li>{esc(x["name"])}{" <small>분교</small>" if x["branch"] else ""}<small>{esc(x["type"])}{(" · " + esc(x["dong"])) if x["dong"] else ""}</small></li>' for x in items) + "</ul>"
             dongs = " · ".join(r["dongs"]) if r["dongs"] else ""
+            neighborhood_guide = seoul_neighborhoods(r, seoul_dongs[r["sgg"]], src) if short == "서울" else ""
             others = sorted((o for o in lst if o is not r), key=lambda o: (o["city"] != r["city"], o["sgg"]))   # 같은 시의 다른 구 먼저
             siblings = [(f'{(o["city"] + " " + o["gu"]) if o["gu"] else o["sgg"]} 과외', f'area/{Q(o["slug"])}/') for o in others][:10]
             # 지역 고유 내용 ① 학교 구성(나이스 데이터) — 설립·남녀공학·고교 유형
@@ -550,6 +594,7 @@ def build_area(posts):
 </ul>
 <p>무료 체험에서는 선생님의 설명 방식과 아이가 질문하기 편한지 확인할 수 있습니다. 수업료는 학년·과목·수업 시간과 희망 조건을 확인한 뒤 안내합니다. <a href="../../cost/">수업료 상담 안내</a></p>
 {consult}
+{neighborhood_guide}
 <h2>{esc(short_name)} 중학교 {r["mid"]}곳</h2>
 {school_list("중학교")}
 <h2>{esc(short_name)} 고등학교 {r["high"]}곳</h2>
