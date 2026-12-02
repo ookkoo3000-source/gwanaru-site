@@ -884,7 +884,78 @@ def gangbuk_neighborhoods(region, names, source):
         links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 중등·고등 과외</a> · 수학·영어·국어·과학</li>')
     return f'<h2>{esc(district)} 동별 과외 상담</h2><ul class="schools">{"".join(links)}</ul>'
 
+def dobong_neighborhoods(region, names, source):
+    """도봉구 전용: 학교 소재지와 거주지를 구분하는 동별 상담 안내."""
+    district, slug = region["sgg"], region["slug"]
+    local = {
+        "쌍문동": ("쌍문동", "백운중·선덕중·신도봉중·정의여중·효문중 등 실제 재학 학교의 시험 범위와 서술형 채점 자료를 확인하세요. 고등학생은 일반 교과와 특성화 과목의 이수 내용을 구분해 상담하세요."),
+        "방학동": ("방학동", "방학중·신방학중·창동중 및 서울문화고 등 자료에 등록된 학교를 참고하되 실제 재학 학교의 교과서와 수행평가 일정을 확인하세요. 영어는 본문 암기와 변형 문장 적용을 구분해 점검하세요."),
+        "창동": ("창동", "노곡중·창북중·창일중·서울외고·자운고·창동고 등 학교 자료가 등록되어 있습니다. 국어는 실제 시험 지문과 서술형 감점 근거를, 영어는 이수 과목과 교재를 함께 준비하세요."),
+        "도봉동": ("도봉동", "도봉중·북서울중·누원고 등 실제 학교명을 확인하세요. 과학은 학교별 이수 과목과 실험 자료, 그래프 해석의 취약점을 구분하고 통학 시간에 맞는 방문 또는 화상 일정을 상담하세요."),
+    }
+    grade_notes = {
+        ("middle", "math"): ["정수·유리수 계산과 문자식의 풀이 근거", "연립방정식·일차함수에서 조건을 식과 그래프로 표현하기", "제곱근·이차방정식의 오답을 다시 풀어 고등 과정 준비하기"],
+        ("middle", "english"): ["기초 어휘와 문장 성분을 구별하고 짧은 문장 만들기", "교과서 본문을 읽고 문법을 변형 문장에 적용하기", "긴 문장의 주절과 수식어를 구분하고 서술형 답안 작성하기"],
+        ("middle", "korean"): ["문단 요약과 중심 내용", "인물·갈등·설명문 구조", "작품 해석과 문법 서술형"],
+        ("middle", "science"): ["관찰 기록에서 사실과 해석 구별하기", "실험의 독립·통제 조건과 결과 비교하기", "그래프 축·단위와 개념을 연결해 통합과학 준비하기"],
+        ("high", "math"): ["공통수학의 식 변형과 개념", "실제 선택 과목의 공식 적용과 서술형", "응시 체제에 맞는 기출 오답과 시간 배분"],
+        ("high", "english"): ["교과서와 모의고사 문장 구조", "부교재·어법·내신 서술형", "수능 독해 취약 유형과 풀이 순서"],
+        ("high", "korean"): ["공통국어의 문학·독서·문법", "선택 과목별 작품 비교와 정보 관계", "응시 과목에 맞는 기출 지문과 오답 근거"],
+        ("high", "science"): ["통합과학의 개념 연결과 탐구", "선택 과목의 계산·모형·실험 자료", "실제 응시 체제에 맞춘 자료 해석과 문제 풀이"],
+    }
+    if set(names) != set(local):
+        raise ValueError("도봉구 동 목록 변경: 검토 필요")
+    links = []
+    for dong in sorted(names):
+        schools = [s for s in region["schools"] if s["dong"] == dong]
+        alias, guidance = local[dong]
+        path = f"area/{slug}/{dong}/"
+        label = f"서울 {district} {dong}"
+        title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
+        desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
+        nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
+        school_html = ('<ul class="schools">' + ''.join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
+        sections = []
+        for gk, grade in (("middle", "중"), ("high", "고")):
+            g = D.GRADES[gk]
+            sections.append(f'<h2>{esc(dong)} {esc(g["full"])} 과외 안내 ({esc(g["range"])})</h2>')
+            for sk in ("math", "english", "korean", "science"):
+                subject = D.SUBJECTS[sk]["name"]
+                notes = ''.join(f'<li>{grade}{i}: {esc(n)}</li>' for i, n in enumerate(grade_notes[gk, sk], 1))
+                sections.append(f'<h3 id="{gk}-{sk}">{esc(dong)} {esc(g["name"])} {esc(subject)}과외</h3><p>현재 학교 진도와 학생 수준에 따라 아래 항목을 상담에서 점검할 수 있습니다. 실제 수업 범위는 학생마다 다릅니다.</p><ul>{notes}</ul><p><a href="../../../{gk}-{sk}/">{esc(g["name"])} {esc(subject)} 과외 수업 안내</a></p>')
+        faq = [
+            (f"{dong} 방문과외가 가능한가요?", "학년·과목·희망 시간에 맞는 방문 선생님이 있는지 상담에서 확인합니다. 화상과외도 상담할 수 있습니다."),
+            ("다른 동의 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 재학 학교를 구분하여 실제 교과서와 시험 범위를 확인합니다."),
+            ("수업료와 무료 체험은 어떻게 확인하나요?", D.PRICE_NOTE + " 상담에서 체험 일정과 조건을 확인할 수 있습니다."),
+            ("기초가 부족한 학생도 상담할 수 있나요?", "최근 오답과 막히는 단원을 알려 주세요. 이전 학년 복습이 필요한지 먼저 확인하는 것이 좋습니다."),
+            ("선생님을 선택할 때 무엇을 확인하나요?", "과목 지도 범위, 설명 방식, 과제 및 오답 관리와 학부모 소통 가능 여부를 상담에서 확인하세요."),
+            ("상담할 때 무엇을 준비하나요?", "재학 학교, 학년, 희망 과목, 최근 시험 결과와 가능한 시간을 준비해 주세요."),
+        ]
+        alias_html = ""
+        body = f"""{nav}
+<h1>{esc(label)} 중학생·고등학생 수학·영어·국어·과학 과외</h1>
+<p class="lead">과외나루는 {esc(dong)} 거주 중1~중3, 고1~고3 학생의 1:1 과외를 상담합니다. 필요한 과목과 재학 학교, 희망 시간을 알려 주세요. 방문 가능 여부는 상담에서 확인하며 화상과외도 안내합니다.</p>
+{alias_html}
+<h2>{esc(dong)} 소재 중·고등학교와 학습 상담</h2>
+{school_html}
+<p class="note">학교 소재지는 {esc(source["name"])} {esc(source["date"])} 기준입니다. 과외나루는 학교와 공식 관계가 없습니다.</p>
+<p>{esc(guidance)}</p>
+{"".join(sections)}
+<h2>학생 수준별 학습 계획</h2><ul><li>기초 보완: 이전 단원의 오답 원인과 기본 개념을 먼저 확인합니다.</li><li>내신 대비: 학교 시험 범위, 서술형과 반복 오답을 중심으로 목표를 정합니다.</li><li>심화 학습: 낯선 조건의 문제와 풀이 근거, 시간 배분을 점검합니다.</li></ul>
+<h2>선생님 연결 및 상담 절차</h2><p>학교·학년·과목·희망 시간과 방문 또는 화상 조건을 전달하고, 가능한 수업과 선생님의 지도 범위 및 소통 방식을 확인하세요. 무료 체험 일정과 구체적인 수업료는 상담에서 확인합니다.</p>
+<p><a href="../../../visit/">방문과외</a> · <a href="../../../online/">화상과외</a> · <a href="../../../cost/">수업료 안내</a></p>
+<h2>{esc(dong)} 과외 자주 묻는 질문</h2>{faq_html(faq)}
+<p><a class="btn btn--primary" href="../../../contact/">방문 가능 시간과 무료 체험 문의</a></p><p><a href="../">도봉구 전체 동별 과외 안내</a></p>"""
+        ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": D.SITE_URL + "/" + urllib.parse.quote(path, safe="/-_."), "inLanguage": "ko", "publisher": {"@type": "Organization", "name": D.SITE_NAME, "url": D.SITE_URL + "/"}}
+        full = f'<div class="page container"><article class="page__main">{body}</article></div>'
+        write(path + "index.html", head(title, desc, path, depth=3, jsonld=ld) + full + foot(3))
+        pages.append((path, lastmod_for(path, body), "0.6"))
+        links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 중등·고등 과외</a> · 수학·영어·국어·과학</li>')
+    return f'<h2>{esc(district)} 동별 과외 상담</h2><ul class="schools">{"".join(links)}</ul>'
+
 def seoul_neighborhoods(region, names, source):
+    if region["slug"] == "서울-도봉구":
+        return dobong_neighborhoods(region, names, source)
     if region["slug"] == "서울-강북구":
         return gangbuk_neighborhoods(region, names, source)
     if region["slug"] == "서울-중랑구":
@@ -1042,6 +1113,14 @@ def build_area(posts):
                 body = body.replace(subj_links, subj_links + extra_subjects, 1)
                 body = body.replace("<h2>과목별 수업 안내</h2>", '<h2>중학생 국어·과학과 고등학생 국어·과학 상담</h2><p>중학생은 지문 근거와 서술형, 실험 조건과 그래프 해석을 점검합니다. 고등학생은 실제 이수 과목과 학교 시험 범위, 응시 체제에 맞춰 상담합니다.</p><h2>과목별 수업 안내</h2>', 1)
             if r["slug"] == "서울-강북구":
+                title = f"{region_name} 중등·고등 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
+                desc = f"{region_name} 4개 동 중학생·고등학생 1:1 수학·영어·국어·과학 과외 상담. 방문 가능 여부, 화상과외, 무료 체험과 수업료 안내."
+                body = body.replace(f"<h1>{esc(region_name)} 중·고등 수학·영어 과외</h1>", f"<h1>{esc(region_name)} 중·고등 수학·영어·국어·과학 과외</h1>", 1)
+                body = body.replace(f"{esc(region_name)} 중·고등학생의 1:1 수학·영어 과외를 상담합니다.", f"{esc(region_name)} 중·고등학생의 1:1 수학·영어·국어·과학 과외를 상담합니다.", 1)
+                extra_subjects = "".join(f'<li><a href="../../{gk}-{sk}/">{D.GRADES[gk]["name"]} {D.SUBJECTS[sk]["name"]} 과외</a></li>' for gk in ("middle", "high") for sk in ("science",))
+                body = body.replace(subj_links, subj_links + extra_subjects, 1)
+                body = body.replace("<h2>과목별 수업 안내</h2>", '<h2>중학생 국어·과학과 고등학생 국어·과학 상담</h2><p>중학생은 지문 근거와 서술형, 실험 조건과 그래프 해석을 점검합니다. 고등학생은 실제 이수 과목과 학교 시험 범위, 응시 체제에 맞춰 상담합니다.</p><h2>과목별 수업 안내</h2>', 1)
+            if r["slug"] == "서울-도봉구":
                 title = f"{region_name} 중등·고등 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
                 desc = f"{region_name} 4개 동 중학생·고등학생 1:1 수학·영어·국어·과학 과외 상담. 방문 가능 여부, 화상과외, 무료 체험과 수업료 안내."
                 body = body.replace(f"<h1>{esc(region_name)} 중·고등 수학·영어 과외</h1>", f"<h1>{esc(region_name)} 중·고등 수학·영어·국어·과학 과외</h1>", 1)
