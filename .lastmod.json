@@ -1197,43 +1197,75 @@
 },
 "area/서울-성동구/": {
 "date": "2026-12-02",
-"hash": "2dcc1a69d5b0d055a6f619adb46360d821358c07"
+"hash": "ae445622acf0b34b714d458cb27ec9af2fe7479e"
 },
 "area/서울-성동구/금호동1가/": {
-"date": "2026-12-01",
-"hash": "c70ccda0e07daeac2b98de884cf3e4bdf7c240c0"
+"date": "2026-12-02",
+"hash": "211075a03daa4e0216b5686ee145a4a91c0aee10"
+},
+"area/서울-성동구/금호동2가/": {
+"date": "2026-12-02",
+"hash": "a4b6fc46471c4544ce8136fb056e4dc674e2373b"
+},
+"area/서울-성동구/금호동3가/": {
+"date": "2026-12-02",
+"hash": "807ecfb601b27c06393163d2573c3f5c64f99a9d"
+},
+"area/서울-성동구/금호동4가/": {
+"date": "2026-12-02",
+"hash": "cea3585cef6a96d6abcf77364125d6aa27931d3b"
+},
+"area/서울-성동구/도선동/": {
+"date": "2026-12-02",
+"hash": "dfabff7a673a2e31facbc754551e88c9eceed268"
 },
 "area/서울-성동구/마장동/": {
-"date": "2026-12-01",
-"hash": "65faba4ff278fc3641cb2ca79de3c9c04c699ae3"
+"date": "2026-12-02",
+"hash": "49cd5c6ab80ec25098ed634915380da0d9d226cb"
 },
 "area/서울-성동구/사근동/": {
-"date": "2026-12-01",
-"hash": "94212051e034f61ec2dfb98074aa2037c95a9d61"
+"date": "2026-12-02",
+"hash": "e7c6b6781ee7910c2017e46d6fc546cbb5186361"
+},
+"area/서울-성동구/상왕십리동/": {
+"date": "2026-12-02",
+"hash": "1bbb832d4acc14209014dd07ab5c4c1a62390453"
 },
 "area/서울-성동구/성수동1가/": {
-"date": "2026-12-01",
-"hash": "d0595cc1b5c4d674de1cff80c93b42fbe8690555"
+"date": "2026-12-02",
+"hash": "3bb83d81b7ee1f451fc4e167953e23067f2af8ed"
 },
 "area/서울-성동구/성수동2가/": {
-"date": "2026-12-01",
-"hash": "9c4e123350d5abc7c7aeaf8a9d6bf190a6ad8ec6"
+"date": "2026-12-02",
+"hash": "8cd3a693c4d02a39bf376b0d8b37dda0703c3f6c"
+},
+"area/서울-성동구/송정동/": {
+"date": "2026-12-02",
+"hash": "12253e26c8524dacb1d0830654988e8fe5190e24"
 },
 "area/서울-성동구/옥수동/": {
-"date": "2026-12-01",
-"hash": "c98b8ec8b8a9abc515250afd1166ebe14ce6e9d5"
+"date": "2026-12-02",
+"hash": "29d37ad6026a0e6d172bdbfcd5b2db4865429404"
+},
+"area/서울-성동구/용답동/": {
+"date": "2026-12-02",
+"hash": "30f11d0a4e3669fbb85a743ac666dc2673b30ef6"
 },
 "area/서울-성동구/응봉동/": {
-"date": "2026-12-01",
-"hash": "bf5bba545e9bef21ceb2abc2a89b0b959938ddf8"
+"date": "2026-12-02",
+"hash": "045cb28545cebb48f47ec75455fe8494eb6fec02"
 },
 "area/서울-성동구/하왕십리동/": {
-"date": "2026-12-01",
-"hash": "cf8c4dcbe8d110c233ef2fa5b6304c20b0c94cf0"
+"date": "2026-12-02",
+"hash": "fc79db2823a596aa036071f5e7a3d8994dc6568c"
 },
 "area/서울-성동구/행당동/": {
-"date": "2026-12-01",
-"hash": "83670f3e39bf3f8a71870545dc166437aae2659f"
+"date": "2026-12-02",
+"hash": "2f7f5ece991e300eeb2467defeff3b537dd50210"
+},
+"area/서울-성동구/홍익동/": {
+"date": "2026-12-02",
+"hash": "3c072395f8cd0f071086f258a12ac800327166cd"
 },
 "area/서울-성북구/": {
 "date": "2026-12-01",
