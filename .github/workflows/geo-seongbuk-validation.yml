@@ -69,7 +69,7 @@ jobs:
           assert before.keys()==after.keys()
           permitted={ 'https://edumegong.co.kr/'+quote(p,safe='/-_.') for p in allowed }
           assert {k for k in before if before[k]!=after[k]} <= permitted
-          assert sum('/blog/' in k and not k.endswith('/blog/') for k in after)==161
+          assert {k: v for k, v in before.items() if '/blog/' in k} == {k: v for k, v in after.items() if '/blog/' in k}
           for name in school_dongs:
               assert 'https://edumegong.co.kr/'+quote(f'area/서울-성북구/{name}/',safe='/-_.') in after
           print(f'PASS: {len(after)} sitemap URLs, 14 detail pages, 39 legal dong names, 8 topics per detail, FAQ, canonical; other area and blog files unchanged')
