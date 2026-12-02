@@ -1,0 +1,65 @@
+name: Dobong GEO scoped validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  validate:
+    if: github.head_ref == 'geo/dobong-phase1-20261202' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Build and verify Dobong scope
+        run: |
+          python -m py_compile build.py
+          python build.py
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          dongs = ['쌍문동','방학동','창동','도봉동']
+          root = Path('area/서울-도봉구')
+          expected = {str(root / n / 'index.html') for n in dongs} | {str(root / 'index.html')}
+          for path in expected:
+              p = Path(path)
+              assert p.is_file(), f"Missing: {path}"
+              html = p.read_text(encoding='utf-8')
+              assert 'contact/' in html, path
+              assert '과외나루' in html, path
+              assert '국어' in html and '과학' in html, path
+              assert 'canonical' in html, path
+          for name in dongs:
+              s = (root / name / 'index.html').read_text(encoding='utf-8')
+              for grade in ['중1','중2','중3','고1','고2','고3']:
+                  assert s.count(grade + ':') == 4, (name,grade)
+              assert s.count('<details class="qa">') == 6, name
+          tracked = set(subprocess.check_output(['git','-c','core.quotepath=false','diff','--name-only','--','area'],text=True).splitlines())
+          untracked = set(subprocess.check_output(['git','-c','core.quotepath=false','ls-files','--others','--exclude-standard','--','area'],text=True).splitlines())
+          assert tracked | untracked <= expected, sorted((tracked|untracked)-expected)
+          old=json.loads(subprocess.check_output(['git','show','HEAD:.lastmod.json'],text=True))
+          new=json.loads(Path('.lastmod.json').read_text(encoding='utf-8'))
+          changed={k for k in old.keys() | new.keys() if old.get(k)!=new.get(k)}
+          allowed={f'area/서울-도봉구/{n}/' for n in dongs} | {'area/서울-도봉구/'}
+          assert changed <= allowed, sorted(changed-allowed)
+          sitemap=Path('sitemap.xml').read_text(encoding='utf-8')
+          for name in dongs:
+              from urllib.parse import quote
+              assert quote(f'area/서울-도봉구/{name}/',safe='/-_.') in sitemap
+          print('PASS: Dobong 4 dong pages, 8 topics each, FAQ, canonical, sitemap; other areas unchanged')
+          PY
+      - name: Commit validated Dobong generated pages to PR branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- area/서울-도봉구 sitemap.xml .lastmod.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate verified Dobong district pages"
+            git push origin HEAD:refs/heads/geo/dobong-phase1-20261202
+          fi
