@@ -1,0 +1,56 @@
+name: GEO pilot validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  validate:
+    if: github.head_ref == 'geo/dongdaemun-phase2-sinseol'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install markdown pyyaml
+      - name: Compile and build
+        run: |
+          python -m py_compile build.py
+          python build.py
+      - name: Validate generated area pages
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          names = ['신설동','용두동','제기동','전농동','답십리동','장안동','청량리동','회기동','휘경동','이문동']
+          expected = {str(Path('area/서울-동대문구') / name / 'index.html') for name in names}
+          for path in sorted(expected):
+              s = Path(path).read_text(encoding='utf-8')
+              for g in ['중1','중2','중3','고1','고2','고3']:
+                  assert s.count(g + ':') == 4, (path, g)
+              assert s.count('<details class="qa">') == 6, path
+              assert '../../../contact/' in s, path
+          changed = set(subprocess.check_output(['git','-c','core.quotepath=false','diff','--name-only','--','area'],text=True).splitlines())
+          assert changed == expected, (changed - expected, expected - changed)
+          print('PASS: all ten district pages; 240 grade entries and 60 FAQ; no other tracked area HTML changes')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dongdaemun-geo-preview
+          path: |
+            area/서울-동대문구/
+            sitemap.xml
+            .lastmod.json
+          include-hidden-files: true
+      - name: Save validated static pages to isolated branch
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- area/서울-동대문구/신설동/index.html area/서울-동대문구/용두동/index.html area/서울-동대문구/제기동/index.html area/서울-동대문구/전농동/index.html area/서울-동대문구/답십리동/index.html area/서울-동대문구/장안동/index.html area/서울-동대문구/청량리동/index.html area/서울-동대문구/회기동/index.html area/서울-동대문구/휘경동/index.html area/서울-동대문구/이문동/index.html sitemap.xml .lastmod.json
+          git diff --cached --check
+          git commit -m "Save validated Dongdaemun phase 2 static pages"
+          git push origin HEAD:refs/heads/geo/dongdaemun-phase2-sinseol
