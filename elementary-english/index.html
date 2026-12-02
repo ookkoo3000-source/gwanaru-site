@@ -109,8 +109,10 @@
       <input type="text" class="q-field" id="q-name" name="아이 이름" autocomplete="off" placeholder="예: 김민준" maxlength="20" required>
       <label class="q-lbl" for="q-phone">부모님 연락처 <b>*</b></label>
       <input type="tel" id="q-phone" name="부모님 연락처" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
-      <label class="q-lbl" for="q-address">자택 주소 <b>*</b> <small>(시·구·동과 아파트·건물명까지)</small></label>
-      <input type="text" class="q-field" id="q-address" name="자택 주소" autocomplete="street-address" placeholder="예: 서울 양천구 목동 OO아파트 101동" maxlength="120" required>
+      <label class="q-lbl" for="q-address">자택 주소 <b>*</b> <small>(시·구·동 + 도로명 또는 아파트·건물명)</small></label>
+      <input type="text" class="q-field" id="q-address" name="자택 주소" autocomplete="street-address" placeholder="예: 서울 양천구 목동 목동서로 OO아파트" maxlength="120" required>
+      <label class="q-lbl" for="q-address2">상세 주소 <b>*</b> <small>(동·호수, 층 등)</small></label>
+      <input type="text" class="q-field" id="q-address2" name="상세 주소" autocomplete="address-line2" placeholder="예: 101동 1203호" maxlength="60" required>
       <label class="q-agree"><input type="checkbox" name="개인정보동의" value="동의" required> <span>개인정보 수집·이용에 동의합니다. <b>*</b> <small>수집 항목: 아이 이름, 부모님 연락처, 자택 주소, 학년, 과목, 수업 방식 · 목적: 과외 상담 연락과 선생님 배정</small></span></label>
       <p class="q-error" role="alert" hidden></p>
       <button type="submit" class="q-submit">무료 체험 수업 신청하기</button>

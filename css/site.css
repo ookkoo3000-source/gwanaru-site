@@ -170,6 +170,7 @@ small { font-size: .85em; }
 .apply-sec__text p { margin-bottom: 14px; }
 .apply { display: grid; gap: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
 .apply__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.apply__grid--addr { grid-template-columns: 1.6fr 1fr; margin-top: 16px; }
 .field-wrap { display: grid; gap: 7px; }
 .field-wrap label, .field-wrap legend { font-weight: 700; font-size: 15px; color: var(--navy); }
 .field-wrap b { color: var(--error); font-weight: 700; }
@@ -374,7 +375,7 @@ body.q-open { overflow: hidden; }
   .cta .btn { flex: 1 1 100%; }
   .steps { grid-template-columns: 1fr; gap: 22px; }
   .apply { padding: 20px 16px; }
-  .apply__grid { grid-template-columns: 1fr; }
+  .apply__grid, .apply__grid--addr { grid-template-columns: 1fr; }
   .cta-box { padding: 24px 20px; }
   .page { padding-top: 24px; }
   .page__main h2 { font-size: 21px; }
