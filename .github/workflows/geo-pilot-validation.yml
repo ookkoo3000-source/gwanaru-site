@@ -1,11 +1,12 @@
 name: GEO pilot validation
 on:
-  push:
-    branches: [geo/dongdaemun-phase2-sinseol]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   validate:
+    if: github.head_ref == 'geo/dongdaemun-phase2-sinseol'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
