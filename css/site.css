@@ -326,8 +326,8 @@ textarea.field { min-height: 92px; resize: vertical; }
 .q-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .q-chips button { border: 1.5px solid var(--line-strong); background: #fff; color: var(--navy); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
 .q-chips button.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
-.quick input[type=tel] { width: 100%; background: #fff; border: 1.5px solid var(--line-strong); border-radius: 10px; font: inherit; font-size: 16px; padding: 12px 13px; }
-.quick input[type=tel]:focus { outline: none; border-color: var(--teal); }
+.quick input[type=tel], .quick .q-field { width: 100%; background: #fff; border: 1.5px solid var(--line-strong); border-radius: 10px; font: inherit; font-size: 16px; padding: 12px 13px; }
+.quick input[type=tel]:focus, .quick .q-field:focus { outline: none; border-color: var(--teal); }
 .quick input[aria-invalid="true"] { border-color: var(--error); }
 .q-agree { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 14.5px; line-height: 1.5; }
 .q-agree input { margin-top: 4px; }

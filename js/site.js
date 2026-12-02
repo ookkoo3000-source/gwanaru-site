@@ -40,8 +40,9 @@ document.addEventListener('click', (e) => {
   const err = document.getElementById('apply-error');
   const done = document.getElementById('apply-done');
   const submit = document.getElementById('apply-submit');
+  const name = document.getElementById('f-name');
   const phone = document.getElementById('f-phone');
-  const region = document.getElementById('f-region');
+  const address = document.getElementById('f-address');
   let sending = false;
 
   const showError = (msg, el) => {
@@ -51,27 +52,20 @@ document.addEventListener('click', (e) => {
   };
   form.querySelectorAll('.field').forEach((el) => el.addEventListener('input', () => el.removeAttribute('aria-invalid')));
 
-  // 방문을 고르면 지역을 필수로
-  form.querySelectorAll('input[name="방식"]').forEach((r) => r.addEventListener('change', () => {
-    const visit = form.querySelector('input[name="방식"]:checked')?.value === '방문';
-    region.required = visit;
-    const lab = form.querySelector('label[for="f-region"]');
-    if (lab) lab.innerHTML = visit ? '지역 <b>*</b> <small>(방문 희망 시 시·구·동까지)</small>' : '지역 <small>(방문 희망 시 시·구·동까지)</small>';
-  }));
-
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
     err.hidden = true;
     if (form.querySelector('input[name="_honey"]').value) return; // 봇
+    if (name.value.trim().length < 2) return showError('아이 이름을 입력해 주세요.', name);
     const digits = phone.value.replace(/\D/g, '');
-    if (digits.length < 9 || digits.length > 11) return showError('연락처를 숫자 9~11자리로 입력해 주세요.', phone);
+    if (digits.length < 9 || digits.length > 11) return showError('부모님 연락처를 숫자 9~11자리로 입력해 주세요.', phone);
     const grade = document.getElementById('f-grade');
     if (!grade.value) return showError('학년을 선택해 주세요.', grade);
     if (!form.querySelector('input[name="과목"]:checked')) return showError('희망 과목을 하나 이상 선택해 주세요.', form.querySelector('input[name="과목"]'));
     const mode = form.querySelector('input[name="방식"]:checked');
     if (!mode) return showError('수업 방식을 선택해 주세요.', form.querySelector('input[name="방식"]'));
-    if (mode.value === '방문' && !region.value.trim()) return showError('방문 희망 시 지역을 입력해 주세요.', region);
+    if (address.value.trim().length < 5) return showError('자택 주소를 시·구·동과 아파트·건물명까지 입력해 주세요.', address);
     const agree = form.querySelector('input[name="개인정보동의"]');
     if (!agree.checked) return showError('개인정보 수집·이용에 동의해 주세요.', agree);
 
@@ -87,7 +81,7 @@ document.addEventListener('click', (e) => {
       if (k === '_honey') continue;
       data[k] = data[k] ? data[k] + ', ' + v : v;
     }
-    data['연락처'] = digits.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
+    data['부모님 연락처'] = digits.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
     data['접수시각'] = new Date().toLocaleString('ko-KR');
 
     sending = true; submit.disabled = true; const label = submit.textContent; submit.textContent = '보내는 중…';
@@ -107,14 +101,16 @@ document.addEventListener('click', (e) => {
 })();
 
 // 4. 빠른 상담 신청 팝업: 들어오면 세션당 1회 자동으로 열림(신청서 페이지 제외), 왼쪽 아래 버튼으로 다시 열기.
-//    과목 → 학년·방식·연락처 → 전송(메인 신청서와 같은 FormSubmit AJAX, 성공 응답일 때만 완료 화면).
+//    과목 → 학년·방식·아이 이름·부모님 연락처·자택 주소 → 전송(메인 신청서와 같은 FormSubmit AJAX, 성공 응답일 때만 완료 화면).
 (() => {
   const modal = document.getElementById('qModal');
   if (!modal) return;
   const box = modal.querySelector('.quick');
   const steps = { s1: box.querySelector('.q-s1'), s2: box.querySelector('.q-s2'), s3: box.querySelector('.q-s3') };
   const err = box.querySelector('.q-error');
+  const name = box.querySelector('#q-name');
   const phone = box.querySelector('#q-phone');
+  const address = box.querySelector('#q-address');
   let lastFocus = null, sending = false;
   const show = (k) => { Object.values(steps).forEach((s) => s.classList.remove('on')); steps[k].classList.add('on'); };
   const open = () => {
@@ -156,21 +152,23 @@ document.addEventListener('click', (e) => {
   chips('.q-grades', '.q-in-grade'); chips('.q-modes', '.q-in-mode');
 
   const showError = (msg, el) => { err.textContent = msg; err.hidden = false; if (el) { el.setAttribute && el.setAttribute('aria-invalid', 'true'); el.focus(); } };
-  phone.addEventListener('input', () => phone.removeAttribute('aria-invalid'));
+  [name, phone, address].forEach((el) => el.addEventListener('input', () => el.removeAttribute('aria-invalid')));
   box.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
     err.hidden = true;
     if (box.querySelector('input[name="_honey"]').value) return;
     if (!box.querySelector('.q-in-grade').value) return showError('학년을 선택해 주세요.', box.querySelector('.q-grades button'));
+    if (name.value.trim().length < 2) return showError('아이 이름을 입력해 주세요.', name);
     const digits = phone.value.replace(/\D/g, '');
-    if (digits.length < 9 || digits.length > 11) return showError('연락처를 숫자 9~11자리로 입력해 주세요.', phone);
+    if (digits.length < 9 || digits.length > 11) return showError('부모님 연락처를 숫자 9~11자리로 입력해 주세요.', phone);
+    if (address.value.trim().length < 5) return showError('자택 주소를 시·구·동과 아파트·건물명까지 입력해 주세요.', address);
     const agree = box.querySelector('input[name="개인정보동의"]');
     if (!agree.checked) return showError('개인정보 수집·이용에 동의해 주세요.', agree);
     const data = {};
     for (const [k, v] of new FormData(box).entries()) { if (k !== '_honey') data[k] = v; }
     if (!data['방식']) data['방식'] = '상담 후 결정';
-    data['연락처'] = digits.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
+    data['부모님 연락처'] = digits.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
     data['신청 페이지'] = location.href;
     try { data['처음 들어온 페이지'] = sessionStorage.getItem('landing') || location.href; data['유입 경로'] = sessionStorage.getItem('referrer') || '(확인 안 됨)'; } catch (_) {}
     data['접수시각'] = new Date().toLocaleString('ko-KR');

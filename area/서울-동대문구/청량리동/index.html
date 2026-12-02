@@ -97,9 +97,13 @@
       <div class="q-chips q-grades"><button type="button">초1~3</button><button type="button">초4~6</button><button type="button">중1</button><button type="button">중2</button><button type="button">중3</button><button type="button">고1</button><button type="button">고2</button><button type="button">고3</button></div>
       <span class="q-lbl">수업 방식 <small>(선택)</small></span>
       <div class="q-chips q-modes"><button type="button">방문</button><button type="button">화상</button><button type="button">상담 후 결정</button></div>
-      <label class="q-lbl" for="q-phone">연락처 <b>*</b></label>
-      <input type="tel" id="q-phone" name="연락처" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
-      <label class="q-agree"><input type="checkbox" name="개인정보동의" value="동의" required> <span>개인정보 수집·이용에 동의합니다. <b>*</b> <small>수집 항목: 연락처, 학년, 과목, 수업 방식 · 목적: 과외 상담 연락</small></span></label>
+      <label class="q-lbl" for="q-name">아이 이름 <b>*</b></label>
+      <input type="text" class="q-field" id="q-name" name="아이 이름" autocomplete="off" placeholder="예: 김민준" maxlength="20" required>
+      <label class="q-lbl" for="q-phone">부모님 연락처 <b>*</b></label>
+      <input type="tel" id="q-phone" name="부모님 연락처" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+      <label class="q-lbl" for="q-address">자택 주소 <b>*</b> <small>(시·구·동과 아파트·건물명까지)</small></label>
+      <input type="text" class="q-field" id="q-address" name="자택 주소" autocomplete="street-address" placeholder="예: 서울 양천구 목동 OO아파트 101동" maxlength="120" required>
+      <label class="q-agree"><input type="checkbox" name="개인정보동의" value="동의" required> <span>개인정보 수집·이용에 동의합니다. <b>*</b> <small>수집 항목: 아이 이름, 부모님 연락처, 자택 주소, 학년, 과목, 수업 방식 · 목적: 과외 상담 연락과 선생님 배정</small></span></label>
       <p class="q-error" role="alert" hidden></p>
       <button type="submit" class="q-submit">무료 체험 수업 신청하기</button>
       <p class="q-note">상담과 체험 수업에는 비용이 없습니다. 수업료는 상담을 통해 안내해 드립니다.</p>
