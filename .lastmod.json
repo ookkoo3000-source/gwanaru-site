@@ -1005,43 +1005,47 @@
 },
 "area/서울-동대문구/": {
 "date": "2026-12-02",
-"hash": "22ff2f52262f6845918e15c14ecd88b4efbac313"
+"hash": "1daf76739df4bbd8ca074f1333a5bf14779a1e6e"
 },
 "area/서울-동대문구/답십리동/": {
-"date": "2026-12-01",
-"hash": "c48319a9db8daf2cef884a181aa474c0f45614b5"
+"date": "2026-12-02",
+"hash": "c5d78f052f42ab768c37f36ec36fb5fd19da83ed"
 },
 "area/서울-동대문구/신설동/": {
-"date": "2026-12-01",
-"hash": "a95f89e4be3748240af000d78e3b01888aab930b"
+"date": "2026-12-02",
+"hash": "835c5c99a53c490452283be1fb80fd4b58896a6c"
+},
+"area/서울-동대문구/용두동/": {
+"date": "2026-12-02",
+"hash": "72d84034343930c7764392f4f7cd5579c080f2d2"
 },
 "area/서울-동대문구/이문동/": {
-"date": "2026-12-01",
-"hash": "8b6a45acd9b30ae2677f5424b16d7790c7c66584"
+"date": "2026-12-02",
+"hash": "4ed9cb4fb5c58c351c9e44223743440cd13c1bd4"
 },
 "area/서울-동대문구/장안동/": {
-"date": "2026-12-01",
-"hash": "f623e1358e678cc7bfa41ac2bc2af603e8fd32e6"
+"date": "2026-12-02",
+"hash": "975ff703deb0683471a1ca3b83c917ddc9d31aba"
 },
 "area/서울-동대문구/전농동/": {
-"date": "2026-12-01",
-"hash": "7c9594b83fab6efeeb11c26335d07c7de8978ab0"
+"date": "2026-12-02",
+"hash": "4030dab93394036952f6e69482889ea754c0fb48"
 },
 "area/서울-동대문구/제기동/": {
-"date": "2026-12-01",
-"hash": "140cee3170c39cac82873ed1f392ae32626e3d1d"
+"date": "2026-12-02",
+"hash": "6596cc80038f27fe2bd6e7b5e9013b9f636560d8"
 },
 "area/서울-동대문구/청량리동/": {
-"date": "2026-12-01",
-"hash": "904b0de99f828ceadfdf878da39956fbd036f4bb"
+"date": "2026-12-02",
+"hash": "71d62a2a764a90aaee38ac34b5ebeb4d1d97ef92"
 },
 "area/서울-동대문구/회기동/": {
-"date": "2026-12-01",
-"hash": "3575ab0e3103d5babd506e2a6fcea925a79e91a0"
+"date": "2026-12-02",
+"hash": "dedbbf0d267e24a0d74f9f9a31110caad163c58f"
 },
 "area/서울-동대문구/휘경동/": {
-"date": "2026-12-01",
-"hash": "247499261901cfc7b9cdfc3e53c7d2286dc6b2df"
+"date": "2026-12-02",
+"hash": "10bf7d967e5f040cd2efb284b0caedc695ecf480"
 },
 "area/서울-동작구/": {
 "date": "2026-12-01",
