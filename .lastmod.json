@@ -885,31 +885,35 @@
 },
 "area/서울-광진구/": {
 "date": "2026-12-02",
-"hash": "78c1362ed921b90baee0fcbffa3e78160b1cb74a"
+"hash": "b15de194fa546a72d5460851827ef6ad5ba45271"
 },
 "area/서울-광진구/광장동/": {
-"date": "2026-12-01",
-"hash": "8bda4580768583ccaa2e3f7858aeb33405d7c77e"
+"date": "2026-12-02",
+"hash": "bb4f3093d9d02b01a6f60f7ec1ddb12b0b199a7d"
 },
 "area/서울-광진구/구의동/": {
-"date": "2026-12-01",
-"hash": "b59986474c853461f341bf347de3f655910a4ed3"
+"date": "2026-12-02",
+"hash": "d250c2efd0d8e71b52e13c7bfaeacc580510b98a"
+},
+"area/서울-광진구/군자동/": {
+"date": "2026-12-02",
+"hash": "239e57163f9c7de3bda200521a7f23599a4000bc"
 },
 "area/서울-광진구/능동/": {
-"date": "2026-12-01",
-"hash": "d4f029ae7c6d8ce12b81eb9bd59eed6c9959be73"
+"date": "2026-12-02",
+"hash": "a64258db441a6decf7ec78a9ab3e20c08a8fd41f"
 },
 "area/서울-광진구/자양동/": {
-"date": "2026-12-01",
-"hash": "b9cf55f720b824c21484d64daefe3390361ee583"
+"date": "2026-12-02",
+"hash": "f1bfd7e9f6dc2125a7cdf1eca311a1fab96e59ec"
 },
 "area/서울-광진구/중곡동/": {
-"date": "2026-12-01",
-"hash": "442f44e0c1dafa28530139750cc26b19593a3c81"
+"date": "2026-12-02",
+"hash": "17dd9620b38e020ca01a2fe1782bc132e224d4cb"
 },
 "area/서울-광진구/화양동/": {
-"date": "2026-12-01",
-"hash": "4ec2b3ee2b483fe3cfd0bb86697d08ab172cb7a3"
+"date": "2026-12-02",
+"hash": "96c0a2a304efaced8ca5ee49fde37520648eb2e7"
 },
 "area/서울-구로구/": {
 "date": "2026-12-01",
