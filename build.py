@@ -1120,7 +1120,7 @@ def seongbuk_neighborhoods(region, names, source):
 <p><a class="btn btn--primary" href="../../../contact/">방문 가능 시간과 무료 체험 문의</a></p><p><a href="../">성북구 전체 동별 과외 안내</a></p>"""
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": D.SITE_URL + "/" + urllib.parse.quote(path, safe="/-_."), "inLanguage": "ko", "publisher": {"@type": "Organization", "name": D.SITE_NAME, "url": D.SITE_URL + "/"}}
         full = f'<div class="page container"><article class="page__main">{body}</article></div>'
-        write(path + "index.html", head(title, desc, path, depth=3, jsonld=ld) + full + foot(3))
+        write(path + "index.html", head(title, desc, path, depth=3, jsonld=[ld, faq_ld(faq)]) + full + foot(3))
         pages.append((path, lastmod_for(path, body), "0.6"))
         links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 중등·고등 과외</a> · 수학·영어·국어·과학</li>')
     grouped = []
