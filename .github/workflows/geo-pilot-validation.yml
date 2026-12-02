@@ -23,12 +23,23 @@ jobs:
           python - <<'PY'
           import subprocess
           from pathlib import Path
-          p = Path('area/서울-동대문구/신설동/index.html')
-          s = p.read_text(encoding='utf-8')
-          for g in ['중1','중2','중3','고1','고2','고3']:
-              assert s.count(g + ':') == 4, g
-          assert s.count('<details class="qa">') == 6
-          changed = subprocess.check_output(['git','-c','core.quotepath=false','diff','--name-only','--','area'],text=True).splitlines()
-          assert changed == [str(p)], changed
-          print('PASS: only Sinseol-dong area HTML changed; 24 grade entries and six FAQ')
+          names = ['신설동','용두동','제기동','전농동','답십리동','장안동','청량리동','회기동','휘경동','이문동']
+          expected = {str(Path('area/서울-동대문구') / name / 'index.html') for name in names}
+          for path in sorted(expected):
+              s = Path(path).read_text(encoding='utf-8')
+              for g in ['중1','중2','중3','고1','고2','고3']:
+                  assert s.count(g + ':') == 4, (path, g)
+              assert s.count('<details class="qa">') == 6, path
+              assert '../../../contact/' in s, path
+          changed = set(subprocess.check_output(['git','-c','core.quotepath=false','diff','--name-only','--','area'],text=True).splitlines())
+          assert changed == expected, (changed - expected, expected - changed)
+          print('PASS: all ten district pages; 240 grade entries and 60 FAQ; no other tracked area HTML changes')
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dongdaemun-geo-preview
+          path: |
+            area/서울-동대문구/
+            sitemap.xml
+            .lastmod.json
+          include-hidden-files: true
