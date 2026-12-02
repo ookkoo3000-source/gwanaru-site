@@ -1613,27 +1613,31 @@
 },
 "area/서울-중랑구/": {
 "date": "2026-12-02",
-"hash": "e9fde6027a4136c9a3d9a7f48fd86fbeec87b28d"
+"hash": "d84e8bbc28a7dbc59bf966ed799b1b78c83a3123"
 },
 "area/서울-중랑구/망우동/": {
-"date": "2026-12-01",
-"hash": "a676a48c5edfd30a4f0b2fda7518a425ca6aa2da"
+"date": "2026-12-02",
+"hash": "e7bf60994e9fbfc2292b62b6c6f1cee163c281a8"
 },
 "area/서울-중랑구/면목동/": {
-"date": "2026-12-01",
-"hash": "035a71db0eef442e13a20ccfd649c9af37f57ea4"
+"date": "2026-12-02",
+"hash": "3797863318090be2a86275abcb2b7c24b6796700"
 },
 "area/서울-중랑구/묵동/": {
-"date": "2026-12-01",
-"hash": "8a1b1502f4514b9110853b9643a58a39a8e89d43"
+"date": "2026-12-02",
+"hash": "b49db9c836262374a8495bc701ffd54de3b2f2c6"
 },
 "area/서울-중랑구/상봉동/": {
-"date": "2026-12-01",
-"hash": "c9ad2530dfa62cbd4a657b0cc8aaa65d6a09ec58"
+"date": "2026-12-02",
+"hash": "7bda4ed0f3283874920e2dfa5236f10b9a3718d2"
+},
+"area/서울-중랑구/신내동/": {
+"date": "2026-12-02",
+"hash": "5baecd5d00e3e8eb6fd6b799888ce46a0fbe9409"
 },
 "area/서울-중랑구/중화동/": {
-"date": "2026-12-01",
-"hash": "bbfcf8bf619893ea3b2b4b6d728b3edf2f1db1fe"
+"date": "2026-12-02",
+"hash": "7e20e7876ebbd194726b6697460c83115b5c904b"
 },
 "area/서울/": {
 "date": "2026-11-27",
