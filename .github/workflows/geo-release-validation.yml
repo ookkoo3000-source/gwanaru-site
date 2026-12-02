@@ -1,0 +1,49 @@
+name: GEO release validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  validate:
+    if: github.head_ref == 'geo/dongdaemun-phase2-release' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install markdown pyyaml
+      - name: Build and verify
+        run: |
+          python -m py_compile build.py
+          python build.py
+          python - <<'PY'
+          import subprocess,json
+          from pathlib import Path
+          names = ['신설동','용두동','제기동','전농동','답십리동','장안동','청량리동','회기동','휘경동','이문동']
+          expected = {str(Path('area/서울-동대문구') / name / 'index.html') for name in names}
+          for path in sorted(expected):
+              s = Path(path).read_text(encoding='utf-8')
+              for g in ['중1','중2','중3','고1','고2','고3']:
+                  assert s.count(g + ':') == 4, (path,g)
+              assert s.count('<details class="qa">') == 6, path
+              assert '../../../contact/' in s, path
+          changed = set(subprocess.check_output(['git','-c','core.quotepath=false','diff','--name-only','--','area'],text=True).splitlines())
+          assert changed == expected, (changed-expected,expected-changed)
+          assert not subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','area'],text=True).strip()
+          old=json.loads(subprocess.check_output(['git','show','HEAD:.lastmod.json'],text=True))
+          new=json.loads(Path('.lastmod.json').read_text(encoding='utf-8'))
+          assert {k for k in old.keys() | new.keys() if old.get(k)!=new.get(k)} == {f'area/서울-동대문구/{n}/' for n in names}
+          print('PASS: all ten pages; other areas and metadata preserved')
+          PY
+      - name: Save only validated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- area/서울-동대문구/신설동/index.html area/서울-동대문구/용두동/index.html area/서울-동대문구/제기동/index.html area/서울-동대문구/전농동/index.html area/서울-동대문구/답십리동/index.html area/서울-동대문구/장안동/index.html area/서울-동대문구/청량리동/index.html area/서울-동대문구/회기동/index.html area/서울-동대문구/휘경동/index.html area/서울-동대문구/이문동/index.html .lastmod.json
+          git diff --cached --check
+          git commit -m "Save validated static pages against latest main"
+          git push origin HEAD:refs/heads/geo/dongdaemun-phase2-release
