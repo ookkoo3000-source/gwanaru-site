@@ -1,0 +1,93 @@
+name: Yeongdeungpo GEO scoped validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  validate:
+    if: github.head_ref == 'geo/yeongdeungpo-06-draft' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Compile, build, and verify Yeongdeungpo scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python -m py_compile build.py
+          python build.py
+          python - <<'PY'
+          import json, subprocess, os, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import quote
+          base = os.environ['BASE']
+          def old(path):
+              return subprocess.check_output(['git','show',f'{base}:{path}'], text=True)
+          root = Path('area/서울-영등포구')
+          dongs = json.loads(Path('data/seoul_dongs.json').read_text())['districts']['영등포구']
+          region = next(x for x in json.loads(Path('data/schools.json').read_text())['regions'] if x['slug']=='서울-영등포구')
+          school_dongs = {s['dong'] for s in region['schools'] if s['dong']}
+          missing = set(dongs) - school_dongs
+          assert len(missing)==23
+          assert len(dongs)==34 and len(school_dongs)==11 and len(region['schools'])==21
+          assert len([s for s in region['schools'] if s['level']=='중학교'])==12
+          assert len([s for s in region['schools'] if s['level']=='고등학교'])==9
+          assert set(dongs)==school_dongs|missing
+          assert len([s for s in region['schools'] if not s['dong']])==0
+          expected = {str(root / n / 'index.html') for n in school_dongs}|{str(root/'index.html')}
+          assert {str(p) for p in root.rglob('index.html')}==expected
+          hub=(root/'index.html').read_text(encoding='utf-8')
+          for dong in dongs:
+              assert dong in hub,dong
+          assert '34개 법정동' in hub and '국어' in hub and '과학' in hub
+          for dong in school_dongs:
+              p=root/dong/'index.html'
+              html=p.read_text(encoding='utf-8')
+              assert 'contact/' in html and '무료 체험' in html and 'canonical' in html
+              assert html.count('<details class="qa">')==5
+              assert 'FAQPage' in html and 'WebPage' in html
+              for grade in ('중1','중2','중3','고1','고2','고3'):
+                  assert html.count(grade+':')==4,(dong,grade)
+              for g in ('middle','high'):
+                  for subject in ('math','english','korean','science'):
+                      assert f'id="{g}-{subject}"' in html
+                      assert Path(f'{g}-{subject}/index.html').is_file()
+              assert '과외나루와 학교의 제휴' in html
+          changed=set(subprocess.check_output(['git','-c','core.quotepath=false','diff','--name-only',base,'--','area','blog'],text=True).splitlines())
+          untracked=set(subprocess.check_output(['git','-c','core.quotepath=false','ls-files','--others','--exclude-standard','--','area','blog'],text=True).splitlines())
+          assert changed|untracked<=expected,sorted((changed|untracked)-expected)
+          for p in expected:
+              assert Path(p).exists()
+          old_lm=json.loads(old('.lastmod.json'))
+          new_lm=json.loads(Path('.lastmod.json').read_text())
+          lm_diff={k for k in old_lm.keys()|new_lm.keys() if old_lm.get(k)!=new_lm.get(k)}
+          allowed={f'area/서울-영등포구/{n}/' for n in school_dongs}|{'area/서울-영등포구/'}
+          assert lm_diff<=allowed,sorted(lm_diff-allowed)
+          def sitemap(s):
+              return {u.find('{*}loc').text:ET.tostring(u,encoding='unicode') for u in ET.fromstring(s).findall('{*}url')}
+          before=sitemap(old('sitemap.xml'))
+          after=sitemap(Path('sitemap.xml').read_text())
+          assert before.keys()==after.keys()
+          permitted={'https://edumegong.co.kr/'+quote(p,safe='/-_.') for p in allowed}
+          assert {k for k in before if before[k]!=after[k]}<=permitted
+          assert {k:v for k,v in before.items() if '/blog/' in k}=={k:v for k,v in after.items() if '/blog/' in k}
+          assert len([k for k in before if '/blog/' in k])>=171
+          print(f'PASS: {len(after)} sitemap URLs, 11 Yeongdeungpo details, 34 legal dongs, 8 topics per detail; blog and other area pages unchanged')
+          PY
+      - name: Commit validated generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- area/서울-영등포구 sitemap.xml .lastmod.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate verified Yeongdeungpo pages"
+            git push origin HEAD:refs/heads/geo/yeongdeungpo-06-draft
+          fi
