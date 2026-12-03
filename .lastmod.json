@@ -1,7 +1,7 @@
 {
 "": {
-"date": "2026-12-02",
-"hash": "630ea4ec1843a102eda9953bd8c5582f1e72cc24"
+"date": "2026-12-03",
+"hash": "35a8421f7746ee9bca95a9500d583a5117646f1f"
 },
 "area/": {
 "date": "2026-11-27",
@@ -40,8 +40,8 @@
 "hash": "40cfb942782c95a7e309b23a5df22cd9bbb9784d"
 },
 "area/강원-원주시/": {
-"date": "2026-12-01",
-"hash": "07f60a9abcc87dbeb31fca16356fcaae40719c40"
+"date": "2026-12-03",
+"hash": "41703e423d0531475e2d49fc99953c6a6d986ac7"
 },
 "area/강원-인제군/": {
 "date": "2026-12-01",
@@ -600,8 +600,8 @@
 "hash": "42e38b282c40c5bf722507227000a8cf2bf12ea8"
 },
 "area/대구-달서구/": {
-"date": "2026-12-01",
-"hash": "e88eb2e7407b73c5e4557532f2f6df575b3bb2b5"
+"date": "2026-12-03",
+"hash": "442c40fb795d4e1efe2d1733db33c0764e6cc639"
 },
 "area/대구-달성군/": {
 "date": "2026-12-01",
@@ -612,8 +612,8 @@
 "hash": "7834fbc33cdc44ee21d6afa42d4931df062fbf70"
 },
 "area/대구-북구/": {
-"date": "2026-12-01",
-"hash": "02ba231122d7214f1340fef7970217419de75d93"
+"date": "2026-12-03",
+"hash": "5757ce98cb9f52087adea7515663aa3b5b800c75"
 },
 "area/대구-서구/": {
 "date": "2026-12-01",
@@ -640,8 +640,8 @@
 "hash": "4b36a0622483f20b835caac0444765021a7bafdd"
 },
 "area/대전-서구/": {
-"date": "2026-12-01",
-"hash": "016925a6db01892363f804bd0c8c365571d4b214"
+"date": "2026-12-03",
+"hash": "f52dd523b293aff7bf301a961466bbf8523b8013"
 },
 "area/대전-유성구/": {
 "date": "2026-12-01",
@@ -676,12 +676,12 @@
 "hash": "8500ee58ec7dd1e1cde118da0cae719b130daca7"
 },
 "area/부산-동래구/": {
-"date": "2026-12-01",
-"hash": "36efbf4f39c81b1ab2d94a69234530ed5f70e694"
+"date": "2026-12-03",
+"hash": "1460c95d0db021f442375b5d32cb6fd73a8ab25e"
 },
 "area/부산-부산진구/": {
-"date": "2026-12-01",
-"hash": "2e821a63d74d4b604909c1210755c9a599675fe4"
+"date": "2026-12-03",
+"hash": "5dd319cf5da82a6f4447a5ba19b3e81dc81e4875"
 },
 "area/부산-북구/": {
 "date": "2026-12-01",
@@ -692,8 +692,8 @@
 "hash": "6c9f9eb982c42a4c2d48cef1febaeb1158d9fabc"
 },
 "area/부산-사하구/": {
-"date": "2026-12-01",
-"hash": "241b26bb85d384443bde2824db8a847d6f92ed5f"
+"date": "2026-12-03",
+"hash": "33037593a769a1d173c5f7d85ebcd26f673d831e"
 },
 "area/부산-서구/": {
 "date": "2026-12-01",
@@ -1520,8 +1520,8 @@
 "hash": "8b92038e4c75de29038889964717cb47e4b303b9"
 },
 "area/서울-종로구/": {
-"date": "2026-12-01",
-"hash": "7e0e9caa177aeb5779d1d807881a1081c23c6356"
+"date": "2026-12-03",
+"hash": "da491a9d645b477da9d71f938f5c446093c9da1b"
 },
 "area/서울-종로구/계동/": {
 "date": "2026-12-01",
@@ -1652,8 +1652,8 @@
 "hash": "c652a85c1ba00252e96ee9c4243f9de513a807a4"
 },
 "area/울산-남구/": {
-"date": "2026-12-01",
-"hash": "84e8f37d76020e42fc5553f9a87767dc9938cf05"
+"date": "2026-12-03",
+"hash": "f067da03040160f269bdf077db1ce346ab2de8f1"
 },
 "area/울산-동구/": {
 "date": "2026-12-01",
@@ -2020,8 +2020,8 @@
 "hash": "29ed1cc2304bf746fb389d1884b6c4e742a722c2"
 },
 "area/충북-청주시-흥덕구/": {
-"date": "2026-12-01",
-"hash": "6db023960b67f8d9218d0fa4ffbb05c32f19ad59"
+"date": "2026-12-03",
+"hash": "69c0a230cc2f9b3c3350b21a2e39d6956f0a5e21"
 },
 "area/충북-충주시/": {
 "date": "2026-12-01",
@@ -2032,8 +2032,8 @@
 "hash": "10159bf0800d682301090ec76bc192e829556b3c"
 },
 "blog/": {
-"date": "2026-12-02",
-"hash": "232b478e36a51e52a1f32b708ebda8fe88d7f96a"
+"date": "2026-12-03",
+"hash": "f1d558983f09833365b452c3b590601a9cff2399"
 },
 "blog/2026-10-18-how-to-find-tutor/": {
 "date": "2026-10-24",
@@ -2679,25 +2679,65 @@
 "date": "2026-12-02",
 "hash": "86237b3f9ca63952f92d47db93f600eb57cc62d8"
 },
+"blog/2026-12-03-busan-saha-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "69afb6e695ce10e8b66cd5d5849fa897228c23b8"
+},
+"blog/2026-12-03-busanjin-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "da90f66d4db16923347fe861355636a8d7f5b122"
+},
+"blog/2026-12-03-cheongju-heungdeok-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "1b960d1ea5d89166a889d5c9cf885435eaa90881"
+},
+"blog/2026-12-03-daegu-bukgu-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "6367c1b5a34dfafde47f9be01ac8c56440baede0"
+},
+"blog/2026-12-03-daejeon-seogu-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "51e8d9be85940dab422db93142b5664a4ee4d696"
+},
+"blog/2026-12-03-dalseo-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "134d071e94e397742becf7f1fd493d2906872792"
+},
+"blog/2026-12-03-dongnae-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "837c99f1b520893a19315d09e1f6c981eb9bfb19"
+},
+"blog/2026-12-03-jongno-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "4894cf429996b248756a121c789c8870b871554c"
+},
+"blog/2026-12-03-ulsan-nam-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "7e91d5fa052eb1d323ace38f7762f35e322b6e42"
+},
+"blog/2026-12-03-wonju-middle-winter-break/": {
+"date": "2026-12-03",
+"hash": "e19eee4961953dc7a9d93b4673b5b67433e7c3f4"
+},
 "blog/page/2/": {
-"date": "2026-12-02",
-"hash": "4b1b4c9a0560d6e2bd22cfb48f3e4364e7400e43"
+"date": "2026-12-03",
+"hash": "d6f5364486b0878a92bc4661dd93a21fa4462b83"
 },
 "blog/page/3/": {
-"date": "2026-12-02",
-"hash": "ecfa8275aad0145cbe09926be4ca658bdd610fd2"
+"date": "2026-12-03",
+"hash": "05886c757e941b1cea84135301706b1d9c47714d"
 },
 "blog/page/4/": {
-"date": "2026-12-02",
-"hash": "015b394a9db2dac9c2ecd2dff2565da80c99a5a7"
+"date": "2026-12-03",
+"hash": "a04add85e554d16282bbb124f344a1cc09ceb5ac"
 },
 "blog/page/5/": {
-"date": "2026-12-02",
-"hash": "de63fafcdb9f06f3a3f99391f1e9f1a2b8afe930"
+"date": "2026-12-03",
+"hash": "3a7daaa6e8944fe73aeef3576116e8acc15f4ac0"
 },
 "blog/page/6/": {
-"date": "2026-12-02",
-"hash": "78493bbf69b17644183fa4519609c956d7db828e"
+"date": "2026-12-03",
+"hash": "3f4a8c5f11a0fde0218368ce0138fbadc95db4ee"
 },
 "chat/": {
 "date": "2026-11-16",
@@ -2712,48 +2752,48 @@
 "hash": "115a5cca2539bd4e7e3fb44fe114f8a9358cefb6"
 },
 "elementary-english/": {
-"date": "2026-12-02",
-"hash": "885959d49bc6826c37410f6b93d35f0335e8bc91"
+"date": "2026-12-03",
+"hash": "7de5c35463d4a822417f78273b09812659130ecf"
 },
 "elementary-korean/": {
-"date": "2026-12-02",
-"hash": "cd9b72dba3194c7089dc24b546b15e8a4cf19f97"
+"date": "2026-12-03",
+"hash": "3b0a1feb927f505ee8ffbc266a789a69ccce38be"
 },
 "elementary-math/": {
-"date": "2026-12-02",
-"hash": "79f52f77be2fedad7a087402bec3a512eb705b60"
+"date": "2026-12-03",
+"hash": "4f648ba296f049a463ed4c39240981d5f3b2af5d"
 },
 "elementary-science/": {
-"date": "2026-12-02",
-"hash": "7eeafe40747eaa015ed4dedfcb1ee3ad8704f887"
+"date": "2026-12-03",
+"hash": "4300cc01f26bdcc9c1e1990373aadb26bce2254c"
 },
 "elementary-social/": {
-"date": "2026-12-02",
-"hash": "fb492f327d124185ffd106dc5af93ae1394b347d"
+"date": "2026-12-03",
+"hash": "72fe15ee4982ed0ccaa5421a2002d11799f70095"
 },
 "elementary/": {
 "date": "2026-11-01",
 "hash": "d97857864e914440b13dd7a8adb2ee02eb8ad4a7"
 },
 "high-english/": {
-"date": "2026-12-02",
-"hash": "7e0174c413b4f01b919ab386a61c3829098136c1"
+"date": "2026-12-03",
+"hash": "b055c430dddcc538acf9e9d546af47e0aff1591c"
 },
 "high-korean/": {
-"date": "2026-12-02",
-"hash": "34101f4b582a45f8269ff3c8794ef5149f84edf8"
+"date": "2026-12-03",
+"hash": "719824c9e5ed0b2b0b34d20ea1b3b1bdcb16bc5e"
 },
 "high-math/": {
 "date": "2026-10-24",
 "hash": "5d7f018ea8fc00336df3eba51f19f4774035992e"
 },
 "high-science/": {
-"date": "2026-12-02",
-"hash": "f720b0d3da2c0b92ff7a98aacf0e31965112f946"
+"date": "2026-12-03",
+"hash": "4fef154b0944df644f06ea8645b3b759a8608ba8"
 },
 "high-social/": {
-"date": "2026-12-02",
-"hash": "c2881ca85be467f0e0b3959614cc6457a459ef5c"
+"date": "2026-12-03",
+"hash": "3039af9d1bacc168db9ac3753b4f6a6e2cb734ce"
 },
 "high/": {
 "date": "2026-11-01",
@@ -2764,24 +2804,24 @@
 "hash": "4670f91f0a67b635d11ec14264076c997baf6a22"
 },
 "middle-korean/": {
-"date": "2026-12-02",
-"hash": "51a3b340c44c03f2376512a1f29f0fc8966bdaff"
+"date": "2026-12-03",
+"hash": "895da67f1e33419fb00f27a66499865f2b4c85f0"
 },
 "middle-math/": {
 "date": "2026-10-24",
 "hash": "a69f75465d5e75083568e99741bfd11088b8fcf6"
 },
 "middle-science/": {
-"date": "2026-12-02",
-"hash": "7113400f8627e933ab495d0a880233cbd41f966b"
+"date": "2026-12-03",
+"hash": "5be8958300009118b9bab1084f8ba6dd16b992ef"
 },
 "middle-social/": {
-"date": "2026-12-02",
-"hash": "0cc7536e800a330a1692b6e45e3d6c2fba741598"
+"date": "2026-12-03",
+"hash": "52459ec832bcffd1c48d23340cb5684053385604"
 },
 "middle/": {
-"date": "2026-12-02",
-"hash": "6a26822d77738997d5a024540a16db459e07f8ed"
+"date": "2026-12-03",
+"hash": "e26e1cc18b0f8e4dcf842e35a460b410a4817d38"
 },
 "online/": {
 "date": "2026-10-24",
