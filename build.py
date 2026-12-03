@@ -3139,6 +3139,13 @@ def dongjak_neighborhoods(region, names, source):
             + '<p><a class="btn btn--primary" href="../../contact/">동작구 학년·과목별 무료 체험 상담</a></p>')
 
 def seoul_neighborhoods(region, names, source):
+    if region["slug"] == "서울-송파구":
+        from geo_songpa import render as songpa_render
+        return songpa_render(region, names, source, {
+            "esc": esc, "D": D, "crumbs": crumbs, "faq_html": faq_html,
+            "faq_ld": faq_ld, "write": write, "head": head, "foot": foot,
+            "pages": pages, "lastmod_for": lastmod_for,
+        })
     if region["slug"] == "서울-강남구":
         return gangnam_neighborhoods(region, names, source)
     if region["slug"] == "서울-서초구":
@@ -3302,6 +3309,13 @@ def build_area(posts):
 <h2>과목별 수업 안내</h2>
 <ul class="plain">{subj_links}</ul>
 <p>초등학생은 <a href="../../elementary/">초등 과외</a> 안내를, 수업 방식은 <a href="../../online/">화상과외</a>·<a href="../../visit/">방문과외</a> 안내를 참고하세요.</p>"""
+            if r["slug"] == "서울-송파구":
+                title = f"{region_name} 13개 법정동 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
+                desc = f"{region_name} 중1~중3 고1~고3 수학·영어·국어·과학 1:1 상담. 학교 소재 11개 동 상세와 마천동·석촌동 통합 안내, 방문·화상·무료 체험 조건 확인."
+                body = body.replace(f"<h1>{esc(region_name)} 중·고등 수학·영어 과외</h1>", f"<h1>{esc(region_name)} 중학생·고등학생 수학·영어·국어·과학 과외</h1>", 1)
+                body = body.replace(f"{esc(region_name)} 중·고등학생의 1:1 수학·영어 과외를 상담합니다.", f"{esc(region_name)} 중·고등학생의 1:1 수학·영어·국어·과학 과외를 상담합니다.", 1)
+                science_links = "".join(f'<li><a href="../../{gk}-science/">{D.GRADES[gk]["name"]} 과학 과외</a></li>' for gk in ("middle", "high"))
+                body = body.replace(subj_links, subj_links + science_links, 1)
             if r["slug"] == "서울-강남구":
                 title = f"{region_name} 14개 법정동 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
                 desc = f"{region_name} 14개 법정동 중1~중3 고1~고3 4과목 과외. 학교 소재 12개 동 상세, 세곡동·율현동 통합 안내와 방문·화상 상담."

@@ -1,0 +1,84 @@
+name: Songpa 09 GEO scoped validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  validate:
+    if: github.head_ref == 'geo/songpa-09-20261203' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: geo/songpa-09-20261203
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Compile, build and check regional isolation
+        run: |
+          python -m py_compile build.py data/geo_songpa.py
+          python build.py
+          python - <<'PY'
+          import json,subprocess,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import quote
+          base=subprocess.check_output(["git","merge-base","origin/main","HEAD"],text=True).strip()
+          def original(path):
+              return subprocess.check_output(["git","show",f"{base}:{path}"],text=True)
+          root=Path("area/서울-송파구")
+          names=json.loads(Path("data/seoul_dongs.json").read_text())["districts"]["송파구"]
+          data=json.loads(Path("data/schools.json").read_text())
+          region=next(r for r in data["regions"] if r["slug"]=="서울-송파구")
+          valid={s["dong"] for s in region["schools"] if s["dong"] in names}
+          missing=set(names)-valid
+          assert len(names)==13 and len(region["schools"])==49
+          assert len(valid)==11 and missing=={"석촌동","마천동"}
+          assert [s["name"] for s in region["schools"] if not s["dong"]]==["잠실여자중학교"]
+          expected={str(root/d/"index.html") for d in valid}|{str(root/"index.html")}
+          assert {str(p) for p in root.rglob("index.html")}==expected
+          hub=(root/"index.html").read_text()
+          assert "13개 법정동" in hub and "국어" in hub and "과학" in hub
+          assert all(d in hub for d in names)
+          assert hub.count('<details class="qa">')>=3
+          for dong in valid:
+              html=(root/dong/"index.html").read_text()
+              assert "무료 체험" in html and "../../../contact/" in html
+              assert 'rel="canonical"' in html and "FAQPage" in html and "WebPage" in html
+              assert html.count('<details class="qa">')==5,(dong,"faq")
+              for g in ("중1","중2","중3","고1","고2","고3"):
+                  assert html.count(g+":")==4,(dong,g)
+              for level in ("middle","high"):
+                  for subject in ("math","english","korean","science"):
+                      assert f'id="{level}-{subject}"' in html
+          changed=set(subprocess.check_output(["git","-c","core.quotepath=false","diff","--name-only",base,"--","area","blog"],text=True).splitlines())
+          assert changed<=expected,sorted(changed-expected)
+          old_lm=json.loads(original(".lastmod.json"))
+          new_lm=json.loads(Path(".lastmod.json").read_text())
+          lm_delta={key for key in old_lm.keys()|new_lm.keys() if old_lm.get(key)!=new_lm.get(key)}
+          allowed={"area/서울-송파구/"}|{f"area/서울-송파구/{d}/" for d in valid}
+          assert lm_delta<=allowed,sorted(lm_delta-allowed)
+          def smap(text):
+              return {url.find("{*}loc").text:ET.tostring(url,encoding="unicode") for url in ET.fromstring(text).findall("{*}url")}
+          old=smap(original("sitemap.xml"))
+          new=smap(Path("sitemap.xml").read_text())
+          assert old.keys()==new.keys(),(len(old),len(new))
+          permitted={"https://edumegong.co.kr/"+quote(path,safe="/-_.") for path in allowed}
+          assert {url for url in old if old[url]!=new[url]}<=permitted
+          assert {k:v for k,v in old.items() if "/blog/" in k}=={k:v for k,v in new.items() if "/blog/" in k}
+          assert sum("/blog/" in k for k in new)>=177
+          assert Path("contact/index.html").read_text()==original("contact/index.html")
+          print(f"PASS: {len(new)} sitemap URLs, 11 Songpa details; all other areas and blogs preserved")
+          PY
+      - name: Save generated files after verification
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- area/서울-송파구 sitemap.xml .lastmod.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate validated Songpa GEO pages"
+            git push origin HEAD:refs/heads/geo/songpa-09-20261203
+          fi
