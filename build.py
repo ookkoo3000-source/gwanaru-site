@@ -2808,12 +2808,13 @@ def seocho_neighborhoods(region, names, source):
     for school in region["schools"]:
         if school["dong"]:
             if school["dong"] not in legal:
-                raise ValueError("서초구 학교 소재 법정동 검토 필요")
+                unknown.append(school)
+                continue
             by_dong.setdefault(school["dong"], []).append(school)
         else:
             unknown.append(school)
     missing = sorted(legal - set(by_dong))
-    if len(region["schools"]) != 28 or len(by_dong) != 7 or set(missing) != {"내곡동", "염곡동", "원지동"} or len(unknown) != 1:
+    if len(region["schools"]) != 28 or len(by_dong) != 7 or set(missing) != {"내곡동", "염곡동", "원지동"} or len(unknown) != 2:
         raise ValueError("서초구 학교 자료 변경: 재검토 필요")
 
     local = {
@@ -2896,14 +2897,14 @@ def seocho_neighborhoods(region, names, source):
     missing_html = "".join(f'<h3>{esc(dong)} 거주 중학생·고등학생 안내</h3><p>{esc(generic[dong])} 실제 재학 학교와 학생의 학년·과목, 방문 희망 시간대를 확인합니다.</p>' for dong in missing)
     group_faq = [
         ("내곡동·염곡동·원지동도 과외 상담할 수 있나요?", "네. 학교 소재 데이터에 학교가 없다는 사실은 거주 학생의 과외 상담 가능 여부와 다릅니다. 방문 수업은 실제 가능한 선생님과 일정을 확인합니다."),
-        ("반포중학교는 왜 특정 동 목록에 없나요?", "현재 학교 자료에서 반포중학교의 법정동 항목이 비어 있어 임의로 배정하지 않았습니다. 학교의 실제 위치는 공식 학교 정보로 별도 확인이 필요합니다."),
+        ("반포중학교는 왜 특정 동 목록에 없나요?", "현재 학교 자료에서 반포중학교의 법정동 항목이 비어 있어 임의로 배정하지 않았습니다. 청담고등학교는 압구정동으로 표기되어 서초구 동별 목록에서 제외했습니다. 학교 소재와 재학 학교는 별도로 확인합니다."),
         ("무료 체험과 수업료를 어떻게 확인하나요?", D.PRICE_NOTE + " 무료 체험 조건과 가능한 시간은 상담 단계에서 확인해 주세요."),
     ]
     return (f'<h2>서초구 10개 법정동 중·고등 8개 과목 안내</h2>'
             + '<p>방배동·반포동·서초동·잠원동·양재동·신원동·우면동은 학교 소재 정보와 학년별 과목 상세 안내를 제공합니다. 내곡동·염곡동·원지동은 이 페이지에서 통합 안내합니다. 학교가 기록되지 않았다는 이유로 해당 동 거주 학생을 제외하지 않습니다.</p>'
             + '<ul class="schools">' + "".join(links) + '</ul>'
             + '<h2>학교 소재 기록이 없는 동의 거주 학생 상담</h2>' + missing_html
-            + '<p class="note">현재 자료에서 법정동이 비어 있는 반포중학교 1곳은 어느 동에도 임의 배정하지 않았습니다. 거주 동과 재학 학교·수업 위치를 구분해 상담합니다.</p>'
+            + '<p class="note">현재 자료에서 반포중학교의 동은 비어 있고 청담고등학교는 압구정동으로 기록되어 있어 서초구 동별 학교로 임의 배정하지 않았습니다. 거주 동과 재학 학교·수업 위치를 구분해 상담합니다.</p>'
             + '<h2>서초구 전체 중1~중3·고1~고3 4과목 학습 안내</h2>' + sections("서초구", 2)
             + '<h2>서초구 상담 자주 묻는 질문</h2>' + faq_html(group_faq)
             + '<p><a class="btn btn--primary" href="../../contact/">서초구 학년·과목별 무료 체험 상담</a></p>')
