@@ -33,7 +33,8 @@ jobs:
           root = Path('area/서울-중구')
           dongs = json.loads(Path('data/seoul_dongs.json').read_text())['districts']['중구']
           region = next(r for r in json.loads(Path('data/schools.json').read_text())['regions'] if r['slug']=='서울-중구')
-          school_dongs = {s['dong'] for s in region['schools']}
+          school_dongs = {s['dong'] for s in region['schools'] if s['dong'] in dongs}
+          # Original NEIS records have 2 missing dong names and 1 out-of-district name: do not invent locations.
           assert len(dongs)==74 and len(school_dongs)==8 and len(region['schools'])==19
           expected = {str(root / n / 'index.html') for n in school_dongs} | {str(root / 'index.html')}
           assert {str(p) for p in root.rglob('index.html')} == expected
