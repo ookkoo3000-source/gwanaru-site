@@ -1918,7 +1918,99 @@ def yongsan_neighborhoods(region, names, source):
             + "".join(grouped) + '<p>위 27개 법정동의 중학생·고등학생 모두 아래 8개 과목·학년별 안내를 참고할 수 있습니다. 실제 수업은 학교와 학생 수준에 맞게 상담합니다.</p>'
             + subject_sections("용산구", 2) + '<h2>용산구 과외 자주 묻는 질문</h2>' + faq_html(group_faq) + '<p><a class="btn btn--primary" href="../../contact/">방문 가능 시간과 무료 체험 문의</a></p>')
 
+def eunpyeong_neighborhoods(region, names, source):
+    """은평구: 학교 소재 8개 법정동은 개별 URL, 나머지 3개 법정동은 구 대표 페이지에서 안내."""
+    district, slug = region["sgg"], region["slug"]
+    if slug != "서울-은평구":
+        raise ValueError("은평구 전용 함수")
+    notes = {
+        "갈현동": "대성중·선일여중·선정중과 대성고·선정고 등 일반고 및 특성화고가 함께 등록되어 있습니다. 실제 학교 유형과 이수 교과를 확인하고 일반 교과의 학습 목표를 정하세요.",
+        "구산동": "구산중·예일여중·은평중 및 예일여고·은평고 등이 등록되어 있습니다. 중학생은 최근 서술형 답안, 고등학생은 이수 과목의 교재와 시험 범위를 준비하세요.",
+        "대조동": "동명여고와 동명생활경영고가 등록된 법정동입니다. 중학생은 거주지와 별개로 다니는 학교를 알려 주고, 고등학생은 일반 교과와 전공 관련 교과를 구분해 상담하세요.",
+        "불광동": "불광중·연신중·연천중 및 세명컴퓨터고가 등록되어 있습니다. 중등은 교과서와 수행평가 자료, 고등은 실제 이수 교과와 학습 목표를 구분해 준비하세요.",
+        "신사동": "덕산중·상신중·숭실중과 숭실고가 등록되어 있습니다. 학년별 학교 시험 범위, 자주 틀린 문항, 수업 가능 시간대를 구분해 상담하세요.",
+        "응암동": "영락중·충암중과 충암고·신진과학기술고가 등록되어 있습니다. 학생이 다니는 학교의 공통 교과와 전공 교과, 서술형·탐구 과제를 따로 확인하세요.",
+        "증산동": "연서중·증산중이 등록되어 있습니다. 고등학생은 다른 법정동에 있는 실제 재학 고등학교와 이수 과목을 알려 주세요.",
+        "진관동": "신도중·진관중 및 신도고·진관고·하나고·은평메디텍고가 등록되어 있습니다. 학교 유형으로 수업 난도를 단정하지 말고 실제 수업 교재·시험 범위와 학습 목표를 확인하세요.",
+    }
+    missing_notes = {
+        "녹번동": "현재 은평구 학교 데이터에는 녹번동 소재 중·고등학교가 없습니다. 거주지와 재학 학교를 분리해서 최근 오답, 학년, 수업 희망 시간을 준비하세요.",
+        "수색동": "현재 은평구 학교 데이터에는 수색동 소재 중·고등학교가 없습니다. 다른 법정동에 소재한 학교 재학생도 학교명과 학년별 교재를 기준으로 상담할 수 있습니다.",
+        "역촌동": "현재 은평구 학교 데이터에는 역촌동 소재 중·고등학교가 없습니다. 중학생은 실제 학교의 수행평가·서술형, 고등학생은 이수 과목과 모의고사 오답을 확인하세요.",
+    }
+    school_dongs = {s["dong"] for s in region["schools"]}
+    if set(notes) != school_dongs or set(names) != school_dongs | set(missing_notes):
+        raise ValueError("은평구 법정동 또는 학교 데이터가 달라져 확인이 필요합니다")
+    grade_notes = {
+        ("middle", "math"): ("정수·문자식의 풀이 과정과 계산 오류", "연립방정식·함수의 식과 그래프 연결", "제곱근·이차방정식의 오답과 고등 기초"),
+        ("middle", "english"): ("기초 어휘와 문장 구조를 확인", "학교 본문·문법의 변형 문항과 서술형", "긴 지문 구조와 어법 오류를 설명"),
+        ("middle", "korean"): ("문단별 핵심 주장과 근거 찾기", "문학의 인물·갈등과 비문학의 구조 비교", "문법·작품 해석을 근거와 함께 서술"),
+        ("middle", "science"): ("관찰 결과와 개념 설명 구분", "실험 조건·변인·결과를 비교", "그래프·단위·계산의 오답을 교정"),
+        ("high", "math"): ("공통수학 개념과 식 변형의 이유", "실제 이수 과목별 서술형 풀이 검산", "응시 과목별 기출 오답·시간 배분"),
+        ("high", "english"): ("교과서·모의고사 지문 구조 분석", "부교재·어법·서술형 내신 준비", "수능 독해 취약 유형과 근거 확인"),
+        ("high", "korean"): ("공통국어의 독서·문학·문법 핵심", "이수 과목별 작품·정보 구조 비교", "기출 지문에서 오답 근거를 분석"),
+        ("high", "science"): ("통합과학 개념과 탐구 자료 해석", "이수 과목의 모형·실험·계산 확인", "응시 체제에 맞춘 자료형 문항 복습"),
+    }
+    def sections(label, depth):
+        prefix = "../" * depth
+        out = []
+        for gk, marker in (("middle", "중"), ("high", "고")):
+            g = D.GRADES[gk]
+            out.append(f'<h2>{esc(label)} {esc(g["full"])} 과외 ({esc(g["range"])})</h2>')
+            for sk in ("math", "english", "korean", "science"):
+                sn = D.SUBJECTS[sk]["name"]
+                steps = "".join(f'<li>{marker}{i}: {esc(n)}</li>' for i, n in enumerate(grade_notes[gk, sk], 1))
+                ident = f' id="{gk}-{sk}"' if depth == 3 else ""
+                out.append(f'<h3{ident}>{esc(label)} {esc(g["name"])} {esc(sn)}과외</h3><p>실제 학생의 교과서·시험 범위와 현재 수준을 확인한 뒤 지도 내용을 조정합니다.</p><ul>{steps}</ul><p><a href="{prefix}{gk}-{sk}/">{esc(g["name"])} {esc(sn)} 수업 안내</a></p>')
+        return "".join(out)
+    links = []
+    for dong in sorted(school_dongs):
+        schools = [school for school in region["schools"] if school["dong"] == dong]
+        path = f"area/{slug}/{dong}/"
+        label = f"서울 {district} {dong}"
+        title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
+        desc = f"{label} 중1~중3 고1~고3 수학 영어 국어 과학 1:1 과외 상담. 학교별 내신 및 이수 과목, 방문·화상 수업, 무료 체험과 수업료 안내."
+        nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
+        items = "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools)
+        faq = [
+            (f"{dong} 방문과외 가능한 선생님이 있나요?", "재학 학교, 학년, 과목, 희망 요일과 정확한 방문 위치를 알려 주시면 실제 가능한지 상담에서 확인합니다. 화상 수업도 상담할 수 있습니다."),
+            ("다른 동의 중학교나 고등학교에 다녀도 되나요?", "거주지와 학교 소재지를 구분합니다. 실제 재학 학교 교과서·부교재와 최근 오답을 기준으로 상담하세요."),
+            ("국어·과학도 중등·고등 수업을 문의할 수 있나요?", "네. 중학생은 문학·독서·문법 및 과학 탐구·자료 해석을, 고등학생은 실제 이수 과목과 시험 범위의 지도 가능 여부를 상담할 수 있습니다."),
+            ("선생님은 어떤 기준으로 확인하나요?", "과목과 학년의 지도 범위, 설명 방식, 오답·과제 관리 방식, 학부모와 소통할 방법을 상담 과정에서 확인하세요."),
+            ("무료 체험 및 수업료는 어떻게 안내하나요?", D.PRICE_NOTE + " 무료 체험의 일정과 조건도 상담 과정에서 확인하세요."),
+        ]
+        body = f"""{nav}
+<h1>{esc(label)} 중학생·고등학생 수학·영어·국어·과학 과외</h1>
+<p class="lead">{esc(dong)}에 거주하는 중1~중3·고1~고3 학생의 수학·영어·국어·과학 1:1 과외 상담을 안내합니다. 실제 방문 가능 여부는 선생님과 시간대 확인이 필요하며, 화상 수업도 문의할 수 있습니다.</p>
+<h2>{esc(dong)} 소재 중·고등학교</h2><ul class="schools">{items}</ul>
+<p class="note">학교 소재지는 {esc(source["name"])} {esc(source["date"])} 기준입니다. 과외나루와 학교의 제휴 또는 학교별 전담 교사를 뜻하지 않습니다.</p>
+<p>{esc(notes[dong])}</p>
+{sections(dong, 3)}
+<h2>학생 수준에 맞는 상담</h2><ul><li>기초 보완: 학생이 직접 풀어 본 문제에서 개념 누락과 풀이 오류 확인</li><li>내신 대비: 실제 학교의 시험 범위와 수행평가, 서술형 준비</li><li>심화·수능: 이수 과목과 응시 과목의 기출·시간 관리 구분</li></ul>
+<h2>선생님·수업 방식 선택과 상담 순서</h2><p>거주 주소와 재학 학교, 학년, 과목, 최근 어려운 단원, 희망 요일을 전달하세요. 지도 범위와 수업 방식, 오답 관리 및 소통 조건을 확인하고 무료 체험의 가능 일정과 수업료를 상담에서 안내받으세요.</p>
+<p><a href="../../../visit/">방문과외</a> · <a href="../../../online/">화상과외</a> · <a href="../../../cost/">수업료 기준 안내</a></p>
+<h2>{esc(dong)} 과외 자주 묻는 질문</h2>{faq_html(faq)}
+<p><a class="btn btn--primary" href="../../../contact/">무료 체험 및 방문 가능 여부 상담</a></p><p><a href="../">은평구 전체 동별 과외 안내</a></p>"""
+        ld = {"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":D.SITE_URL + "/" + urllib.parse.quote(path, safe="/-_."),"inLanguage":"ko","publisher":{"@type":"Organization","name":D.SITE_NAME,"url":D.SITE_URL + "/"}}
+        write(path + "index.html", head(title, desc, path, depth=3, jsonld=[ld, faq_ld(faq)]) + f'<div class="page container"><article class="page__main">{body}</article></div>' + foot(3))
+        pages.append((path, lastmod_for(path, body), "0.6"))
+        links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 중등·고등 8개 과목·학년별 안내</a> · 중·고등학교 {len(schools)}곳</li>')
+    missing = "".join(f'<h3>{esc(dong)} 거주 중학생·고등학생 안내</h3><p>{esc(note)}</p><p>필요한 수학·영어·국어·과학 수업은 아래 8개 과목 안내를 참고하고 실제 학교와 시간대를 기준으로 상담하세요.</p>' for dong, note in missing_notes.items())
+    group_faq = [
+        ("학교가 없는 법정동에서도 과외 상담이 가능한가요?", "녹번동·수색동·역촌동 거주 학생도 학교 소재지와 별개로 실제 다니는 학교와 희망 과목을 알려 상담할 수 있습니다. 방문 가능 여부는 확인해야 합니다."),
+        ("학년별 수학·영어·국어·과학 상담은 어떻게 나뉘나요?", "중1~중3은 학교 진도와 서술형·탐구 과제, 고1~고3은 실제 이수 과목·부교재와 응시 목표를 확인하세요."),
+        ("무료 체험과 비용은 얼마인가요?", D.PRICE_NOTE + " 무료 체험 조건은 상담 시 확인하세요."),
+    ]
+    return (f'<h2>은평구 11개 법정동 중학생·고등학생 과외</h2><p>8개 법정동은 학교 소재 자료가 있어 개별 안내를 제공하고, 녹번동·수색동·역촌동은 학교 소재 자료가 없어 이 페이지에서 통합 안내합니다. 거주지와 재학 학교는 다를 수 있습니다.</p>'
+            + '<ul class="schools">' + "".join(links) + '</ul>'
+            + '<h2>학교 소재 자료가 없는 법정동의 학생 안내</h2>' + missing
+            + '<h2>은평구 중학생·고등학생 8개 검색 주제별 학습 안내</h2>' + sections("은평구", 2)
+            + '<h2>은평구 상담 자주 묻는 질문</h2>' + faq_html(group_faq)
+            + '<p><a class="btn btn--primary" href="../../contact/">학년·과목·거주지 상담 신청</a></p>')
+
 def seoul_neighborhoods(region, names, source):
+    if region["slug"] == "서울-은평구":
+        return eunpyeong_neighborhoods(region, names, source)
     if region["slug"] == "서울-용산구":
         return yongsan_neighborhoods(region, names, source)
     if region["slug"] == "서울-중구":
@@ -2058,6 +2150,13 @@ def build_area(posts):
 <h2>과목별 수업 안내</h2>
 <ul class="plain">{subj_links}</ul>
 <p>초등학생은 <a href="../../elementary/">초등 과외</a> 안내를, 수업 방식은 <a href="../../online/">화상과외</a>·<a href="../../visit/">방문과외</a> 안내를 참고하세요.</p>"""
+            if r["slug"] == "서울-은평구":
+                title = f"{region_name} 11개 법정동 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
+                desc = f"{region_name} 11개 법정동의 중1~중3 고1~고3 수학 영어 국어 과학 과외 상담. 8개 동 학교 안내, 녹번동·수색동·역촌동 통합 안내, 방문·화상 및 무료 체험."
+                body = body.replace(f"<h1>{esc(region_name)} 중·고등 수학·영어 과외</h1>", f"<h1>{esc(region_name)} 중학생·고등학생 수학·영어·국어·과학 과외</h1>", 1)
+                body = body.replace(f"{esc(region_name)} 중·고등학생의 1:1 수학·영어 과외를 상담합니다.", f"{esc(region_name)} 중·고등학생의 1:1 수학·영어·국어·과학 과외를 상담합니다.", 1)
+                extra_subjects = "".join(f'<li><a href="../../{gk}-science/">{D.GRADES[gk]["name"]} 과학 과외</a></li>' for gk in ("middle", "high"))
+                body = body.replace(subj_links, subj_links + extra_subjects, 1)
             if r["slug"] == "서울-동대문구":
                 title = f"{region_name} 중등·고등 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
                 desc = f"{region_name} 10개 동 중학생·고등학생 1:1 수학·영어·국어·과학 과외 상담. 방문 가능 여부, 화상과외, 무료 체험과 수업료 안내."
