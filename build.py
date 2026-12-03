@@ -2897,7 +2897,124 @@ def dongjak_neighborhoods(region, names, source):
             + '<h2>동작구 상담 자주 묻는 질문</h2>' + faq_html(group_faq)
             + '<p><a class="btn btn--primary" href="../../contact/">동작구 학년·과목별 무료 체험 상담</a></p>')
 
+def seocho_neighborhoods(region, names, source):
+    """서초구 전용: 학교 소재가 확인되는 6개 법정동 상세 + 나머지 3개 통합 안내."""
+    if region["slug"] != "서울-서초구":
+        raise ValueError("서초구 전용 함수")
+    legal = {"방배동", "양재동", "우면동", "원지동", "잠원동",
+             "반포동", "서초동", "내곡동", "염곡동", "신원동"}
+    if set(names) != legal:
+        raise ValueError("서초구 법정동 목록 변경: 재검토 필요")
+    by_dong = {}
+    unknown = []
+    for school in region["schools"]:
+        if school["dong"]:
+            if school["dong"] not in legal:
+                raise ValueError("서초구 학교 소재 법정동 검토 필요")
+            by_dong.setdefault(school["dong"], []).append(school)
+        else:
+            unknown.append(school)
+    missing = sorted(legal - set(by_dong))
+    if len(region["schools"]) != 28 or len(by_dong) != 7 or set(missing) != {"내곡동", "염곡동", "원지동"} or unknown:
+        raise ValueError("서초구 학교 자료 변경: 재검토 필요")
+
+    local = {
+        "반포동": "반포고·세화고·세화여고와 방배중·세화여중·신반포중·원촌중·반포중 등이 데이터에 등록되어 있습니다. 학교마다 교과서·부교재와 실제 이수 과목이 달라 학교 이름만으로 출제 경향을 단정하지 않습니다.",
+        "방배동": "동덕여중·서문여중·이수중과 동덕여고·상문고·서문여고·서울웹툰애니메이션고가 등록되어 있습니다. 일반고와 특성화고의 실제 이수 과목 및 진학 목표를 구분해 상담합니다.",
+        "서초동": "서운중·서일중·서초중과 서울고·서초고·양재고가 등록되어 있습니다. 내신 대비와 수능 과목 선택을 분리하고 시험 범위·서술형·기출 오답 자료를 우선 확인합니다.",
+        "양재동": "언남중과 언남고가 소재 학교로 등록되어 있습니다. 같은 법정동 거주 학생이라도 다른 학교에 통학할 수 있어 교과서 출판사와 부교재를 반드시 확인합니다.",
+        "우면동": "영동중이 소재 학교로 등록되어 있습니다. 우면동에 고등학교 데이터가 없다는 것이 고등학생의 수업 수요가 없다는 뜻은 아닙니다. 실제 재학 학교를 기준으로 상담합니다.",
+        "신원동": "내곡중이 소재 학교로 등록되어 있습니다. 거주지와 학교 위치가 일치하지 않을 수 있으므로 학교 시험 범위와 희망 수업 장소를 별도로 확인합니다.",
+        "잠원동": "경원중·신동중과 청담고가 소재 학교로 등록되어 있습니다. 청담고는 2026년 3월 강남구 압구정동에서 서초구 잠원동으로 이전했으며 이를 공식 발표에 따라 반영했습니다.",
+    }
+    generic = {
+        "내곡동": "제공된 중·고등학교 자료에는 내곡동 소재 학교가 별도로 기록되지 않습니다. 주민이 실제 다니는 학교와 희망 수업 장소는 별개로 확인합니다.",
+        "염곡동": "제공된 중·고등학교 자료에는 염곡동 소재 학교가 별도로 기록되지 않습니다. 학생의 학년과 과목, 재학 학교 및 방문 가능 시간을 확인합니다.",
+        "원지동": "제공된 중·고등학교 자료에는 원지동 소재 학교가 별도로 기록되지 않습니다. 재학 학교·교과서·내신 시험 범위에 맞춰 화상 또는 방문 상담을 진행합니다.",
+    }
+    grade_notes = {
+        ("middle","math"): ("정수·문자식의 계산과 식 세우기 오류 확인", "연립방정식·일차함수 그래프와 서술형 풀이", "제곱근·이차방정식 및 고등 수학 기초 점검"),
+        ("middle","english"): ("어휘·품사·문장 구조와 교과서 본문 이해", "문법·독해·영작 서술형 오답 근거 찾기", "긴 지문·어법·듣기 취약 유형 정리"),
+        ("middle","korean"): ("독서 중심 문장과 주장·근거 구별", "시·소설의 표현 방법과 글의 구조 분석", "문법·비문학·작품 비교형 서술형 연습"),
+        ("middle","science"): ("과학 용어와 관찰 사실을 분리해 설명", "실험 변인·대조군·결과 표 해석", "자료 그래프·단위·계산형 오답 검토"),
+        ("high","math"): ("공통수학 개념·계산 근거와 학교 진도 확인", "실제 이수한 대수·미적분 등 과목의 취약 단원", "응시 과목에 맞는 기출 분석과 풀이 시간 점검"),
+        ("high","english"): ("내신 교과서 및 모의고사 문장 구조 분석", "부교재·어법·서술형과 학교 시험 범위 대비", "수능 독해 지문 근거·시간 배분 검토"),
+        ("high","korean"): ("공통국어 독서·문학·언어 개념 점검", "학교 이수 과목별 작품·독서 정보 구조 파악", "기출 오답 근거와 독서·문학 시간 관리"),
+        ("high","science"): ("통합과학 탐구 자료·기본 개념 이해", "실제 이수 과학 과목별 실험·계산 오답 보완", "응시 체제와 이수 과목에 맞는 자료 해석"),
+    }
+    def sections(area, depth):
+        prefix = "../" * depth
+        result = []
+        for gk, marker in (("middle", "중"), ("high", "고")):
+            grade = D.GRADES[gk]
+            result.append(f'<h2>{esc(area)} {esc(grade["full"])} 수학·영어·국어·과학 과외</h2>')
+            for sk in ("math", "english", "korean", "science"):
+                subject = D.SUBJECTS[sk]["name"]
+                ident = f' id="{gk}-{sk}"' if depth == 3 else ""
+                items = "".join(f'<li>{marker}{i}: {esc(t)}</li>' for i, t in enumerate(grade_notes[gk,sk], 1))
+                result.append(f'<h3{ident}>{esc(area)} {esc(grade["name"])} {esc(subject)}과외</h3>'
+                              f'<p>학생의 실제 교과서·진도·최근 오답을 먼저 확인하고 개인별 보완 순서를 정합니다.</p>'
+                              f'<ul>{items}</ul><p><a href="{prefix}{gk}-{sk}/">{esc(grade["name"])} {esc(subject)} 수업 안내</a></p>')
+        return "".join(result)
+
+    links = []
+    for dong in sorted(by_dong):
+        path = f'area/{region["slug"]}/{dong}/'
+        label = f'서울 서초구 {dong}'
+        title = f'{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}'
+        desc = f'{label} 중1~중3 고1~고3 4과목 과외. 실제 학교별 내신·서술형·수능 학습 방향, 방문·화상 가능 여부, 선생님 선정과 무료 체험 상담.'
+        schools = by_dong[dong]
+        school_html = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        faq = [
+            (f"{dong} 방문과외를 받을 수 있나요?", "방문 수업은 거주지, 학년·과목·요일에 맞는 선생님이 있는지 상담 후 확인합니다. 즉시 가능하다고 보장하지 않으며 화상 수업도 비교합니다."),
+            ("서초구의 다른 동에 있는 학교에 다녀도 되나요?", "네. 거주지와 재학 학교는 다릅니다. 실제 학교의 교과서·시험 범위·과제 자료를 알려 주시면 상담에 참고합니다."),
+            ("중등·고등 국어와 과학도 상담하나요?", "중학생은 독서·문학·문법, 탐구·자료 해석을 살피고 고등학생은 실제 이수 교과와 시험 체제를 확인한 뒤 가능한 지도 과목을 안내합니다."),
+            ("선생님은 어떤 기준으로 알아보나요?", "지도 가능한 학년·과목, 설명 방식, 시간대, 숙제·오답 관리와 학부모 소통 방식을 상담에서 확인합니다. 특정 학교 전담 선생님 보유를 주장하지 않습니다."),
+            ("무료 체험과 수업료를 어떻게 확인하나요?", D.PRICE_NOTE + " 무료 체험 적용 조건과 가능한 일정 역시 상담 단계에서 확인합니다."),
+        ]
+        nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), ("서초구", "area/서울-서초구/"), (dong, None))
+        body = (nav + f'<h1>{esc(label)} 중학생·고등학생 수학·영어·국어·과학 과외</h1>'
+                + f'<p class="lead">{esc(dong)} 거주 중1~중3·고1~고3 학생을 위한 1:1 과외 상담 안내입니다. 수학·영어·국어·과학과 방문·화상 수업의 가능 여부는 실제 상담에서 확인합니다.</p>'
+                + f'<h2>{esc(dong)} 소재 중·고등학교</h2><ul class="schools">{school_html}</ul>'
+                + f'<p class="note">학교 소재 자료: {esc(source["name"])} {esc(source["date"])}. 과외나루와 학교의 제휴 또는 학교 전담 선생님을 의미하지 않습니다.</p>'
+                + f'<p>{esc(local[dong])}</p>' + sections(dong, 3)
+                + '<h2>학생 수준별 학습 상담</h2><ul>'
+                + '<li>기초 단계: 최근 직접 푼 문제로 개념 누락과 계산·독해 실수를 구분합니다.</li>'
+                + '<li>학교 내신: 실제 교과서·부교재·수행평가 공지와 서술형 범위를 확인합니다.</li>'
+                + '<li>심화 및 수능: 학교 이수 과목과 현재 응시 체제, 기출 오답·시간 배분을 구분합니다.</li></ul>'
+                + '<h2>선생님 선정과 수업 관리 확인</h2><p>상담 시 학생의 학교·학년·과목·취약 단원·희망 요일을 확인합니다. 선생님의 과목 지도 가능 범위, 숙제·오답 관리 방법, 학부모와의 수업 소통 방식도 함께 비교하세요. 확인되지 않은 배정이나 성적 향상을 보장하지 않습니다.</p>'
+                + '<h2>방문·화상 및 수업료</h2><p>방문은 이동 가능 시간과 담당 선생님을 확인해야 합니다. 화상 수업은 학습 습관과 화면 집중도를 함께 고려합니다. 실제 수업료와 무료 체험 조건은 상담에서 안내합니다.</p>'
+                + '<p><a href="../../../visit/">방문과외</a> · <a href="../../../online/">화상과외</a> · <a href="../../../cost/">수업료 안내</a></p>'
+                + f'<h2>{esc(dong)} 과외 자주 묻는 질문</h2>' + faq_html(faq)
+                + '<p><a class="btn btn--primary" href="../../../contact/">무료 체험·가능 시간 상담하기</a></p>'
+                + '<p><a href="../">서초구 전체 법정동 안내</a></p>')
+        ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
+              "description": desc, "url": D.SITE_URL + "/" + urllib.parse.quote(path, safe="/-_."),
+              "inLanguage": "ko", "publisher": {"@type": "Organization", "name": D.SITE_NAME, "url": D.SITE_URL + "/"}}
+        write(path + "index.html", head(title, desc, path, depth=3, jsonld=[ld, faq_ld(faq)])
+              + f'<div class="page container"><article class="page__main">{body}</article></div>' + foot(3))
+        pages.append((path, lastmod_for(path, body), "0.6"))
+        links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 중등·고등 8개 과목·학년별 안내</a> · 소재 학교 {len(schools)}곳</li>')
+    missing_html = "".join(f'<h3>{esc(dong)} 거주 중학생·고등학생 안내</h3><p>{esc(generic[dong])} 실제 재학 학교와 학생의 학년·과목, 방문 희망 시간대를 확인합니다.</p>' for dong in missing)
+    group_faq = [
+        ("내곡동·염곡동·원지동에서도 과외 상담이 가능한가요?", "네. 학교 소재 기록이 없더라도 그 동에 거주하는 학생의 과외 상담은 가능합니다. 방문 가능 선생님은 실제 조건을 확인해야 합니다."),
+        ("서초구 학교별 내신 출제 경향을 알고 있나요?", "학교별 시험 경향이나 특정 학교 전문 교사 보유를 보장하지 않습니다. 실제 학생의 교과서·시험 범위·기출 및 수행평가 공지를 확인해 계획을 세웁니다."),
+        ("청담고가 잠원동에 있는 것이 맞나요?", "서울 서초구는 청담고등학교가 2026년 3월 3일 잠원동으로 이전 개교했다고 발표했습니다. 이전 주소가 남은 데이터를 최신 공식 안내와 대조했습니다."),
+        ("무료 체험과 수업료는 어떻게 안내되나요?", D.PRICE_NOTE + " 실제 가능한 일정, 방문·화상 조건을 상담에서 확인합니다."),
+    ]
+    return (f'<h2>서초구 10개 법정동 중학생·고등학생 8개 과목 안내</h2>'
+            + '<p>학교 소재가 확인되는 반포동·방배동·서초동·양재동·우면동·신원동·잠원동은 독립 상세 안내를 제공하며, 내곡동·염곡동·원지동은 구 대표 페이지에서 통합 안내합니다. 학교 데이터의 소재 기록과 학생의 거주지는 별개입니다.</p>'
+            + '<ul class="schools">' + "".join(links) + '</ul>'
+            + '<h2>학교 소재 기록이 없는 법정동 상담</h2>' + missing_html
+            + '<p class="note">청담고의 잠원동 이전과 반포중의 반포동 소재는 확인된 공개 자료를 근거로 학교 데이터의 법정동 표기를 바로잡았습니다. 이 사실은 학교 제휴나 선생님 보유를 의미하지 않습니다.</p>'
+            + '<h2>서초구 중1~중3·고1~고3 과목별 학습 안내</h2>' + sections("서초구", 2)
+            + '<h2>서초구 과외 상담 자주 묻는 질문</h2>' + faq_html(group_faq)
+            + '<p><a class="btn btn--primary" href="../../contact/">서초구 학년·과목별 무료 체험 상담</a></p>')
+
+
 def seoul_neighborhoods(region, names, source):
+    if region["slug"] == "서울-서초구":
+        return seocho_neighborhoods(region, names, source)
     if region["slug"] == "서울-동작구":
         return dongjak_neighborhoods(region, names, source)
     if region["slug"] == "서울-관악구":
@@ -3057,6 +3174,13 @@ def build_area(posts):
 <h2>과목별 수업 안내</h2>
 <ul class="plain">{subj_links}</ul>
 <p>초등학생은 <a href="../../elementary/">초등 과외</a> 안내를, 수업 방식은 <a href="../../online/">화상과외</a>·<a href="../../visit/">방문과외</a> 안내를 참고하세요.</p>"""
+            if r["slug"] == "서울-서초구":
+                title = f"{region_name} 10개 법정동 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
+                desc = f"{region_name} 반포·방배·서초·잠원 등 10개 법정동 중1~중3 고1~고3 4과목 1:1 과외 상담. 7개 동 학교별 상세 안내와 3개 동 통합 안내, 방문·화상·무료 체험."
+                body = body.replace(f"<h1>{esc(region_name)} 중·고등 수학·영어 과외</h1>", f"<h1>{esc(region_name)} 중학생·고등학생 수학·영어·국어·과학 과외</h1>", 1)
+                body = body.replace(f"{esc(region_name)} 중·고등학생의 1:1 수학·영어 과외를 상담합니다.", f"{esc(region_name)} 중·고등학생의 1:1 수학·영어·국어·과학 과외를 상담합니다.", 1)
+                science_links = "".join(f'<li><a href="../../{gk}-science/">{D.GRADES[gk]["name"]} 과학 과외</a></li>' for gk in ("middle", "high"))
+                body = body.replace(subj_links, subj_links + science_links, 1)
             if r["slug"] == "서울-동작구":
                 title = f"{region_name} 9개 법정동 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
                 desc = f"{region_name} 9개 법정동 중1~중3 고1~고3 4과목 과외 상담. 학교 소재 6개 동 상세 정보, 3개 동 통합 안내, 방문·화상 수업과 무료 체험."
