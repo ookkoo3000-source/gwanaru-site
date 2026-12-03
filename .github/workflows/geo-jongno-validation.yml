@@ -40,6 +40,7 @@ jobs:
           hub = (root / 'index.html').read_text(encoding='utf-8')
           for n in dongs:
               assert n in hub, n
+          assert '87개 법정동' in hub and '74개 법정동' in hub
           for p in expected:
               html=Path(p).read_text(encoding='utf-8')
               assert 'contact/' in html and '과외나루' in html and 'canonical' in html, p
