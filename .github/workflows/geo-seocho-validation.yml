@@ -41,6 +41,7 @@ jobs:
           assert sum(s["level"]=="중학교" for s in reg["schools"])==16
           assert sum(s["level"]=="고등학교" for s in reg["schools"])==12
           assert len([s for s in reg["schools"] if not s["dong"]])==1
+          assert {s["name"] for s in reg["schools"] if s["dong"] not in names}=={"반포중학교","청담고등학교"}
           expected={str(root/d/"index.html") for d in school_dongs}|{str(root/"index.html")}
           assert {str(p) for p in root.rglob("index.html")}==expected
           hub=(root/"index.html").read_text()
