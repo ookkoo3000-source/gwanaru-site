@@ -41,6 +41,7 @@ jobs:
           for n in dongs:
               assert n in hub, n
           assert '36개 법정동' in hub and '27개 법정동' in hub
+          assert hub.count('행정동 관할 법정동 과외 상담')==14
           for p in expected:
               html=Path(p).read_text(encoding='utf-8')
               assert 'contact/' in html and '과외나루' in html and 'canonical' in html, p
