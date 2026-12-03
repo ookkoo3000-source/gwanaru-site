@@ -36,6 +36,8 @@ jobs:
           school_dongs = {s['dong'] for s in region['schools'] if s['dong'] in dongs}
           # Original NEIS records have 2 missing dong names and 1 out-of-district name: do not invent locations.
           assert len(dongs)==74 and len(school_dongs)==8 and len(region['schools'])==19
+          unmatched=[s for s in region['schools'] if s['dong'] not in dongs]
+          assert len(unmatched)==3 and sum(not s['dong'] for s in unmatched)==2
           expected = {str(root / n / 'index.html') for n in school_dongs} | {str(root / 'index.html')}
           assert {str(p) for p in root.rglob('index.html')} == expected
           hub = (root / 'index.html').read_text(encoding='utf-8')
