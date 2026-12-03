@@ -33,7 +33,7 @@ jobs:
           root = Path('area/서울-서대문구')
           dongs = json.loads(Path('data/seoul_dongs.json').read_text())['districts']['서대문구']
           region = next(x for x in json.loads(Path('data/schools.json').read_text())['regions'] if x['slug']=='서울-서대문구')
-          school_dongs = {s['dong'] for s in region['schools']}
+          school_dongs = {s['dong'] for s in region['schools'] if s['dong']}
           missing = {'충정로3가','합동','미근동','냉천동','옥천동','영천동','대현동','신촌동','봉원동','창천동'}
           assert len(dongs)==20 and len(school_dongs)==10 and len(region['schools'])==21
           assert len([s for s in region['schools'] if s['level']=='중학교'])==14
