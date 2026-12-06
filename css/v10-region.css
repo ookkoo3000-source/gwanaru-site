@@ -1,0 +1,106 @@
+.gn-v10-region *{box-sizing:border-box}
+.gn-v10-region{margin:0;font-family:Pretendard,"Noto Sans CJK KR",Arial,sans-serif;color:#183d30;background:#fff;line-height:1.7}
+.gn-v10-region a{color:#24563e}
+.gn-v10-region header{background:#fff;border-bottom:1px solid #e1e7dd}
+.gn-v10-region header .bar{max-width:1160px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.gn-v10-region header a{text-decoration:none;font-weight:750}
+.gn-v10-region .brand{font-size:24px;letter-spacing:-.07em}
+.gn-v10-region .r-btn{display:inline-block;background:#204c3b;color:white;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+.gn-v10-region .r-wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.gn-v10-region .r-hero{background:#eaf0e5;padding:44px 0 52px}
+.gn-v10-region .crumb{font-size:13px;color:#526958;margin:0 0 24px}
+.gn-v10-region .r-hero h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.055em;line-height:1.17;margin:10px 0 16px}
+.gn-v10-region .r-hero p{max-width:760px;color:#435e4e;font-size:17px}
+.gn-v10-region .r-kicker{font-size:12px;letter-spacing:.12em;font-weight:800;color:#547660}
+.gn-v10-region .r-facts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.gn-v10-region .r-facts span{background:#fff;padding:10px 16px;border-radius:8px;font-weight:750}
+.gn-v10-region .r-section{padding:50px 0}
+.gn-v10-region .r-section h2{font-size:32px;letter-spacing:-.045em;line-height:1.3;margin:0 0 18px}
+.gn-v10-region .r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gn-v10-region .r-card{border:1px solid #dbe5d8;padding:20px;border-radius:14px;background:white}
+.gn-v10-region .r-card h3{font-size:19px;margin:0 0 8px}
+.gn-v10-region .r-card p{margin:0;color:#4b6254}
+.gn-v10-region .r-note{font-size:13px;color:#627166}
+.gn-v10-region .r-section.alt{background:#f5f6f1}
+.gn-v10-region .r-faq details{padding:15px 0;border-bottom:1px solid #dae3d8}
+.gn-v10-region .r-faq summary{font-weight:700;cursor:pointer}
+.gn-v10-region .r-faq p{color:#4b6254}
+.gn-v10-region footer{background:#193e32;color:#e1e8dc;padding:28px 0}
+.gn-v10-region footer a{color:white}
+@media(max-width:760px){.gn-v10-region .r-wrap{width:calc(100% - 32px)}
+.gn-v10-region .r-grid{grid-template-columns:1fr}
+.gn-v10-region .r-hero{padding:28px 0}
+.gn-v10-region .r-section{padding:32px 0}
+.gn-v10-region header .bar{padding:12px 16px}
+.gn-v10-region .r-facts{gap:6px}
+.gn-v10-region .r-facts span{font-size:13px}
+.gn-v10-region .r-hero p{font-size:15px}}
+.gn-v10-region .r-hero .r-facts span{font-size:14px}
+.gn-v10-region .r-hero .r-cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:24px 0 0}
+.gn-v10-region .r-jump{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.gn-v10-region .r-section .r-prose{max-width:880px}
+.gn-v10-region .r-prose p{margin:0 0 16px;color:#40584a;font-size:16px;line-height:1.9}
+.gn-v10-region .r-prose h3{font-size:21px;margin:28px 0 9px;letter-spacing:-.025em}
+.gn-v10-region .r-card a{display:inline-block;margin-top:12px;font-size:14px;font-weight:750}
+.gn-v10-region .r-table{overflow:auto;border:1px solid #dce4da;border-radius:12px}
+.gn-v10-region .r-table table{border-collapse:collapse;width:100%;min-width:510px;background:white;font-size:14px}
+.gn-v10-region .r-table th,.gn-v10-region .r-table td{padding:12px 15px;text-align:left;border-bottom:1px solid #e0e6de}
+.gn-v10-region .r-table th{background:#e9efe5}
+.gn-v10-region .r-table tr:last-child td{border-bottom:0}
+.gn-v10-region .r-end{background:#e8eee4;padding:26px;border-radius:16px}
+.gn-v10-region .r-end p{margin:0 0 16px}
+.gn-v10-region .r-nav{font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.gn-v10-region .r-nav a{font-weight:600}
+.gn-v10-region .r-section .r-card p{line-height:1.8}
+.gn-v10-region .r-example{border-left:3px solid #70937b;padding:16px 20px;background:#f0f3eb;margin:20px 0;color:#324b3b}
+.gn-v10-region .r-example p{margin:6px 0}
+.gn-v10-region .r-example strong{color:#204c3b}
+.gn-v10-region .r-hero h1{max-width:950px}
+.gn-v10-region .r-section h2{max-width:900px}
+.gn-v10-region .r-section .r-lead{font-size:17px;max-width:870px;color:#536b5b;margin:0 0 22px}
+@media(max-width:760px){.gn-v10-region .r-prose p{font-size:15px}
+.gn-v10-region .r-section h2{font-size:27px}
+.gn-v10-region .r-nav{display:none}
+.gn-v10-region .r-hero .r-cta-row{gap:12px}
+.gn-v10-region .r-table table{min-width:450px}}
+.gn-v10-region .tuition{--ink:#173e32;--muted:#566a60;--line:#dce4da;color:var(--ink);padding:72px 0;background:#f4f5ef}
+.gn-v10-region .tuition *{box-sizing:border-box}
+.gn-v10-region .tuition .t-wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.gn-v10-region .tuition .t-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;color:#547660}
+.gn-v10-region .tuition h2{font-size:clamp(26px,3.5vw,43px);line-height:1.25;letter-spacing:-.05em;margin:12px 0}
+.gn-v10-region .tuition .t-lead{color:var(--muted);line-height:1.75;margin:0 0 28px}
+.gn-v10-region .tuition .t-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;border:1px solid var(--line);background:#fff;padding:28px;border-radius:22px}
+.gn-v10-region .tuition fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+.gn-v10-region .tuition legend{font-weight:750;margin-bottom:10px}
+.gn-v10-region .tuition .t-options{display:flex;flex-wrap:wrap;gap:8px}
+.gn-v10-region .tuition label{position:relative;display:inline-flex;cursor:pointer}
+.gn-v10-region .tuition input{position:absolute;opacity:0;width:1px;height:1px}
+.gn-v10-region .tuition label span{padding:10px 14px;display:block;border:1px solid var(--line);border-radius:99px;font-size:14px;background:#fff;color:#284638}
+.gn-v10-region .tuition input:checked+span{background:#244c3c;color:#fff;border-color:#244c3c}
+.gn-v10-region .tuition input:focus-visible+span{outline:3px solid #bf9c55;outline-offset:3px}
+.gn-v10-region .tuition .t-result{background:#193e32;color:#fff;padding:30px;border-radius:16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.gn-v10-region .tuition .t-result p{color:#dce9df;font-size:14px;line-height:1.6;margin:5px 0}
+.gn-v10-region .tuition .t-total{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.06em;font-weight:800;line-height:1.2;margin:10px 0 14px;word-break:keep-all}
+.gn-v10-region .tuition .t-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;border-top:1px solid #ffffff30;padding-top:16px}
+.gn-v10-region .tuition .t-metrics span{display:block;font-size:12px;color:#b7d0bf}
+.gn-v10-region .tuition .t-metrics b{display:block;font-size:17px;color:#fff;margin:3px 0}
+.gn-v10-region .tuition a.t-cta{display:block;text-align:center;text-decoration:none;background:#e2eacb;color:#183e32;border-radius:8px;padding:14px;font-weight:800;margin-top:16px}
+.gn-v10-region .tuition .t-note{font-size:13px;color:#53695b;line-height:1.7;margin:14px 0}
+.gn-v10-region .tuition .t-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:white}
+.gn-v10-region .tuition table{border-collapse:collapse;width:100%;min-width:480px;text-align:center;font-size:14px}
+.gn-v10-region .tuition th,.gn-v10-region .tuition td{padding:15px 10px;border-bottom:1px solid var(--line)}
+.gn-v10-region .tuition th{background:#e7ede3;font-weight:750}
+.gn-v10-region .tuition tr:last-child td{border-bottom:0}
+.gn-v10-region .tuition td small{display:block;color:#607367;margin-top:5px}
+.gn-v10-region .tuition h3{margin:28px 0 12px;font-size:21px}
+.gn-v10-region .tuition .t-preview{font-size:12px;color:#78603a;background:#f6edd9;padding:10px 14px;border-radius:8px;margin:0 0 18px}
+.gn-v10-region .tuition .t-result a:focus-visible{outline:3px solid #fff}
+.gn-v10-region .pilot-links{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.gn-v10-region .pilot-links a{display:inline-block;padding:10px 15px;border:1px solid #cbd8cc;background:#fff;color:#254e3c;text-decoration:none;border-radius:8px;font-weight:650}
+.gn-v10-region .pilot-links a:hover{background:#e5eee3}
+@media(max-width:760px){.gn-v10-region .tuition{padding:44px 0}
+.gn-v10-region .tuition .t-wrap{width:calc(100% - 32px)}
+.gn-v10-region .tuition .t-panel{grid-template-columns:1fr;padding:16px;gap:8px}
+.gn-v10-region .tuition .t-result{padding:22px}
+.gn-v10-region .tuition label span{padding:10px 12px}
+.gn-v10-region .tuition table{font-size:13px;min-width:410px}}

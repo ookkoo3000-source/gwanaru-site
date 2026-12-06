@@ -3660,6 +3660,8 @@ if __name__ == "__main__":
     build_keyword_pages(posts)
     build_area(posts)
     build_blog(posts)
+    from data.geo_v10_release import apply as apply_v10
+    apply_v10(globals())
     build_feeds(posts)
     sys.stdout.reconfigure(encoding="utf-8")
     print(f"완료: 페이지 {len(pages)}개 (블로그 글 {len(posts)}개) → {OUT}")

@@ -1,0 +1,18 @@
+{
+  "home.html": "/",
+  "cost.html": "/cost/",
+  "songpa.html": "/area/서울-송파구/",
+  "jamsil.html": "/area/서울-송파구/잠실동/",
+  "jamsil-middle.html": "/area/서울-송파구/잠실동/middle/",
+  "jamsil-high.html": "/area/서울-송파구/잠실동/high/",
+  "jamsil-middle-math.html": "/area/서울-송파구/잠실동/middle-math/",
+  "jamsil-middle-english.html": "/area/서울-송파구/잠실동/middle-english/",
+  "jamsil-middle-korean.html": "/area/서울-송파구/잠실동/middle-korean/",
+  "jamsil-middle-science.html": "/area/서울-송파구/잠실동/middle-science/",
+  "jamsil-high-math.html": "/area/서울-송파구/잠실동/high-math/",
+  "jamsil-high-english.html": "/area/서울-송파구/잠실동/high-english/",
+  "jamsil-high-korean.html": "/area/서울-송파구/잠실동/high-korean/",
+  "jamsil-high-science.html": "/area/서울-송파구/잠실동/high-science/",
+  "sincheon.html": "/area/서울-송파구/신천동/",
+  "sincheon-middle-math.html": "/area/서울-송파구/신천동/middle-math/"
+}
