@@ -2,8 +2,20 @@
 // 여기서 하는 일: 모바일 메뉴, 상담 신청서 전송(AJAX), 하단 고정 버튼이 입력창을 가리지 않게 숨기기, 클릭 측정(GA4가 설정된 경우에만).
 
 // 측정: 연락처·상담 내용 같은 개인정보는 보내지 않습니다. 이벤트 이름만 보냅니다.
+// 방문 보고(텔레그램): 페이지 주소, 유입 경로, 무작위 방문자 번호만 보냅니다. 주소가 비어 있으면 아무것도 보내지 않습니다.
+const VISIT_REPORT = 'https://visit-report.ookkoo12.workers.dev/e';
+function visitReport(name) {
+  if (!VISIT_REPORT || navigator.webdriver || !/(^|\.)edumegong\.co\.kr$/.test(location.hostname)) return;
+  try {
+    let v = localStorage.getItem('vr_id');
+    if (!v) { v = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('vr_id', v); }
+    const body = JSON.stringify({ t: name, p: location.pathname, l: sessionStorage.getItem('landing') || location.href, r: sessionStorage.getItem('referrer') || document.referrer, v });
+    if (!(navigator.sendBeacon && navigator.sendBeacon(VISIT_REPORT, body))) fetch(VISIT_REPORT, { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {});
+  } catch (_) {}
+}
 function track(name, params) {
   if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, params || {}));
+  visitReport(name);
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-track]');
@@ -18,6 +30,7 @@ document.addEventListener('click', (e) => {
       sessionStorage.setItem('referrer', document.referrer || '(직접 접속)');
     }
   } catch (_) {}
+  visitReport('pageview');
 })();
 
 // 1. 모바일 메뉴
