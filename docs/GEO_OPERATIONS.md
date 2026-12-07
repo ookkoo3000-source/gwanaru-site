@@ -23,3 +23,8 @@
 ### 일정표 조회일 표시와 두 학교 원고 검사
 
 전체 855개 HTML SEO 검사, 사이트맵 URL 854개 집합 비교, V13 운영 원고 168/168 검사, 나이스 저장본 49개교 검사 통과. 오래된 일정 숨김과 학사일정 실제 조회일 표시는 날짜를 바꾼 렌더링으로 확인했다.
+
+- 운영 배포 커밋 `57461bd`. 운영 학교 대표 49개 페이지에서 학사일정 조회일과 수정한 FAQ를 확인했고, 운영 사이트맵 854개 URL이 로컬 검증본과 일치했다. [자동 배포](https://github.com/ookkoo3000-source/gwanaru-site/actions/runs/47763970595)
+- 배포 직후 같은 웹 검색어를 재조회했다. 순공 창덕여고 수학과 드림과외 잠실여고 과학 페이지가 반환됐고 과외나루의 두 대표 페이지는 확인되지 않았다. 배포 직후 표본에는 최신 페이지의 재크롤링 여부가 확인되지 않아 순위 변화로 해석하지 않는다. [창덕여고 수학 결과](https://sungongclass.com/schools/seoul/songpa/changdeokyeoja-h/math/) · [잠실여고 과학 결과](https://dreamtutor.kr/%EC%9E%A0%EC%8B%A4%EC%97%AC%EC%9E%90%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90%EA%B3%BC%ED%95%99%EA%B3%BC%EC%99%B8)
+
+- 동일 커밋에서 49개교 나이스 수집, 전체 빌드·SEO 검사 및 재배포까지 수동 갱신으로 다시 확인했다. [수동 갱신 실행](https://github.com/ookkoo3000-source/gwanaru-site/actions/runs/47763971005)
