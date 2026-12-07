@@ -37,4 +37,7 @@ python -X utf8 -m v13 status 서울-송파구 [--state 보완필요]
 - `python -X utf8 -m v13 compare-v12`: 엔진 출력이 마천동 운영 페이지와 동일한지(리팩터링 후 필수).
 - 원고 작성 중 확인은 `python -X utf8 tools_v13_lint.py v13_content/<slug>/<파일>.py`(상태 파일 변경 없음). 여러 창에서 동시에 `v13 build/check`를 돌리지 않는다(status.json 경합).
 - 동 대표·학년 대표 페이지에는 엔진이 그 동 소재 학교 목록(학교 페이지 링크 포함)을, 학교 페이지에는 공식 정보·일정 표를 자동 삽입한다(data-auto). 원고에 학교 목록을 다시 쓰지 않는다.
+- 송파구 현황(2026-12-07): 학교 대표 49곳·동 페이지 13개 동 전부 운영 배포. 잠실동 11페이지와 신천동 대표·middle-math, 송파구 대표는 V10 편집 페이지라 V13으로 덮어쓰지 않는다(status에 V10 표기). 마천동은 V12 경로 유지. 학교별 과목 페이지(49×4=196)는 고유 콘텐츠 부족으로 보류.
+- 동 원고는 `<동>.py`(대표·middle·high·middle-math·middle-english) + `<동>_subjects.py`(나머지 6)로 나뉜다. 한 파일만 lint하면 엔진 자동 링크(빵부스러기·관련 안내) 때문에 「깨진 내부 링크」가 날 수 있으니 두 파일을 함께 넘긴다.
+- 배포 절차 한 번에: release add(+기존 URL은 replace) → build/check(검증) → build.py → tools_seo_check → check --prod → 커밋·푸시 → record. 다른 구에 쓸 때는 scratchpad의 deploy_dong.sh 같은 묶음 스크립트를 레포 밖에 두고 쓴다.
 - 완료된 원고는 다시 쓰지 않는다. 같은 자료를 다시 조사하지 말고 `data/v13/`를 먼저 본다. 관련 없는 소스 전체 분석 금지.
