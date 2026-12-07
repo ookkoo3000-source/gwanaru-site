@@ -1591,12 +1591,12 @@
    "url": "https://edumegong.co.kr/school/가원중학교-7130166/science/"
   },
   "school/거원중학교-7130170/": {
-   "commit": "",
+   "commit": "0ee1644",
    "content": "v13_content/서울-송파구/school-7130170.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/거원중학교-7130170/"
   },
