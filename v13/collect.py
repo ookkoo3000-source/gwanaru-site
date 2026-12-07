@@ -86,13 +86,13 @@ def fetch_schedule(s, frm, to):
     rows = body["row"]
     if (metadata["RESULT"]["CODE"] != "INFO-000" or not rows
             or len(rows) != metadata["list_total_count"]):
-        raise ValueError("??? ???? ??? ?? ?? ???? ?????.")
+        raise ValueError("나이스 학사일정 응답의 전체 행을 확인하지 못했습니다.")
     ev = []
     for row in rows:
         ymd = row["AA_YMD"]
         if (row["SD_SCHUL_CODE"] != s["code"] or row["ATPT_OFCDC_SC_CODE"] != s["office_code"]
                 or not re.fullmatch(r"[0-9]{8}", ymd) or not frm <= ymd <= to):
-            raise ValueError("??? ???? ??? ?? ?? ??? ???? ????.")
+            raise ValueError("나이스 학사일정 응답의 학교 또는 날짜가 일치하지 않습니다.")
         name = (row["EVENT_NM"] or "").strip()
         if KEEP.search(name) and not DROP.search(name):
             ev.append((ymd, name, row.get("ONE_GRADE_EVENT_YN") or ""))

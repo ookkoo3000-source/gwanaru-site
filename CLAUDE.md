@@ -48,3 +48,5 @@ python -X utf8 -m v13 status 서울-송파구 [--state 보완필요]
 - 로컬 갱신은 `python -X utf8 -m v13.schedules`, 저장된 학년도와 조회일 검사는 `python -X utf8 -m v13.schedules --check`입니다. Actions는 저장소 비밀 `NEIS_KEY`를 사용합니다.
 - 학년도 범위는 한국 날짜 기준 3월 1일부터 다음 해 2월 말까지입니다. 조회 후 14일이 지난 일정은 새로 빌드하는 학교 페이지에서 숨깁니다. 갱신이나 검사가 실패하면 기존 일정과 배포본을 유지하며 Actions 실패 기록에서 확인할 수 있습니다.
 - 기존 학교 원고에서 날짜를 수정할 때는 학교 공식 정보의 자동 일정표를 안내하고, 본문과 FAQ에는 평가 전후에 할 일을 씁니다. 날짜가 제목에 명시된 기존 블로그 일정 글은 해당 기간 자료로 유지합니다.
+
+전국 GEO 운영 기준과 작업 기록은 [docs/GEO_OPERATIONS.md](docs/GEO_OPERATIONS.md)에서 이어서 관리한다.

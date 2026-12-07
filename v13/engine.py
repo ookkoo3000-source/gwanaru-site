@@ -220,7 +220,7 @@ def school_info_section(code):
              '<div class="r-table"><table><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody>'
              + "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows) + "</tbody></table></div>"]
     if not schedule_current:
-        parts.append('<p class="r-note">?? ??? ??? ????? ?? ????. ????? ??? ?? ???? ?????.</p>')
+        parts.append('<p class="r-note">현재 학년도 학사일정의 최신 조회 결과를 확인할 수 없습니다. 시험과 방학 날짜는 학교 공지에서 확인해 주세요.</p>')
     elif sch.get("registered"):
         exams = [x for x in sch["events"] if x["kind"] == "exam"]
         cal = [x for x in sch["events"] if x["kind"] != "exam"]
@@ -232,10 +232,10 @@ def school_info_section(code):
             parts.append('<h3 style="margin:26px 0 10px;font-size:21px">방학·개학·입학·졸업</h3>'
                          '<div class="r-table"><table><thead><tr><th scope="col">일정명</th><th scope="col">날짜</th></tr></thead><tbody>'
                          + "".join(f"<tr><td>{e(x['name'])}</td><td>{_fmt_range(x)}</td></tr>" for x in cal) + "</tbody></table></div>")
-        parts.append(f'<p class="r-note">학사일정: 나이스 교육정보 개방포털 학사일정({sch["from"][:4]}-{sch["from"][4:6]}-{sch["from"][6:]} ~ {sch["to"][:4]}-{sch["to"][4:6]}-{sch["to"][6:]}, {e(fetched)} 수집). '
+        parts.append(f'<p class="r-note">학사일정: 나이스 교육정보 개방포털 학사일정({sch["from"][:4]}-{sch["from"][4:6]}-{sch["from"][6:]} ~ {sch["to"][:4]}-{sch["to"][4:6]}-{sch["to"][6:]}, {e(schedule_fetched)} 조회). '
                      '학교가 등록한 그대로 옮겼고 시험 범위·과목은 담지 않습니다. 변경될 수 있으므로 학교 공지를 우선하세요.</p>')
     else:
-        parts.append('<p class="r-note">이 학교는 조회 기간에 나이스 학사일정을 등록하지 않아 시험·방학 날짜를 싣지 않았습니다. 학교 공지로 확인하세요.</p>')
+        parts.append(f'<p class="r-note">{e(schedule_fetched)} 조회 기준, 나이스에서 등록된 학사일정을 찾을 수 없습니다. 시험과 방학 날짜는 학교 공지에서 확인해 주세요.</p>')
     parts.append(f'<p class="r-note">학교 기본 정보: 나이스 교육정보 개방포털 학교기본정보({e(fetched)} 수집). {C.DISCLAIMER}. 재학 여부와 배정은 교육지원청·학교 기준을 따릅니다.</p>')
     parts.append("</div></section>")
     return "".join(parts)
