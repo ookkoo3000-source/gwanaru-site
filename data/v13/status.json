@@ -1441,12 +1441,12 @@
    "url": "https://edumegong.co.kr/area/서울-송파구/풍납동/middle/"
   },
   "school/가락고등학교-7010057/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010057.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/가락고등학교-7010057/"
   },
@@ -1491,12 +1491,12 @@
    "url": "https://edumegong.co.kr/school/가락고등학교-7010057/science/"
   },
   "school/가락중학교-7130165/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130165.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/가락중학교-7130165/"
   },
@@ -1541,12 +1541,12 @@
    "url": "https://edumegong.co.kr/school/가락중학교-7130165/science/"
   },
   "school/가원중학교-7130166/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130166.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/가원중학교-7130166/"
   },
@@ -1591,7 +1591,7 @@
    "url": "https://edumegong.co.kr/school/가원중학교-7130166/science/"
   },
   "school/거원중학교-7130170/": {
-   "commit": "0ee1644",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130170.py",
    "issues": [],
    "note": "",
@@ -1641,12 +1641,12 @@
    "url": "https://edumegong.co.kr/school/거원중학교-7130170/science/"
   },
   "school/덕수고등학교-7010808/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010808.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/덕수고등학교-7010808/"
   },
@@ -1691,12 +1691,12 @@
    "url": "https://edumegong.co.kr/school/덕수고등학교-7010808/science/"
   },
   "school/문정고등학교-7010701/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010701.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/문정고등학교-7010701/"
   },
@@ -1741,12 +1741,12 @@
    "url": "https://edumegong.co.kr/school/문정고등학교-7010701/science/"
   },
   "school/문정중학교-7130176/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130176.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/문정중학교-7130176/"
   },
@@ -1791,12 +1791,12 @@
    "url": "https://edumegong.co.kr/school/문정중학교-7130176/science/"
   },
   "school/문현고등학교-7010959/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010959.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/문현고등학교-7010959/"
   },
@@ -1841,12 +1841,12 @@
    "url": "https://edumegong.co.kr/school/문현고등학교-7010959/science/"
   },
   "school/문현중학교-7130177/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130177.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/문현중학교-7130177/"
   },
@@ -1891,12 +1891,12 @@
    "url": "https://edumegong.co.kr/school/문현중학교-7130177/science/"
   },
   "school/방산고등학교-7010590/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010590.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/방산고등학교-7010590/"
   },
@@ -1941,12 +1941,12 @@
    "url": "https://edumegong.co.kr/school/방산고등학교-7010590/science/"
   },
   "school/방산중학교-7130178/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130178.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/방산중학교-7130178/"
   },
@@ -1991,12 +1991,12 @@
    "url": "https://edumegong.co.kr/school/방산중학교-7130178/science/"
   },
   "school/방이중학교-7130179/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130179.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/방이중학교-7130179/"
   },
@@ -2041,12 +2041,12 @@
    "url": "https://edumegong.co.kr/school/방이중학교-7130179/science/"
   },
   "school/배명고등학교-7010168/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010168.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/배명고등학교-7010168/"
   },
@@ -2091,12 +2091,12 @@
    "url": "https://edumegong.co.kr/school/배명고등학교-7010168/science/"
   },
   "school/배명중학교-7130180/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130180.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/배명중학교-7130180/"
   },
@@ -2141,12 +2141,12 @@
    "url": "https://edumegong.co.kr/school/배명중학교-7130180/science/"
   },
   "school/보성고등학교-7010173/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010173.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/보성고등학교-7010173/"
   },
@@ -2191,12 +2191,12 @@
    "url": "https://edumegong.co.kr/school/보성고등학교-7010173/science/"
   },
   "school/보성중학교-7130182/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130182.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/보성중학교-7130182/"
   },
@@ -2241,12 +2241,12 @@
    "url": "https://edumegong.co.kr/school/보성중학교-7130182/science/"
   },
   "school/보인고등학교-7010813/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010813.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/보인고등학교-7010813/"
   },
@@ -2291,12 +2291,12 @@
    "url": "https://edumegong.co.kr/school/보인고등학교-7010813/science/"
   },
   "school/보인중학교-7130183/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130183.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/보인중학교-7130183/"
   },
@@ -2341,12 +2341,12 @@
    "url": "https://edumegong.co.kr/school/보인중학교-7130183/science/"
   },
   "school/서울인공지능고등학교-7011498/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7011498.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/서울인공지능고등학교-7011498/"
   },
@@ -2391,12 +2391,12 @@
    "url": "https://edumegong.co.kr/school/서울인공지능고등학교-7011498/science/"
   },
   "school/서울체육고등학교-7010086/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010086.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/서울체육고등학교-7010086/"
   },
@@ -2441,12 +2441,12 @@
    "url": "https://edumegong.co.kr/school/서울체육고등학교-7010086/science/"
   },
   "school/서울체육중학교-7130185/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130185.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/서울체육중학교-7130185/"
   },
@@ -2491,12 +2491,12 @@
    "url": "https://edumegong.co.kr/school/서울체육중학교-7130185/science/"
   },
   "school/석촌중학교-7130186/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130186.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/석촌중학교-7130186/"
   },
@@ -2541,12 +2541,12 @@
    "url": "https://edumegong.co.kr/school/석촌중학교-7130186/science/"
   },
   "school/세륜중학교-7130189/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130189.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/세륜중학교-7130189/"
   },
@@ -2591,12 +2591,12 @@
    "url": "https://edumegong.co.kr/school/세륜중학교-7130189/science/"
   },
   "school/송례중학교-7130190/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130190.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/송례중학교-7130190/"
   },
@@ -2641,12 +2641,12 @@
    "url": "https://edumegong.co.kr/school/송례중학교-7130190/science/"
   },
   "school/송파중학교-7130191/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130191.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/송파중학교-7130191/"
   },
@@ -2691,12 +2691,12 @@
    "url": "https://edumegong.co.kr/school/송파중학교-7130191/science/"
   },
   "school/신천중학교-7130194/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130194.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/신천중학교-7130194/"
   },
@@ -2741,12 +2741,12 @@
    "url": "https://edumegong.co.kr/school/신천중학교-7130194/science/"
   },
   "school/아주중학교-7130195/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130195.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/아주중학교-7130195/"
   },
@@ -2791,12 +2791,12 @@
    "url": "https://edumegong.co.kr/school/아주중학교-7130195/science/"
   },
   "school/영동일고등학교-7010712/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010712.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/영동일고등학교-7010712/"
   },
@@ -2841,12 +2841,12 @@
    "url": "https://edumegong.co.kr/school/영동일고등학교-7010712/science/"
   },
   "school/영파여자고등학교-7010217/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010217.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/영파여자고등학교-7010217/"
   },
@@ -2891,12 +2891,12 @@
    "url": "https://edumegong.co.kr/school/영파여자고등학교-7010217/science/"
   },
   "school/영파여자중학교-7130196/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130196.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/영파여자중학교-7130196/"
   },
@@ -2941,12 +2941,12 @@
    "url": "https://edumegong.co.kr/school/영파여자중학교-7130196/science/"
   },
   "school/오금고등학교-7010101/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010101.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/오금고등학교-7010101/"
   },
@@ -2991,12 +2991,12 @@
    "url": "https://edumegong.co.kr/school/오금고등학교-7010101/science/"
   },
   "school/오금중학교-7130197/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130197.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/오금중학교-7130197/"
   },
@@ -3041,12 +3041,12 @@
    "url": "https://edumegong.co.kr/school/오금중학교-7130197/science/"
   },
   "school/오륜중학교-7130198/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130198.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/오륜중학교-7130198/"
   },
@@ -3091,12 +3091,12 @@
    "url": "https://edumegong.co.kr/school/오륜중학교-7130198/science/"
   },
   "school/오주중학교-7130199/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130199.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/오주중학교-7130199/"
   },
@@ -3141,12 +3141,12 @@
    "url": "https://edumegong.co.kr/school/오주중학교-7130199/science/"
   },
   "school/위례솔중학교-7130271/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130271.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/위례솔중학교-7130271/"
   },
@@ -3191,12 +3191,12 @@
    "url": "https://edumegong.co.kr/school/위례솔중학교-7130271/science/"
   },
   "school/일신여자상업고등학교-7010370/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010370.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/일신여자상업고등학교-7010370/"
   },
@@ -3241,12 +3241,12 @@
    "url": "https://edumegong.co.kr/school/일신여자상업고등학교-7010370/science/"
   },
   "school/잠신고등학교-7010106/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010106.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/잠신고등학교-7010106/"
   },
@@ -3291,12 +3291,12 @@
    "url": "https://edumegong.co.kr/school/잠신고등학교-7010106/science/"
   },
   "school/잠신중학교-7130201/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130201.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/잠신중학교-7130201/"
   },
@@ -3341,12 +3341,12 @@
    "url": "https://edumegong.co.kr/school/잠신중학교-7130201/science/"
   },
   "school/잠실고등학교-7010107/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010107.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/잠실고등학교-7010107/"
   },
@@ -3391,12 +3391,12 @@
    "url": "https://edumegong.co.kr/school/잠실고등학교-7010107/science/"
   },
   "school/잠실여자고등학교-7010232/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010232.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/잠실여자고등학교-7010232/"
   },
@@ -3441,12 +3441,12 @@
    "url": "https://edumegong.co.kr/school/잠실여자고등학교-7010232/science/"
   },
   "school/잠실여자중학교-7130279/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130279.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/잠실여자중학교-7130279/"
   },
@@ -3491,12 +3491,12 @@
    "url": "https://edumegong.co.kr/school/잠실여자중학교-7130279/science/"
   },
   "school/잠실중학교-7130202/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130202.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/잠실중학교-7130202/"
   },
@@ -3541,12 +3541,12 @@
    "url": "https://edumegong.co.kr/school/잠실중학교-7130202/science/"
   },
   "school/잠일고등학교-7011112/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7011112.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/잠일고등학교-7011112/"
   },
@@ -3591,12 +3591,12 @@
    "url": "https://edumegong.co.kr/school/잠일고등학교-7011112/science/"
   },
   "school/정신여자고등학교-7010236/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010236.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/정신여자고등학교-7010236/"
   },
@@ -3641,12 +3641,12 @@
    "url": "https://edumegong.co.kr/school/정신여자고등학교-7010236/science/"
   },
   "school/정신여자중학교-7130203/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130203.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/정신여자중학교-7130203/"
   },
@@ -3691,12 +3691,12 @@
    "url": "https://edumegong.co.kr/school/정신여자중학교-7130203/science/"
   },
   "school/창덕여자고등학교-7010110/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7010110.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/창덕여자고등학교-7010110/"
   },
@@ -3741,12 +3741,12 @@
    "url": "https://edumegong.co.kr/school/창덕여자고등학교-7010110/science/"
   },
   "school/풍납중학교-7130206/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130206.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/풍납중학교-7130206/"
   },
@@ -3791,12 +3791,12 @@
    "url": "https://edumegong.co.kr/school/풍납중학교-7130206/science/"
   },
   "school/풍성중학교-7130207/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130207.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/풍성중학교-7130207/"
   },
@@ -3841,12 +3841,12 @@
    "url": "https://edumegong.co.kr/school/풍성중학교-7130207/science/"
   },
   "school/해누리중학교-7130256/": {
-   "commit": "",
+   "commit": "f3ad74d",
    "content": "v13_content/서울-송파구/school-7130256.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "품질검사완료",
+   "state": "배포완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/school/해누리중학교-7130256/"
   },
