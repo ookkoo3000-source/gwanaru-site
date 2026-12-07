@@ -3662,6 +3662,8 @@ if __name__ == "__main__":
     build_blog(posts)
     from data.geo_v10_release import apply as apply_v10
     apply_v10(globals())
+    from data.geo_v12_macheon import apply as apply_v12
+    apply_v12(globals())
     build_feeds(posts)
     sys.stdout.reconfigure(encoding="utf-8")
     print(f"완료: 페이지 {len(pages)}개 (블로그 글 {len(posts)}개) → {OUT}")
