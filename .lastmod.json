@@ -1333,7 +1333,7 @@
 },
 "area/서울-송파구/": {
 "date": "2026-12-07",
-"hash": "90ac339476d1392b4a6c98bb54774e7211ae1c8b"
+"hash": "43bc9ae249794eb0349beb356a1ff88126ff121a"
 },
 "area/서울-송파구/가락동/": {
 "date": "2026-12-03",
@@ -1342,6 +1342,50 @@
 "area/서울-송파구/거여동/": {
 "date": "2026-12-03",
 "hash": "d19a8fbcf1d7014353e4515000bbcb4567985439"
+},
+"area/서울-송파구/마천동/": {
+"date": "2026-12-07",
+"hash": "6a588da51afd29b13b0b7a715419d32577d0ecdb"
+},
+"area/서울-송파구/마천동/high-english/": {
+"date": "2026-12-07",
+"hash": "03d32eebd2c035e99b402677827979e52db26f71"
+},
+"area/서울-송파구/마천동/high-korean/": {
+"date": "2026-12-07",
+"hash": "30b8eedc0c325537491a604ab2c4e035475c4f23"
+},
+"area/서울-송파구/마천동/high-math/": {
+"date": "2026-12-07",
+"hash": "e6293222d2867ae199336121c3c5b5de09def2c9"
+},
+"area/서울-송파구/마천동/high-science/": {
+"date": "2026-12-07",
+"hash": "69cebbeedafcb0bc8c187773460c8c54e22fe6cf"
+},
+"area/서울-송파구/마천동/high/": {
+"date": "2026-12-07",
+"hash": "8a6c55bbe20767d2a11232713141c1cafa291ab7"
+},
+"area/서울-송파구/마천동/middle-english/": {
+"date": "2026-12-07",
+"hash": "7092cba63c86db5fb76bbf88a713722bc908c877"
+},
+"area/서울-송파구/마천동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "4185dba5f24ca0065f97d65e89ecf5ea74c52ac0"
+},
+"area/서울-송파구/마천동/middle-math/": {
+"date": "2026-12-07",
+"hash": "b6551c1367a1e2ed0cc34ac501a9c3359b073f21"
+},
+"area/서울-송파구/마천동/middle-science/": {
+"date": "2026-12-07",
+"hash": "e9f167d0e0549caafc3d0be8c572372fd06c0baa"
+},
+"area/서울-송파구/마천동/middle/": {
+"date": "2026-12-07",
+"hash": "369f9f477151c532ef7cb814417ef24f14d10073"
 },
 "area/서울-송파구/문정동/": {
 "date": "2026-12-03",
