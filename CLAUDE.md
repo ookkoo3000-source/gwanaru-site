@@ -50,3 +50,5 @@ python -X utf8 -m v13 status 서울-송파구 [--state 보완필요]
 - 기존 학교 원고에서 날짜를 수정할 때는 학교 공식 정보의 자동 일정표를 안내하고, 본문과 FAQ에는 평가 전후에 할 일을 씁니다. 날짜가 제목에 명시된 기존 블로그 일정 글은 해당 기간 자료로 유지합니다.
 
 전국 GEO 운영 기준과 작업 기록은 [docs/GEO_OPERATIONS.md](docs/GEO_OPERATIONS.md)에서 이어서 관리한다.
+
+JSON 원고 등록·자동 검사는 [docs/V13_JSON_SUBMISSIONS.md](docs/V13_JSON_SUBMISSIONS.md)를 따른다.

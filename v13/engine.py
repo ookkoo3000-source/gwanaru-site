@@ -146,9 +146,10 @@ def prose_html(items):
     return '<div class="r-prose">' + "".join(out) + "</div>"
 
 
-def section_html(sec):
+def section_html(sec, shared=False):
     cls = "r-section alt" if sec.get("alt") else "r-section"
-    out = [f'<section class="{cls}"><div class="r-wrap"><h2>{e(sec["h2"])}</h2>']
+    marker = ' data-shared="1"' if shared else ""
+    out = [f'<section class="{cls}"{marker}><div class="r-wrap"><h2>{e(sec["h2"])}</h2>']
     if sec.get("lead"):
         out.append(f'<p class="r-lead">{sec["lead"]}</p>')
     if sec.get("prose"):
@@ -295,6 +296,7 @@ def render_body(page_id, d, tuition_block, available=None):
             body.append(dong_schools_section(page_id, available, alt=not sec.get("alt")))
         if i == cut:
             body.append(tuition_block(int(d["grade"]), d["tuition_title"]))
+    body.extend(section_html(sec, shared=True) for sec in d.get("shared_sections", ()))
     body += [faq_block(d["faq"]), related(page_id, available), end_block(d), "</div>"]
     return "".join(body)
 
@@ -334,7 +336,7 @@ def core_text(body_html):
     """핵심 본문: 히어로·수업료·FAQ·관련 링크·마무리 제외, 태그 제거."""
     s = re.sub(r'<section class="r-hero">.*?</section>', "", body_html, count=1, flags=re.S)
     s = re.sub(r'<section class="tuition".*?</section>', "", s, flags=re.S)
-    s = re.sub(r'<section class="r-section(?: alt)?" data-auto="1">.*?</section>', "", s, flags=re.S)
+    s = re.sub(r'<section class="r-section(?: alt)?" data-(?:auto|shared)="1">.*?</section>', "", s, flags=re.S)
     s = re.sub(r'<section class="r-section"><div class="r-wrap"><h2>(자주 묻는 질문|관련 지역·학년별 수업 안내|우리 아이에게 맞는 수업 찾기)</h2>.*?</section>', "", s, flags=re.S)
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)

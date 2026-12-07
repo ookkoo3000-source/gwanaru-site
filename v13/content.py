@@ -63,6 +63,29 @@ def load(prefixes=None):
                 raise ValueError(f"원고 중복: {page_id} ({out[page_id][1]} / {rel})")
             validate(page_id, spec)
             out[page_id] = (spec, rel)
+    from . import submissions
+
+    json_paths = sorted(C.CONTENT_DIR.rglob("*.json"))
+    if not json_paths:
+        return out
+    library = submissions.read(C.DATA_DIR / "shared_content.json")
+    seen = set()
+    for path in json_paths:
+        rel = path.relative_to(C.ROOT).as_posix()
+        pages = submissions.read(path)
+        if not isinstance(pages, dict) or not pages:
+            raise ValueError(f"{rel}: 페이지 ID를 키로 하는 JSON 객체가 필요합니다.")
+        for page_id, spec in pages.items():
+            if prefixes and not any(page_id.startswith(p) for p in prefixes):
+                continue
+            if page_id in seen:
+                raise ValueError(f"{rel}: JSON 원고에 중복 등록된 페이지 {page_id}")
+            seen.add(page_id)
+            try:
+                validate(page_id, spec)
+                out[page_id] = (submissions.materialize(page_id, spec, library), rel)
+            except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+                raise ValueError(f"{rel} / {page_id}: {exc}") from exc
     return out
 
 

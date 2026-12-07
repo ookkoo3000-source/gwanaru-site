@@ -74,7 +74,7 @@ def core_sentences(page_html):
     main = main.group(1) if main else page_html
     main = re.sub(r'<p class="r-note">.*?</p>', "", main, flags=re.S)
     main = re.sub(r'<section class="tuition".*?</section>', "", main, flags=re.S)
-    main = re.sub(r'<section class="r-section(?: alt)?" data-auto="1">.*?</section>', "", main, flags=re.S)
+    main = re.sub(r'<section class="r-section(?: alt)?" data-(?:auto|shared)="1">.*?</section>', "", main, flags=re.S)
     main = re.sub(r'<section class="r-section"><div class="r-wrap"><h2>(관련 지역·학년별 수업 안내|우리 아이에게 맞는 수업 찾기)</h2>.*?</section>', "", main, flags=re.S)
     return sentences(strip_tags(main))
 

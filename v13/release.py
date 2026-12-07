@@ -37,17 +37,16 @@ def target_ids(rel, contents):
 def live_ids(contents=None, rel=None, st=None):
     """운영 빌드에서 실제로 렌더링될 id 목록과 건너뛴 (id, 이유) 목록. 페이지 묶음 단위 선택 배포(구 전체 완성 조건 없음)."""
     rel = rel or load_release()
-    if not any(rel.get(k) for k in ("ids", "regions", "schools")):
-        return [], []
     contents = contents if contents is not None else CT.load()
+    submissions = {i for i, (_, path) in contents.items() if path.endswith(".json")}
     st = st or ST.load()
     ids, skipped = [], []
-    for i in target_ids(rel, contents):
+    for i in sorted(set(target_ids(rel, contents)) | submissions):
         if i not in contents:
             skipped.append((i, "원고 없음"))
             continue
         state = st["pages"].get(i, {}).get("state", "미작업")
-        if state not in ("품질검사완료", "배포완료"):
+        if i not in submissions and state not in ("품질검사완료", "배포완료"):
             skipped.append((i, f"상태 {state}"))
             continue
         existing = C.ROOT / i / "index.html"
