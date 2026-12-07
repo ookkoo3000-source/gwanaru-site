@@ -1865,7 +1865,47 @@
 },
 "area/서울-송파구/풍납동/": {
 "date": "2026-12-07",
-"hash": "9274d864ae91715bc296cae34257007603a6fb49"
+"hash": "4fa39d73ee392b635eb618b86024e81479e2da5b"
+},
+"area/서울-송파구/풍납동/high-english/": {
+"date": "2026-12-07",
+"hash": "26a8bcb630be64e28c566456dccf145d1240c792"
+},
+"area/서울-송파구/풍납동/high-korean/": {
+"date": "2026-12-07",
+"hash": "143a7f27e6a71e95b16e050a547d4f21fc4774c6"
+},
+"area/서울-송파구/풍납동/high-math/": {
+"date": "2026-12-07",
+"hash": "9af06272797419f9d84709b019758b6b77b1eea5"
+},
+"area/서울-송파구/풍납동/high-science/": {
+"date": "2026-12-07",
+"hash": "bf6207339abf6515baa48228325b633a997dee2c"
+},
+"area/서울-송파구/풍납동/high/": {
+"date": "2026-12-07",
+"hash": "d38e5e7516a71b0825828d0e46ebe312c29445b7"
+},
+"area/서울-송파구/풍납동/middle-english/": {
+"date": "2026-12-07",
+"hash": "b937f1a06beece432a982e2ce214093c9c6f89c9"
+},
+"area/서울-송파구/풍납동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "58379d61f034a3e52eaa988c8ca7dc3cd26cfbbc"
+},
+"area/서울-송파구/풍납동/middle-math/": {
+"date": "2026-12-07",
+"hash": "7cd9ca95e1914bc7c3d3eaf9402a3b32398b055f"
+},
+"area/서울-송파구/풍납동/middle-science/": {
+"date": "2026-12-07",
+"hash": "aa36bb3e921a9b31a621d47e0ccbbce4040f6de7"
+},
+"area/서울-송파구/풍납동/middle/": {
+"date": "2026-12-07",
+"hash": "d5828809f9e370ca230a175e66488e140eb2f05b"
 },
 "area/서울-양천구/": {
 "date": "2026-12-03",
@@ -3429,11 +3469,11 @@
 },
 "school/영파여자고등학교-7010217/": {
 "date": "2026-12-07",
-"hash": "9681efc5db682132e8c3dccea3aa4c9daa193436"
+"hash": "c506942604a58692d2f5949efd9634446e783eaa"
 },
 "school/영파여자중학교-7130196/": {
 "date": "2026-12-07",
-"hash": "983b417a9e3d11e8a6e9429be1be5eaeb4baec0c"
+"hash": "618e01c582dcd153ee8755cbcc8e01725615d8e2"
 },
 "school/오금고등학교-7010101/": {
 "date": "2026-12-07",
@@ -3501,11 +3541,11 @@
 },
 "school/풍납중학교-7130206/": {
 "date": "2026-12-07",
-"hash": "80c90cfc95462bb380e33492e3b18f0a281a55c0"
+"hash": "3c668e80a443d2b1d7765768b423be32e0227b8b"
 },
 "school/풍성중학교-7130207/": {
 "date": "2026-12-07",
-"hash": "e079b47e0da519a9c65d8086bfaf04134b66b8ff"
+"hash": "21346b42199da3c2e73e9fc43cf0a2811626b1d3"
 },
 "school/해누리중학교-7130256/": {
 "date": "2026-12-07",

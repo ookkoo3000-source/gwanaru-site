@@ -108,6 +108,17 @@
   "area/서울-송파구/장지동/middle-math/",
   "area/서울-송파구/장지동/middle-science/",
   "area/서울-송파구/장지동/middle/",
+  "area/서울-송파구/풍납동/",
+  "area/서울-송파구/풍납동/high-english/",
+  "area/서울-송파구/풍납동/high-korean/",
+  "area/서울-송파구/풍납동/high-math/",
+  "area/서울-송파구/풍납동/high-science/",
+  "area/서울-송파구/풍납동/high/",
+  "area/서울-송파구/풍납동/middle-english/",
+  "area/서울-송파구/풍납동/middle-korean/",
+  "area/서울-송파구/풍납동/middle-math/",
+  "area/서울-송파구/풍납동/middle-science/",
+  "area/서울-송파구/풍납동/middle/",
   "school/거원중학교-7130170/"
  ],
  "regions": [],
@@ -243,6 +254,15 @@
   "area/서울-송파구/장지동/middle-english/",
   "area/서울-송파구/장지동/middle-korean/",
   "area/서울-송파구/장지동/middle-math/",
-  "area/서울-송파구/장지동/middle-science/"
+  "area/서울-송파구/장지동/middle-science/",
+  "area/서울-송파구/풍납동/",
+  "area/서울-송파구/풍납동/high-english/",
+  "area/서울-송파구/풍납동/high-korean/",
+  "area/서울-송파구/풍납동/high-math/",
+  "area/서울-송파구/풍납동/high-science/",
+  "area/서울-송파구/풍납동/middle-english/",
+  "area/서울-송파구/풍납동/middle-korean/",
+  "area/서울-송파구/풍납동/middle-math/",
+  "area/서울-송파구/풍납동/middle-science/"
  ]
 }
