@@ -10,9 +10,9 @@
 
 SITE_NAME = "과외나루"
 SITE_URL = "https://edumegong.co.kr"
-PHONE = "010-3131-5305"
-PHONE_RAW = "01031315305"
-PHONE_INTL = "+82-10-3131-5305"
+PHONE = "010-2068-5776"
+PHONE_RAW = "01020685776"
+PHONE_INTL = "+82-10-2068-5776"
 NAVER_VERIFY = "64ac0b67207dea819525196a90214d55f59c830e"
 GOOGLE_VERIFY = ""                      # Google Search Console HTML 태그 content 값
 GA_ID = ""                              # GA4 측정 ID(G-XXXX). 비워 두면 분석 스크립트를 넣지 않습니다.

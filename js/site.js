@@ -96,7 +96,7 @@ document.addEventListener('click', (e) => {
       track('form_submit_success', { page_path: location.pathname });
     } catch (ex) {
       track('form_submit_error', { page_path: location.pathname });
-      showError('전송에 실패했습니다. 잠시 후 다시 시도하시거나, 전화 010-3131-5305 또는 문자로 남겨 주세요.');
+      showError('전송에 실패했습니다. 잠시 후 다시 시도하시거나, 전화 010-2068-5776 또는 문자로 남겨 주세요.');
       submit.disabled = false; submit.textContent = label; sending = false;
     }
   });
@@ -186,7 +186,7 @@ document.addEventListener('click', (e) => {
       track('form_submit_success', { page_path: location.pathname, form: 'quick' });
     } catch (ex) {
       track('form_submit_error', { page_path: location.pathname, form: 'quick' });
-      showError('전송에 실패했습니다. 잠시 후 다시 시도하시거나, 전화 010-3131-5305로 연락 주세요.');
+      showError('전송에 실패했습니다. 잠시 후 다시 시도하시거나, 전화 010-2068-5776로 연락 주세요.');
     } finally {
       submit.disabled = false; submit.textContent = label; sending = false;
     }
