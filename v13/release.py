@@ -1,0 +1,68 @@
+# -*- coding: utf-8 -*-
+"""운영 빌드 훅. build.py 끝에서 apply(globals())가 호출된다.
+
+data/v13/release.json 에 적힌 대상만 렌더링한다. 비어 있으면 운영 출력은 바뀌지 않는다.
+  {"ids": ["area/서울-송파구/거여동/", ...], "regions": ["서울-송파구"], "schools": ["7130170"], "replace": []}
+- regions: 그 지역의 원고가 있는 모든 페이지. schools: 그 학교의 원고가 있는 페이지.
+- 상태가 품질검사완료/배포완료가 아닌 페이지는 건너뛴다(검사 미통과 페이지는 자동 배포 제외).
+- 이미 존재하는 URL은 replace 목록에 있거나 V13이 만든 페이지(data-v13 표식)일 때만 덮어쓴다(기존 URL 보존).
+"""
+import json
+import sys
+
+from . import config as C
+from . import content as CT
+from . import registry as R
+from . import status as ST
+from . import engine as E
+
+
+def load_release():
+    if not C.RELEASE_JSON.exists():
+        return {"ids": [], "regions": [], "schools": [], "replace": []}
+    return json.loads(C.RELEASE_JSON.read_text(encoding="utf-8"))
+
+
+def target_ids(rel, contents):
+    ids = set(rel.get("ids", []))
+    for slug in rel.get("regions", []):
+        prefixes = [f"area/{slug}/"] + [R.school_path(s["code"]) for s in R.region_schools(slug)]
+        ids |= {i for i in contents if any(i.startswith(p) for p in prefixes)}
+    for code in rel.get("schools", []):
+        ids |= {i for i in contents if i.startswith(R.school_path(code))}
+    return sorted(ids)
+
+
+def apply(api):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    rel = load_release()
+    if not any(rel.get(k) for k in ("ids", "regions", "schools")):
+        print("V13: 배포 대상 없음(release.json 비어 있음)")
+        return []
+    contents = CT.load()
+    st = ST.load()
+    ids, skipped = [], []
+    for i in target_ids(rel, contents):
+        if i not in contents:
+            skipped.append((i, "원고 없음"))
+            continue
+        state = st["pages"].get(i, {}).get("state", "미작업")
+        if state not in ("품질검사완료", "배포완료"):
+            skipped.append((i, f"상태 {state}"))
+            continue
+        existing = C.ROOT / i / "index.html"
+        if existing.exists() and i not in rel.get("replace", []):
+            old = existing.read_text(encoding="utf-8")
+            if 'data-v13="1"' not in old:
+                skipped.append((i, "기존 URL(replace 목록에 없음)"))
+                continue
+        ids.append(i)
+    prior = json.loads((C.ROOT / ".lastmod.json").read_text(encoding="utf-8")) if (C.ROOT / ".lastmod.json").exists() else {}
+    done = E.write_pages(ids, contents, api, lastmod_prior=prior, available=set(contents) | set(ids))
+    for i, reason in skipped:
+        print(f"V13 건너뜀: {i} — {reason}")
+    print(f"V13: 운영 페이지 {len(done)}개 생성")
+    return done

@@ -8,7 +8,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT / "data")); import content as D  # noqa
 
-SKIP_DIRS = {".git", "audit", "data", "posts", "templates", "tools", "__pycache__", ".github"}
+SKIP_DIRS = {".git", "audit", "data", "posts", "templates", "tools", "__pycache__", ".github", "build_v13"}
 files = [p for p in ROOT.rglob("*.html") if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS)]
 problems, titles, descs = [], {}, {}
 def rel_url(p):
