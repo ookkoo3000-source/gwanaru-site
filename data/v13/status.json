@@ -12,117 +12,111 @@
   },
   "area/서울-송파구/가락동/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/"
   },
   "area/서울-송파구/가락동/high-english/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동_subjects.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/high-english/"
   },
   "area/서울-송파구/가락동/high-korean/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동_subjects.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/high-korean/"
   },
   "area/서울-송파구/가락동/high-math/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동_subjects.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/high-math/"
   },
   "area/서울-송파구/가락동/high-science/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동_subjects.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/high-science/"
   },
   "area/서울-송파구/가락동/high/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/high/"
   },
   "area/서울-송파구/가락동/middle-english/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/middle-english/"
   },
   "area/서울-송파구/가락동/middle-korean/": {
    "commit": "",
    "content": "v13_content/서울-송파구/가락동_subjects.py",
-   "issues": [
-    "파일 없음"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/middle-korean/"
   },
   "area/서울-송파구/가락동/middle-math/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/middle-math/"
   },
   "area/서울-송파구/가락동/middle-science/": {
    "commit": "",
-   "content": "",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/가락동/middle-korean/)",
-    "설명 중복(area/서울-송파구/가락동/middle-korean/)"
-   ],
+   "content": "v13_content/서울-송파구/가락동_subjects.py",
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/middle-science/"
   },
   "area/서울-송파구/가락동/middle/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/가락동.py",
    "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/가락동/middle/"
   },
@@ -569,10 +563,21 @@
   "area/서울-송파구/삼전동/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "핵심 본문 2510자(기준 3000~5000)",
+    "수업료 계산기",
+    "지역 CSS",
+    "상담 링크",
+    "학교 무관 고지",
+    "FAQ 3개 이상",
+    "학교 정보 출처(나이스·확인일) 고지 없음",
+    "중복 문장 67% (area/서울-송파구/삼전동/ ↔ area/서울-송파구/장지동/)",
+    "중복 문장 67% (area/서울-송파구/삼전동/ ↔ area/서울-송파구/송파동/)",
+    "중복 문장 56% (area/서울-송파구/삼전동/ ↔ prod:area/서울-송파구/잠실동)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/삼전동/"
   },
@@ -619,20 +624,26 @@
   "area/서울-송파구/삼전동/high/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/삼전동/high/"
   },
   "area/서울-송파구/삼전동/middle-english/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/삼전동/middle-english/"
   },
@@ -649,10 +660,14 @@
   "area/서울-송파구/삼전동/middle-math/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/삼전동/middle-math/"
   },
@@ -669,10 +684,14 @@
   "area/서울-송파구/삼전동/middle/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/삼전동/middle/"
   },
@@ -789,10 +808,21 @@
   "area/서울-송파구/송파동/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "핵심 본문 2571자(기준 3000~5000)",
+    "수업료 계산기",
+    "지역 CSS",
+    "상담 링크",
+    "학교 무관 고지",
+    "FAQ 3개 이상",
+    "학교 정보 출처(나이스·확인일) 고지 없음",
+    "중복 문장 67% (area/서울-송파구/송파동/ ↔ area/서울-송파구/장지동/)",
+    "중복 문장 67% (area/서울-송파구/삼전동/ ↔ area/서울-송파구/송파동/)",
+    "중복 문장 56% (area/서울-송파구/송파동/ ↔ prod:area/서울-송파구/잠실동)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/송파동/"
   },
@@ -839,20 +869,28 @@
   "area/서울-송파구/송파동/high/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/송파동/high/"
   },
   "area/서울-송파구/송파동/middle-english/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/송파동/middle-english/"
   },
@@ -869,10 +907,14 @@
   "area/서울-송파구/송파동/middle-math/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/송파동/middle-math/"
   },
@@ -889,10 +931,14 @@
   "area/서울-송파구/송파동/middle/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/송파동/middle/"
   },
@@ -1237,6 +1283,8 @@
     "학교 무관 고지",
     "FAQ 3개 이상",
     "학교 정보 출처(나이스·확인일) 고지 없음",
+    "중복 문장 67% (area/서울-송파구/송파동/ ↔ area/서울-송파구/장지동/)",
+    "중복 문장 67% (area/서울-송파구/삼전동/ ↔ area/서울-송파구/장지동/)",
     "중복 문장 56% (area/서울-송파구/장지동/ ↔ prod:area/서울-송파구/잠실동)"
    ],
    "note": "",
@@ -1248,40 +1296,56 @@
   "area/서울-송파구/장지동/high-english/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/장지동/high-english/"
   },
   "area/서울-송파구/장지동/high-korean/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/장지동/high-korean/"
   },
   "area/서울-송파구/장지동/high-math/": {
    "commit": "",
-   "content": "",
-   "issues": [],
+   "content": "v13_content/서울-송파구/장지동_subjects.py",
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/장지동/high-math/"
   },
   "area/서울-송파구/장지동/high-science/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/장지동/high-science/"
   },
@@ -1290,8 +1354,8 @@
    "content": "v13_content/서울-송파구/장지동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/가락동/middle-korean/)",
-    "설명 중복(area/서울-송파구/가락동/middle-korean/)"
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1304,8 +1368,8 @@
    "content": "v13_content/서울-송파구/장지동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/가락동/middle-korean/)",
-    "설명 중복(area/서울-송파구/가락동/middle-korean/)"
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1315,11 +1379,15 @@
   },
   "area/서울-송파구/장지동/middle-korean/": {
    "commit": "",
-   "content": "",
-   "issues": [],
+   "content": "v13_content/서울-송파구/장지동_subjects.py",
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/장지동/middle-korean/"
   },
@@ -1328,8 +1396,8 @@
    "content": "v13_content/서울-송파구/장지동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/가락동/middle-korean/)",
-    "설명 중복(area/서울-송파구/가락동/middle-korean/)"
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1339,11 +1407,15 @@
   },
   "area/서울-송파구/장지동/middle-science/": {
    "commit": "",
-   "content": "",
-   "issues": [],
+   "content": "v13_content/서울-송파구/장지동_subjects.py",
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/장지동/middle-science/"
   },
@@ -1352,8 +1424,8 @@
    "content": "v13_content/서울-송파구/장지동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/가락동/middle-korean/)",
-    "설명 중복(area/서울-송파구/가락동/middle-korean/)"
+    "제목 중복(area/서울-송파구/삼전동/high/)",
+    "설명 중복(area/서울-송파구/삼전동/high/)"
    ],
    "note": "",
    "seo_checks": [],

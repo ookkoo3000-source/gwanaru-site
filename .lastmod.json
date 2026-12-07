@@ -1337,7 +1337,47 @@
 },
 "area/서울-송파구/가락동/": {
 "date": "2026-12-07",
-"hash": "6954965e167e4eb6b2125242863687d7f1a7d4ea"
+"hash": "39d19bf09d714dbe5be210982029e1b71b9bc6d6"
+},
+"area/서울-송파구/가락동/high-english/": {
+"date": "2026-12-07",
+"hash": "dc2ac1409201a72c5c74e408c9b014df2958ff37"
+},
+"area/서울-송파구/가락동/high-korean/": {
+"date": "2026-12-07",
+"hash": "1b16df1d9008b6d07189a19f52e7a7228138f1cf"
+},
+"area/서울-송파구/가락동/high-math/": {
+"date": "2026-12-07",
+"hash": "e1b2d6b2a3f95247b2d9ce649c4658df97b0516a"
+},
+"area/서울-송파구/가락동/high-science/": {
+"date": "2026-12-07",
+"hash": "a6c88e6aed4ff0d601d70257dc2875cfc6d630a5"
+},
+"area/서울-송파구/가락동/high/": {
+"date": "2026-12-07",
+"hash": "d3f9ee68af53803d26239b11e81b5b737477390a"
+},
+"area/서울-송파구/가락동/middle-english/": {
+"date": "2026-12-07",
+"hash": "e6879240a5cd9a37cb9c5a401f3b7fbc6d751b22"
+},
+"area/서울-송파구/가락동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "fe672452faf257ff225c8a3ea042b65faefd8996"
+},
+"area/서울-송파구/가락동/middle-math/": {
+"date": "2026-12-07",
+"hash": "23176121e9388d53f198c56fde8a621abe93b37a"
+},
+"area/서울-송파구/가락동/middle-science/": {
+"date": "2026-12-07",
+"hash": "96d40c3668d752d38fa554002a20e507dc46e5fd"
+},
+"area/서울-송파구/가락동/middle/": {
+"date": "2026-12-07",
+"hash": "4f5f692c50a4996427fc341449c2d4eef7443c30"
 },
 "area/서울-송파구/거여동/": {
 "date": "2026-12-07",
@@ -3045,7 +3085,7 @@
 },
 "school/가원중학교-7130166/": {
 "date": "2026-12-07",
-"hash": "822d33799d2dcd5dbf1d71f99e4257440eb3e109"
+"hash": "b277f826ce50760523e322efa0cd887e390dd11e"
 },
 "school/거원중학교-7130170/": {
 "date": "2026-12-07",
@@ -3121,7 +3161,7 @@
 },
 "school/석촌중학교-7130186/": {
 "date": "2026-12-07",
-"hash": "10f8b6419512a8d7c256f431d5dd30d5e2bbb9aa"
+"hash": "351e1ec91eea4429a18b0e37ab8f05667380cc2e"
 },
 "school/세륜중학교-7130189/": {
 "date": "2026-12-07",
@@ -3133,7 +3173,7 @@
 },
 "school/송파중학교-7130191/": {
 "date": "2026-12-07",
-"hash": "15a154ceff22865f568909216cfef2ff20113ad3"
+"hash": "4d88cac19f8dcfdb2e5f09579ef32784ac8b68bf"
 },
 "school/신천중학교-7130194/": {
 "date": "2026-12-07",
@@ -3229,7 +3269,7 @@
 },
 "school/해누리중학교-7130256/": {
 "date": "2026-12-07",
-"hash": "bd9eb3229c39b46b8e1ac02f2ada7d84148552fc"
+"hash": "9d721d0d5d9358480270f437c9f9c0a78403c2d6"
 },
 "visit/": {
 "date": "2026-11-27",
