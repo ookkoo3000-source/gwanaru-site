@@ -74,7 +74,7 @@ def core_sentences(page_html):
     main = main.group(1) if main else page_html
     main = re.sub(r'<p class="r-note">.*?</p>', "", main, flags=re.S)
     main = re.sub(r'<section class="tuition".*?</section>', "", main, flags=re.S)
-    main = re.sub(r'<section class="r-section alt"><div class="r-wrap"><h2>[^<]*공식 정보</h2>.*?</section>', "", main, flags=re.S)
+    main = re.sub(r'<section class="r-section(?: alt)?" data-auto="1">.*?</section>', "", main, flags=re.S)
     main = re.sub(r'<section class="r-section"><div class="r-wrap"><h2>(관련 지역·학년별 수업 안내|우리 아이에게 맞는 수업 찾기)</h2>.*?</section>', "", main, flags=re.S)
     return sentences(strip_tags(main))
 
@@ -198,9 +198,18 @@ def run(ids, out_root, contents, base=None, prod=False):
         sent[page_id] = core_sentences(s)
     # 중복 문장: 검사 대상끼리 + 운영 트리의 지역 상세 페이지(V10·V12)와
     ref = {}
-    for d in ("area/서울-송파구/잠실동", "area/서울-송파구/마천동"):
-        for f in (C.ROOT / d).rglob("index.html"):
-            ref["prod:" + f.parent.relative_to(C.ROOT).as_posix()] = core_sentences(f.read_text(encoding="utf-8"))
+    for d in ("area/서울-송파구/잠실동", "area/서울-송파구/마천동", "school"):
+        if (C.ROOT / d).exists():
+            for f in (C.ROOT / d).rglob("index.html"):
+                ref["prod:" + f.parent.relative_to(C.ROOT).as_posix()] = core_sentences(f.read_text(encoding="utf-8"))
+    # 검증 출력에 이미 있는 다른 V13 페이지(이전 묶음)와도 대조
+    if C.STAGING_DIR.exists():
+        for f in C.STAGING_DIR.rglob("index.html"):
+            rid = f.parent.relative_to(C.STAGING_DIR).as_posix() + "/"
+            if rid.startswith("_"):      # _compare_v12 등 보조 출력 제외
+                continue
+            if rid not in ids and "prod:" + rid.rstrip("/") not in ref:
+                ref["prod:" + rid.rstrip("/")] = core_sentences(f.read_text(encoding="utf-8"))
     pairs = []
     allsent = {**sent, **{k: v for k, v in ref.items() if k.replace("prod:", "") + "/" not in sent}}
     for a, b in combinations(allsent, 2):

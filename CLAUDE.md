@@ -25,7 +25,7 @@ python -X utf8 -m v13 collect 서울-송파구       # 나이스 학교기본정
 #   원고 작성: v13_content/서울-송파구/<동>.py 또는 school-<코드>.py 에 PAGES = {id: spec}
 python -X utf8 -m v13 build 서울-송파구         # build_v13/ 에 검증용 렌더링(운영 트리 변경 없음), 상태 원고작성완료
 python -X utf8 -m v13 check 서울-송파구         # 자동 검사 → 품질검사완료 / 보완필요(issues 기록)
-python -X utf8 -m v13 release add 서울-송파구/거여동 ...   # 검사 통과분만 배포 대상 등록(구 단위 승인 후)
+python -X utf8 -m v13 release add school/거원중학교-7130170/ area/서울-송파구/거여동/ ...   # 품질검사완료 페이지 묶음만 선택 배포(구 전체 완성 조건 없음, 2026-12-07 변경)
 python -X utf8 build.py && python -X utf8 tools_seo_check.py && python -X utf8 -m v13 check 서울-송파구 --prod --base origin/main
 git add ... && git commit && git push                      # 배포 후
 python -X utf8 -m v13 record <commit>                      # 상태 배포완료 + 커밋 기록
@@ -35,4 +35,6 @@ python -X utf8 -m v13 status 서울-송파구 [--state 보완필요]
 - spec 형식은 `v13/content.py` 머리말. 수치 예제는 `checks: [[식, 값]]`로 자동 검증. 학교 페이지는 `school_info_after`로 공식 정보 표 자동 삽입.
 - 원고 기준: 핵심 본문 3,000~5,000자, 예제·표·FAQ 3개 이상, 지역·학교 고유 정보 포함. 분량 채우기용 반복 금지. 고유 콘텐츠가 부족한 학교 과목 페이지는 작성 보류(상태 정보수집완료로 둔다).
 - `python -X utf8 -m v13 compare-v12`: 엔진 출력이 마천동 운영 페이지와 동일한지(리팩터링 후 필수).
+- 원고 작성 중 확인은 `python -X utf8 tools_v13_lint.py v13_content/<slug>/<파일>.py`(상태 파일 변경 없음). 여러 창에서 동시에 `v13 build/check`를 돌리지 않는다(status.json 경합).
+- 동 대표·학년 대표 페이지에는 엔진이 그 동 소재 학교 목록(학교 페이지 링크 포함)을, 학교 페이지에는 공식 정보·일정 표를 자동 삽입한다(data-auto). 원고에 학교 목록을 다시 쓰지 않는다.
 - 완료된 원고는 다시 쓰지 않는다. 같은 자료를 다시 조사하지 말고 `data/v13/`를 먼저 본다. 관련 없는 소스 전체 분석 금지.

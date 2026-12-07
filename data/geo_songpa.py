@@ -31,6 +31,18 @@ GRADE = {
     ("high", "science"): ("통합과학 개념·탐구 자료 독해", "선택 이수 과목의 실험·계산 오답 보완", "수능 응시 체제와 탐구 자료 해석 구분"),
 }
 
+def _school_name(s, esc):
+    """V13 학교 대표 페이지가 운영 배포 대상이면 학교명에 링크를 건다(지역 페이지 → 학교 페이지 자동 연결)."""
+    try:
+        from v13 import release as RL, registry as R
+        pid = R.school_path(s["code"])
+        if pid in RL.live_id_set():
+            return f'<a href="/{urllib.parse.quote(pid)}">{esc(s["name"])} 학생 과외 안내</a>'
+    except Exception:
+        pass
+    return esc(s["name"])
+
+
 def render(region, names, source, api):
     """반환값은 구 대표 페이지에 삽입할 HTML. 상세 HTML과 pages는 직접 생성한다."""
     if region["slug"] != "서울-송파구" or set(names) != set(LEGAL) or len(names) != 13:
@@ -70,7 +82,7 @@ def render(region, names, source, api):
         label = f"서울 송파구 {dong}"
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 4과목 1:1 학습 상담. 실제 재학 학교 내신·서술형과 고등 수능 준비, 방문·화상, 수업료·무료 체험 조건 확인."
-        school_list = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        school_list = "".join(f'<li>{_school_name(s, esc)} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
         faq = [
             (f"{dong}에 방문과외가 가능한가요?", "학년·과목·방문 주소·요일에 맞는 선생님 가능 여부를 상담에서 확인합니다. 즉시 배정을 보장하지 않고 화상 수업도 비교합니다."),
             ("거주 동과 실제 재학 학교가 달라도 되나요?", "네. 거주지와 학교 소재지는 별개입니다. 실제 교과서·시험 범위·부교재·과제를 재학 학교 기준으로 확인합니다."),

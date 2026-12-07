@@ -212,7 +212,7 @@ def school_info_section(code):
             rows.append(["관할 교육지원청", e(d["office"])])
         if d.get("founded") and len(d["founded"]) == 8:
             rows.append(["개교", e(f"{d['founded'][:4]}년 {int(d['founded'][4:6])}월 {int(d['founded'][6:])}일")])
-    parts = ['<section class="r-section alt"><div class="r-wrap"><h2>' + e(s["name"]) + ' 공식 정보</h2>',
+    parts = ['<section class="r-section alt" data-auto="1"><div class="r-wrap"><h2>' + e(s["name"]) + ' 공식 정보</h2>',
              '<div class="r-table"><table><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody>'
              + "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows) + "</tbody></table></div>"]
     if sch and sch.get("registered"):
@@ -235,6 +235,42 @@ def school_info_section(code):
     return "".join(parts)
 
 
+def dong_schools(slug, dong, grade=""):
+    level = {"middle": "중학교", "high": "고등학교"}.get(grade)
+    out = []
+    for s in R.region_schools(slug):
+        s = R.school(s["code"])
+        if s.get("dong") == dong and (not level or s.get("level") == level):
+            out.append(s)
+    return sorted(out, key=lambda x: (x.get("level", ""), x["name"]))
+
+
+def dong_schools_section(page_id, available=None, alt=True):
+    """동 대표·학년 대표 페이지에 자동 삽입: 나이스에 그 동 소재로 기록된 학교 목록. 학교 페이지가 있으면 링크(지역 → 학교 자동 연결).
+    소재 학교가 없는 동(마천동 등)은 빈 문자열을 돌려 기존 출력이 바뀌지 않는다."""
+    p = R.parse_id(page_id)
+    if p["kind"] == "school" or not p["dong"] or p["subject"]:
+        return ""
+    schools = dong_schools(p["slug"], p["dong"], p["grade"])
+    if not schools:
+        return ""
+    fetched = R.details()["fetched"].get(p["slug"], "")
+    cards = []
+    for s in schools:
+        pid = R.school_path(s["code"])
+        exists = (available is not None and pid in available) or (C.ROOT / pid / "index.html").exists()
+        link = f' <a href="{R.enc(R.url(pid))}">{e(s["name"])} 학생 과외 안내 →</a>' if exists else ""
+        kind = " · ".join(x for x in (s.get("level", ""), s.get("type", ""), s.get("coedu", ""), s.get("hs_type", "")) if x)
+        cards.append(f'<article class="r-card"><h3>{e(s["name"])}</h3><p>{e(kind)}{link}</p></article>')
+    word = {"middle": "중학교", "high": "고등학교"}.get(p["grade"], "중·고등학교")
+    cls = "r-section alt" if alt else "r-section"
+    return (f'<section class="{cls}" data-auto="1"><div class="r-wrap"><h2>{e(p["dong"])} 소재 {word}</h2>'
+            f'<p class="r-lead">나이스 학교기본정보에 {e(p["dong"])} 소재로 기록된 {word}입니다. 학교별 안내 페이지가 있는 학교는 링크로 이동할 수 있습니다.</p>'
+            '<div class="r-grid">' + "".join(cards) + "</div>"
+            f'<p class="r-note">자료: 나이스 교육정보 개방포털 학교기본정보({e(fetched)} 수집). 거주 동과 재학 학교의 소재지는 다를 수 있고, 배정은 교육지원청·학교 기준을 따릅니다. {C.DISCLAIMER}.</p>'
+            "</div></section>")
+
+
 # ---------------------------------------------------------------- 본문·전체 페이지
 
 def render_body(page_id, d, tuition_block, available=None):
@@ -244,10 +280,13 @@ def render_body(page_id, d, tuition_block, available=None):
     sections = list(d["sections"])
     cut = d.get("tuition_after", len(sections) - 1)
     info_after = d.get("school_info_after", 0) if p["kind"] == "school" else None
+    schools_after = d.get("schools_after", 0) if p["kind"] != "school" else None
     for i, sec in enumerate(sections):
         body.append(section_html(sec))
         if info_after is not None and i == info_after:
             body.append(school_info_section(p["code"]))
+        if schools_after is not None and i == schools_after:
+            body.append(dong_schools_section(page_id, available, alt=not sec.get("alt")))
         if i == cut:
             body.append(tuition_block(int(d["grade"]), d["tuition_title"]))
     body += [faq_block(d["faq"]), related(page_id, available), end_block(d), "</div>"]
@@ -289,6 +328,7 @@ def core_text(body_html):
     """핵심 본문: 히어로·수업료·FAQ·관련 링크·마무리 제외, 태그 제거."""
     s = re.sub(r'<section class="r-hero">.*?</section>', "", body_html, count=1, flags=re.S)
     s = re.sub(r'<section class="tuition".*?</section>', "", s, flags=re.S)
+    s = re.sub(r'<section class="r-section(?: alt)?" data-auto="1">.*?</section>', "", s, flags=re.S)
     s = re.sub(r'<section class="r-section"><div class="r-wrap"><h2>(자주 묻는 질문|관련 지역·학년별 수업 안내|우리 아이에게 맞는 수업 찾기)</h2>.*?</section>', "", s, flags=re.S)
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
