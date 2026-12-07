@@ -1333,7 +1333,7 @@
 },
 "area/서울-송파구/": {
 "date": "2026-12-07",
-"hash": "43bc9ae249794eb0349beb356a1ff88126ff121a"
+"hash": "84b79026e1aea63474a8dc0cd77d7eff8f35dec5"
 },
 "area/서울-송파구/가락동/": {
 "date": "2026-12-07",
@@ -1518,6 +1518,50 @@
 "area/서울-송파구/삼전동/": {
 "date": "2026-12-07",
 "hash": "6d440b39adef00b506ddd13cca4b8e310f15fd60"
+},
+"area/서울-송파구/석촌동/": {
+"date": "2026-12-07",
+"hash": "e067bd560d3dc5c59364095cdfaffc15cd89874a"
+},
+"area/서울-송파구/석촌동/high-english/": {
+"date": "2026-12-07",
+"hash": "27b6ed435e0effbb8912ce894262ce6d34185736"
+},
+"area/서울-송파구/석촌동/high-korean/": {
+"date": "2026-12-07",
+"hash": "e9755ba5abe6aa2c0a46a593e74214c6131a4045"
+},
+"area/서울-송파구/석촌동/high-math/": {
+"date": "2026-12-07",
+"hash": "933f92a2ea626b52b24cf4e427238cd63d63418d"
+},
+"area/서울-송파구/석촌동/high-science/": {
+"date": "2026-12-07",
+"hash": "06767f4c7bc2c1938ff9545c8d578401a9391fe7"
+},
+"area/서울-송파구/석촌동/high/": {
+"date": "2026-12-07",
+"hash": "19dc84f99a1cedbb776e13e3e10108f17dc71334"
+},
+"area/서울-송파구/석촌동/middle-english/": {
+"date": "2026-12-07",
+"hash": "bf0812717096ca15993cd7c6f23a7f0adb8a291b"
+},
+"area/서울-송파구/석촌동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "f805744e905dc60e51f5ed3564527546b2f4fa48"
+},
+"area/서울-송파구/석촌동/middle-math/": {
+"date": "2026-12-07",
+"hash": "677f4faa8f2222c39c476214879e44f07972feac"
+},
+"area/서울-송파구/석촌동/middle-science/": {
+"date": "2026-12-07",
+"hash": "939b57be182a6d9bda988609cba2ff47444b3d52"
+},
+"area/서울-송파구/석촌동/middle/": {
+"date": "2026-12-07",
+"hash": "f3f3f30aae98b56413326ecd0255a0f3cf66bea5"
 },
 "area/서울-송파구/송파동/": {
 "date": "2026-12-07",
