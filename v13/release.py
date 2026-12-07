@@ -85,7 +85,7 @@ def apply(api):
     contents = CT.load()
     ids, skipped = live_ids(contents, rel)
     prior = json.loads((C.ROOT / ".lastmod.json").read_text(encoding="utf-8")) if (C.ROOT / ".lastmod.json").exists() else {}
-    done = E.write_pages(ids, contents, api, lastmod_prior=prior, available=set(contents) | set(ids))
+    done = E.write_pages(ids, contents, api, lastmod_prior=prior, available=set(ids))   # 링크는 이번 배포분 + 운영 트리에 있는 파일만
     for i, reason in skipped:
         print(f"V13 건너뜀: {i} — {reason}")
     print(f"V13: 운영 페이지 {len(done)}개 생성")
