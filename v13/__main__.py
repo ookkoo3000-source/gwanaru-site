@@ -47,7 +47,7 @@ def cmd_plan(slug):
             print("  코드 없음(학교 페이지 제외):", sk[1])
 
 
-def cmd_collect(slug, frm="20260301", to="20270228"):
+def cmd_collect(slug, frm=None, to=None):
     from . import collect
     r = collect.collect_region(slug, frm, to)
     st = ST.load()

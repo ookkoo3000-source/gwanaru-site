@@ -198,7 +198,11 @@ def school_info_section(code):
     """수집된 학교기본정보·학사일정만으로 만든 섹션. 수집되지 않은 항목은 표에 넣지 않는다."""
     s = R.school(code)
     d = R.school_detail(code)
+    from .schedules import is_current, korea_today
+
     sch = R.school_schedule(code)
+    schedule_fetched = (sch or {}).get("fetched") or R.schedule()["fetched"].get(s["region"], "")
+    schedule_current = is_current(sch, korea_today(), schedule_fetched)
     det = R.details()
     fetched = det["fetched"].get(s["region"], "")
     rows = [["학교명", e(s["name"])], ["구분", e(" · ".join(x for x in (s["level"], s.get("type", ""), s.get("coedu", ""), s.get("hs_type", "")) if x))]]
@@ -215,7 +219,9 @@ def school_info_section(code):
     parts = ['<section class="r-section alt" data-auto="1"><div class="r-wrap"><h2>' + e(s["name"]) + ' 공식 정보</h2>',
              '<div class="r-table"><table><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody>'
              + "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows) + "</tbody></table></div>"]
-    if sch and sch.get("registered"):
+    if not schedule_current:
+        parts.append('<p class="r-note">?? ??? ??? ????? ?? ????. ????? ??? ?? ???? ?????.</p>')
+    elif sch.get("registered"):
         exams = [x for x in sch["events"] if x["kind"] == "exam"]
         cal = [x for x in sch["events"] if x["kind"] != "exam"]
         if exams:

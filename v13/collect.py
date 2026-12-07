@@ -69,7 +69,7 @@ def _group(events):
     for ymd, name, grade_flag in sorted(events):
         d0 = datetime.date(int(ymd[:4]), int(ymd[4:6]), int(ymd[6:]))
         g = by.setdefault(name, [])
-        if g and (d0 - g[-1]["end"]).days <= 3:
+        if g and (d0 - g[-1]["end"]).days <= 1:
             g[-1]["end"] = d0
         else:
             g.append({"name": name, "start": d0, "end": d0, "kind": "exam" if EXAM.search(name) else "calendar"})
@@ -79,20 +79,37 @@ def _group(events):
 
 def fetch_schedule(s, frm, to):
     d = _get("SchoolSchedule", ATPT_OFCDC_SC_CODE=s["office_code"], SD_SCHUL_CODE=s["code"], AA_FROM_YMD=frm, AA_TO_YMD=to)
-    if "SchoolSchedule" not in d:
+    if d.get("RESULT", {}).get("CODE") == "INFO-200":
         return {"registered": False, "from": frm, "to": to, "events": []}
-    rows = d["SchoolSchedule"][1]["row"]
-    ev = [(e["AA_YMD"], (e["EVENT_NM"] or "").strip(), e.get("ONE_GRADE_EVENT_YN")) for e in rows]
-    ev = [(y, n, g) for y, n, g in ev if KEEP.search(n) and not DROP.search(n)]
+    header, body = d["SchoolSchedule"]
+    metadata = {k: v for item in header["head"] for k, v in item.items()}
+    rows = body["row"]
+    if (metadata["RESULT"]["CODE"] != "INFO-000" or not rows
+            or len(rows) != metadata["list_total_count"]):
+        raise ValueError("??? ???? ??? ?? ?? ???? ?????.")
+    ev = []
+    for row in rows:
+        ymd = row["AA_YMD"]
+        if (row["SD_SCHUL_CODE"] != s["code"] or row["ATPT_OFCDC_SC_CODE"] != s["office_code"]
+                or not re.fullmatch(r"[0-9]{8}", ymd) or not frm <= ymd <= to):
+            raise ValueError("??? ???? ??? ?? ?? ??? ???? ????.")
+        name = (row["EVENT_NM"] or "").strip()
+        if KEEP.search(name) and not DROP.search(name):
+            ev.append((ymd, name, row.get("ONE_GRADE_EVENT_YN") or ""))
     return {"registered": True, "from": frm, "to": to, "total_events": len(rows), "events": _group(ev)}
 
 
-def collect_region(slug, frm="20260301", to="20270228", sleep=0.15, force=False):
+def collect_region(slug, frm=None, to=None, sleep=0.15, force=False):
+    from .schedules import academic_window, korea_today
+
+    now = korea_today()
+    if frm is None and to is None:
+        frm, to = academic_window(now)
     sys.stdout.reconfigure(encoding="utf-8")
     C.DATA_DIR.mkdir(parents=True, exist_ok=True)
     det = R.details()
     sch = R.schedule()
-    today = datetime.date.today().isoformat()
+    today = now.isoformat()
     schools = R.region_schools(slug)
     n_det = n_sch = n_exam = n_unreg = 0
     for s in schools:
@@ -103,8 +120,8 @@ def collect_region(slug, frm="20260301", to="20270228", sleep=0.15, force=False)
                 det["schools"][code] = r
                 n_det += 1
             time.sleep(sleep)
-        if force or code not in sch["schools"] or sch["schools"][code].get("from") != frm:
-            sch["schools"][code] = fetch_schedule(s, frm, to)
+        if force or code not in sch["schools"] or (sch["schools"][code].get("from"), sch["schools"][code].get("to")) != (frm, to):
+            sch["schools"][code] = dict(fetch_schedule(s, frm, to), fetched=today)
             n_sch += 1
             time.sleep(sleep)
         rec = sch["schools"].get(code, {})

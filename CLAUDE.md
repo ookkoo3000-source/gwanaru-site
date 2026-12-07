@@ -41,3 +41,10 @@ python -X utf8 -m v13 status 서울-송파구 [--state 보완필요]
 - 동 원고는 `<동>.py`(대표·middle·high·middle-math·middle-english) + `<동>_subjects.py`(나머지 6)로 나뉜다. 한 파일만 lint하면 엔진 자동 링크(빵부스러기·관련 안내) 때문에 「깨진 내부 링크」가 날 수 있으니 두 파일을 함께 넘긴다.
 - 배포 절차 한 번에: release add(+기존 URL은 replace) → build/check(검증) → build.py → tools_seo_check → check --prod → 커밋·푸시 → record. 다른 구에 쓸 때는 scratchpad의 deploy_dong.sh 같은 묶음 스크립트를 레포 밖에 두고 쓴다.
 - 완료된 원고는 다시 쓰지 않는다. 같은 자료를 다시 조사하지 말고 `data/v13/`를 먼저 본다. 관련 없는 소스 전체 분석 금지.
+
+## V13 학사일정 갱신
+
+- 한국 시간 월요일 오전 6시 23분에 GitHub Actions가 운영 학교의 나이스 학사일정을 갱신합니다. 수동 실행은 「사이트 빌드와 배포」에서 「나이스 학사일정 갱신」을 선택합니다.
+- 로컬 갱신은 `python -X utf8 -m v13.schedules`, 저장된 학년도와 조회일 검사는 `python -X utf8 -m v13.schedules --check`입니다. Actions는 저장소 비밀 `NEIS_KEY`를 사용합니다.
+- 학년도 범위는 한국 날짜 기준 3월 1일부터 다음 해 2월 말까지입니다. 조회 후 14일이 지난 일정은 새로 빌드하는 학교 페이지에서 숨깁니다. 갱신이나 검사가 실패하면 기존 일정과 배포본을 유지하며 Actions 실패 기록에서 확인할 수 있습니다.
+- 기존 학교 원고에서 날짜를 수정할 때는 학교 공식 정보의 자동 일정표를 안내하고, 본문과 FAQ에는 평가 전후에 할 일을 씁니다. 날짜가 제목에 명시된 기존 블로그 일정 글은 해당 기간 자료로 유지합니다.

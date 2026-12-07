@@ -2,20 +2,50 @@ name: 사이트 빌드와 배포
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 21 * * 0' # 월요일 오전 6시 23분 (한국 시간)
   workflow_dispatch:
+    inputs:
+      refresh_schedule:
+        description: 나이스 학사일정 갱신
+        type: boolean
+        default: false
+concurrency:
+  group: production-pages
+  cancel-in-progress: false
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - run: python3 build.py
+      - name: 나이스 학사일정 갱신
+        if: github.event_name == 'schedule' || inputs.refresh_schedule
+        env:
+          NEIS_KEY: ${{ secrets.NEIS_KEY }}
+        run: |
+          python -m v13.schedules
+          python -m v13.schedules --check
+      - run: python build.py
+      - run: python tools_seo_check.py
+      - name: 검사를 통과한 학사일정 저장
+        if: github.event_name == 'schedule' || inputs.refresh_schedule
+        run: |
+          git diff --quiet -- data/v13/school_schedule.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/v13/school_schedule.json
+          git commit -m '나이스 학사일정 갱신'
+          git push origin HEAD:main
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }
   deploy:
