@@ -1341,7 +1341,47 @@
 },
 "area/서울-송파구/거여동/": {
 "date": "2026-12-07",
-"hash": "da7f8ce266a8a9e6f434a0176831201c9b51d8df"
+"hash": "16ff7e626939ad1d08d7b91de063a66f06531840"
+},
+"area/서울-송파구/거여동/high-english/": {
+"date": "2026-12-07",
+"hash": "035cf812896227be833373358434da55cac72b67"
+},
+"area/서울-송파구/거여동/high-korean/": {
+"date": "2026-12-07",
+"hash": "88b565e4dc5a49ee9cc3aa1cc91e35312228134b"
+},
+"area/서울-송파구/거여동/high-math/": {
+"date": "2026-12-07",
+"hash": "60bf6e9372ae280969f2e01e8d0e3e2f70444c2e"
+},
+"area/서울-송파구/거여동/high-science/": {
+"date": "2026-12-07",
+"hash": "145648120315c0294abd8a37730e370fc62714b0"
+},
+"area/서울-송파구/거여동/high/": {
+"date": "2026-12-07",
+"hash": "d2e6b74ae110badaa7aa11828047be9288457169"
+},
+"area/서울-송파구/거여동/middle-english/": {
+"date": "2026-12-07",
+"hash": "c96e44bff584daaa9592ac7d6050de1d8f1c219c"
+},
+"area/서울-송파구/거여동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "9ee8f3e619ee677ef708494fed7eceb47d955d21"
+},
+"area/서울-송파구/거여동/middle-math/": {
+"date": "2026-12-07",
+"hash": "a55ab3597f42dd4004219c649d909e9a5da0fc93"
+},
+"area/서울-송파구/거여동/middle-science/": {
+"date": "2026-12-07",
+"hash": "666ee890d52a09280b98f7a09e16541c42e825bc"
+},
+"area/서울-송파구/거여동/middle/": {
+"date": "2026-12-07",
+"hash": "dbf35df72a59b9c4295e16bb3e34439dd2f2c98c"
 },
 "area/서울-송파구/마천동/": {
 "date": "2026-12-07",
@@ -1389,7 +1429,47 @@
 },
 "area/서울-송파구/문정동/": {
 "date": "2026-12-07",
-"hash": "a68e656ecd1615194842895aa7729330f6703276"
+"hash": "c3e73f30130f9fccd5a0df13c0af57304b252016"
+},
+"area/서울-송파구/문정동/high-english/": {
+"date": "2026-12-07",
+"hash": "98867358414f8b30305f13402c3b9c1d9f7d027f"
+},
+"area/서울-송파구/문정동/high-korean/": {
+"date": "2026-12-07",
+"hash": "1ffeeb0dc12e523ce5c5047224d947e68f1dab52"
+},
+"area/서울-송파구/문정동/high-math/": {
+"date": "2026-12-07",
+"hash": "9f44e01144199b3beb88b84cbaf2660a316eb5d6"
+},
+"area/서울-송파구/문정동/high-science/": {
+"date": "2026-12-07",
+"hash": "8e40ae4501e51a22bae11cfd28f91e324b87eed3"
+},
+"area/서울-송파구/문정동/high/": {
+"date": "2026-12-07",
+"hash": "125ef01e1f2021a60fd438c82c9e6e53ab2886c1"
+},
+"area/서울-송파구/문정동/middle-english/": {
+"date": "2026-12-07",
+"hash": "7b688437d285661fe0b564cc6fc8deb28ad3b2fe"
+},
+"area/서울-송파구/문정동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "626730429e5b1726b5151cd35f42462d166bf3c9"
+},
+"area/서울-송파구/문정동/middle-math/": {
+"date": "2026-12-07",
+"hash": "c9f13bf6f012956209202126b7fc93dd0a7539f5"
+},
+"area/서울-송파구/문정동/middle-science/": {
+"date": "2026-12-07",
+"hash": "cf1ae03dee9e5b7a3c521e2ec312173a3d05e66e"
+},
+"area/서울-송파구/문정동/middle/": {
+"date": "2026-12-07",
+"hash": "08d552adc3292cd51b9cb936bf112bcd184c0166"
 },
 "area/서울-송파구/방이동/": {
 "date": "2026-12-07",
@@ -2969,19 +3049,19 @@
 },
 "school/거원중학교-7130170/": {
 "date": "2026-12-07",
-"hash": "79cbe7fe63f1488701b1d3c3fe7901a4acae5abc"
+"hash": "0aefe239079a0bb510a778961b9995ec0f02f931"
 },
 "school/덕수고등학교-7010808/": {
 "date": "2026-12-07",
-"hash": "1ce90ac886d1b3a64c8e9c33e8509466cdf811e0"
+"hash": "ff9827e9a495ed9c828cfc99ad3eb7e9fa180165"
 },
 "school/문정고등학교-7010701/": {
 "date": "2026-12-07",
-"hash": "7a59f891a53d1d38b2f8222f4fc11ce5a2175397"
+"hash": "ac6521d770559a680a106fbbafe4045f84b5ad17"
 },
 "school/문정중학교-7130176/": {
 "date": "2026-12-07",
-"hash": "e5955b36640d5740ece366aa4569b241dd231500"
+"hash": "f547928c569fe1d5b15e6689bace445b765446c4"
 },
 "school/문현고등학교-7010959/": {
 "date": "2026-12-07",
@@ -3029,7 +3109,7 @@
 },
 "school/서울인공지능고등학교-7011498/": {
 "date": "2026-12-07",
-"hash": "152159b2a1076d5b100bccc57159d2b88069cc2c"
+"hash": "38b21b9e67aacf5a5ea314059117b87ca89e9c86"
 },
 "school/서울체육고등학교-7010086/": {
 "date": "2026-12-07",
@@ -3093,7 +3173,7 @@
 },
 "school/위례솔중학교-7130271/": {
 "date": "2026-12-07",
-"hash": "1f7a8f9a03eb5aa6dc587299e687fd014c0b3f9d"
+"hash": "404fb1294edea7d742e8901e0652d92a4e3caea6"
 },
 "school/일신여자상업고등학교-7010370/": {
 "date": "2026-12-07",
