@@ -1621,7 +1621,47 @@
 },
 "area/서울-송파구/장지동/": {
 "date": "2026-12-07",
-"hash": "6a456529b24119c1364f9f40235cae4f7585a0d4"
+"hash": "3bdd2d2e3e6a51af3435369a36a4b9c6dec141bb"
+},
+"area/서울-송파구/장지동/high-english/": {
+"date": "2026-12-07",
+"hash": "0a041acc367fc9f77b2fcda133682923177cff15"
+},
+"area/서울-송파구/장지동/high-korean/": {
+"date": "2026-12-07",
+"hash": "64bb22a350135a46d2472f095d73930a3cda70e4"
+},
+"area/서울-송파구/장지동/high-math/": {
+"date": "2026-12-07",
+"hash": "0c57bc77aa9ffb73fb184d4a8c667b54d3e8f26a"
+},
+"area/서울-송파구/장지동/high-science/": {
+"date": "2026-12-07",
+"hash": "57f09e701b12d060456fa384e17d6abacdd5df65"
+},
+"area/서울-송파구/장지동/high/": {
+"date": "2026-12-07",
+"hash": "f995a4c07f5cc88c6d147cff3e4e318135cf4056"
+},
+"area/서울-송파구/장지동/middle-english/": {
+"date": "2026-12-07",
+"hash": "a50bb41d7bc6695cc2dc56fe928c19612b0f9b0d"
+},
+"area/서울-송파구/장지동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "8feb59020d6ed3e5dcee7fc372fec07ff1123090"
+},
+"area/서울-송파구/장지동/middle-math/": {
+"date": "2026-12-07",
+"hash": "20773cbb0acefce8daaff6e40754e7f850eea881"
+},
+"area/서울-송파구/장지동/middle-science/": {
+"date": "2026-12-07",
+"hash": "92b6dc0baaacf39cf8718110913b89d1439dc8aa"
+},
+"area/서울-송파구/장지동/middle/": {
+"date": "2026-12-07",
+"hash": "7da7018b213494bcca871be7f4277774ad7da4fd"
 },
 "area/서울-송파구/풍납동/": {
 "date": "2026-12-07",
@@ -3105,11 +3145,11 @@
 },
 "school/문현고등학교-7010959/": {
 "date": "2026-12-07",
-"hash": "b8026961357d2b4066179e9bcdb5c40048403f5f"
+"hash": "5cc4cfc8de94bfc20073122d0b3f5b8367d073dd"
 },
 "school/문현중학교-7130177/": {
 "date": "2026-12-07",
-"hash": "685e223edcbbd272512a74cd9a3b22b6a0ea1358"
+"hash": "a1b85b53ca90cd9984c8a3eb54eb5cb00a49ff4d"
 },
 "school/방산고등학교-7010590/": {
 "date": "2026-12-07",
@@ -3169,7 +3209,7 @@
 },
 "school/송례중학교-7130190/": {
 "date": "2026-12-07",
-"hash": "15a188864f940a503d16cce43be86021ad08d2f2"
+"hash": "6f0989dee458d9c44465944e41fd86817cb46198"
 },
 "school/송파중학교-7130191/": {
 "date": "2026-12-07",
