@@ -1513,7 +1513,47 @@
 },
 "area/서울-송파구/방이동/": {
 "date": "2026-12-07",
-"hash": "0fc72391291e3156537cbeed1d47c7a26fa216f9"
+"hash": "1f8f5dbd96475ccc1840162247bcc3a2434f2cf7"
+},
+"area/서울-송파구/방이동/high-english/": {
+"date": "2026-12-07",
+"hash": "3af44e19f3bb6997626f360606c4aa1be2d707c2"
+},
+"area/서울-송파구/방이동/high-korean/": {
+"date": "2026-12-07",
+"hash": "5804ae89753d35e9042b09be595797c5f4670415"
+},
+"area/서울-송파구/방이동/high-math/": {
+"date": "2026-12-07",
+"hash": "2e5719d036c8a628a7083f099fb8cd17d49a0c8a"
+},
+"area/서울-송파구/방이동/high-science/": {
+"date": "2026-12-07",
+"hash": "5b16a6b9dc14fc6e42e910d5818a7d0f44cd5a0e"
+},
+"area/서울-송파구/방이동/high/": {
+"date": "2026-12-07",
+"hash": "968df1c0d7f0734d20a0808e0a2607933737db69"
+},
+"area/서울-송파구/방이동/middle-english/": {
+"date": "2026-12-07",
+"hash": "0317794b5786c1bd485eff6dbf2f89bc3db5ad1c"
+},
+"area/서울-송파구/방이동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "93d93e6f24d383b49f50e94eb1a8ae9fb5dc9f6b"
+},
+"area/서울-송파구/방이동/middle-math/": {
+"date": "2026-12-07",
+"hash": "1480ebab9bb17c9edcb356a50a0d5c63c97edf69"
+},
+"area/서울-송파구/방이동/middle-science/": {
+"date": "2026-12-07",
+"hash": "ee18ee9957f19e93b4bcb706a6a7b4158e336014"
+},
+"area/서울-송파구/방이동/middle/": {
+"date": "2026-12-07",
+"hash": "7e2bd2b6dc4287f850fd1fa923b165b6800db594"
 },
 "area/서울-송파구/삼전동/": {
 "date": "2026-12-07",
@@ -3277,15 +3317,15 @@
 },
 "school/방산고등학교-7010590/": {
 "date": "2026-12-07",
-"hash": "fada61948925dc6a9da09662de8b88834bbbc77d"
+"hash": "2be154f397971404cfc30f364f91ba1d7a2fab05"
 },
 "school/방산중학교-7130178/": {
 "date": "2026-12-07",
-"hash": "f62ee0244e673162895c888475e53c808ff0388d"
+"hash": "a831e8ed1ffbd0370047f0a08c6cc394bba02645"
 },
 "school/방이중학교-7130179/": {
 "date": "2026-12-07",
-"hash": "b8feed197c8bcf6445e0180ff9163541a82b1a86"
+"hash": "73306a305582e9e89b1190b10c86f5e54ed87d0c"
 },
 "school/배명고등학교-7010168/": {
 "date": "2026-12-07",
@@ -3297,11 +3337,11 @@
 },
 "school/보성고등학교-7010173/": {
 "date": "2026-12-07",
-"hash": "7988e61d38103c5c6f6efa45470928b4ba2a9f1e"
+"hash": "e836680662ab9f98924befd59e3a8cd5eab45272"
 },
 "school/보성중학교-7130182/": {
 "date": "2026-12-07",
-"hash": "fc3320c0b9a5b15924dd082901e9c8edd571c3bc"
+"hash": "db1110e4995f821bfd05a56d49cc60f78dc361f3"
 },
 "school/보인고등학교-7010813/": {
 "date": "2026-12-07",
@@ -3317,11 +3357,11 @@
 },
 "school/서울체육고등학교-7010086/": {
 "date": "2026-12-07",
-"hash": "dd8b7c40265526c9dda5229b17d5371608b590e3"
+"hash": "7f014338305d85f76b00d60b35aea2306ea6cebf"
 },
 "school/서울체육중학교-7130185/": {
 "date": "2026-12-07",
-"hash": "2070dcd814571abb7ca6ff532bbe1d4108d1cd39"
+"hash": "c203af437b2c48c8e7eb19d3c1ec6643ec8b4753"
 },
 "school/석촌중학교-7130186/": {
 "date": "2026-12-07",
@@ -3369,7 +3409,7 @@
 },
 "school/오륜중학교-7130198/": {
 "date": "2026-12-07",
-"hash": "4a8787614d22dae4f5276157f0ba5fb56ff22d11"
+"hash": "ac1b12936e76c6a3d0a5667fd1251f1e2f72fed8"
 },
 "school/오주중학교-7130199/": {
 "date": "2026-12-07",
@@ -3421,7 +3461,7 @@
 },
 "school/창덕여자고등학교-7010110/": {
 "date": "2026-12-07",
-"hash": "7e488ec45e41a37b13dec38a4883a270c0653d50"
+"hash": "d76888577eb74cead635f0481fcd6ab653ecaea5"
 },
 "school/풍납중학교-7130206/": {
 "date": "2026-12-07",

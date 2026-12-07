@@ -453,158 +453,110 @@
   "area/서울-송파구/방이동/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동.py",
-   "issues": [
-    "핵심 본문 2709자(기준 3000~5000)",
-    "수업료 계산기",
-    "지역 CSS",
-    "상담 링크",
-    "학교 무관 고지",
-    "FAQ 3개 이상",
-    "학교 정보 출처(나이스·확인일) 고지 없음",
-    "중복 문장 67% (area/서울-송파구/방이동/ ↔ area/서울-송파구/풍납동/)",
-    "중복 문장 56% (area/서울-송파구/방이동/ ↔ prod:area/서울-송파구/잠실동)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/"
   },
   "area/서울-송파구/방이동/high-english/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동_subjects.py",
-   "issues": [
-    "파일 없음"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/high-english/"
   },
   "area/서울-송파구/방이동/high-korean/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동_subjects.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/high-korean/"
   },
   "area/서울-송파구/방이동/high-math/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동_subjects.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/high-math/"
   },
   "area/서울-송파구/방이동/high-science/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동_subjects.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/high-science/"
   },
   "area/서울-송파구/방이동/high/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/high/"
   },
   "area/서울-송파구/방이동/middle-english/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/middle-english/"
   },
   "area/서울-송파구/방이동/middle-korean/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동_subjects.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/middle-korean/"
   },
   "area/서울-송파구/방이동/middle-math/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/middle-math/"
   },
   "area/서울-송파구/방이동/middle-science/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동_subjects.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/middle-science/"
   },
   "area/서울-송파구/방이동/middle/": {
    "commit": "",
    "content": "v13_content/서울-송파구/방이동.py",
-   "issues": [
-    "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
-   ],
+   "issues": [],
    "note": "",
    "seo_checks": [],
-   "state": "보완필요",
+   "state": "품질검사완료",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/방이동/middle/"
   },
@@ -950,31 +902,37 @@
   },
   "area/서울-송파구/신천동/high-english/": {
    "commit": "",
-   "content": "",
-   "issues": [],
+   "content": "v13_content/서울-송파구/신천동_subjects.py",
+   "issues": [
+    "파일 없음"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/신천동/high-english/"
   },
   "area/서울-송파구/신천동/high-korean/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/신천동/high-korean/"
   },
   "area/서울-송파구/신천동/high-math/": {
    "commit": "",
-   "content": "",
+   "content": "v13_content/서울-송파구/신천동_subjects.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -997,8 +955,8 @@
    "content": "v13_content/서울-송파구/신천동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1011,8 +969,8 @@
    "content": "v13_content/서울-송파구/신천동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1025,8 +983,8 @@
    "content": "v13_content/서울-송파구/신천동_subjects.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1049,8 +1007,8 @@
    "content": "v13_content/서울-송파구/신천동_subjects.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1063,8 +1021,8 @@
    "content": "v13_content/서울-송파구/신천동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1413,7 +1371,6 @@
     "학교 무관 고지",
     "FAQ 3개 이상",
     "학교 정보 출처(나이스·확인일) 고지 없음",
-    "중복 문장 67% (area/서울-송파구/방이동/ ↔ area/서울-송파구/풍납동/)",
     "중복 문장 56% (area/서울-송파구/풍납동/ ↔ prod:area/서울-송파구/잠실동)"
    ],
    "note": "",
@@ -1445,10 +1402,14 @@
   "area/서울-송파구/풍납동/high-math/": {
    "commit": "",
    "content": "",
-   "issues": [],
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/풍납동/high-math/"
   },
@@ -1467,8 +1428,8 @@
    "content": "v13_content/서울-송파구/풍납동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1481,8 +1442,8 @@
    "content": "v13_content/서울-송파구/풍납동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1495,8 +1456,8 @@
    "content": "v13_content/서울-송파구/풍납동_subjects.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1509,8 +1470,8 @@
    "content": "v13_content/서울-송파구/풍납동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
@@ -1520,11 +1481,15 @@
   },
   "area/서울-송파구/풍납동/middle-science/": {
    "commit": "",
-   "content": "",
-   "issues": [],
+   "content": "v13_content/서울-송파구/풍납동_subjects.py",
+   "issues": [
+    "파일 없음",
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
+   ],
    "note": "",
    "seo_checks": [],
-   "state": "정보수집완료",
+   "state": "보완필요",
    "updated": "2026-12-07",
    "url": "https://edumegong.co.kr/area/서울-송파구/풍납동/middle-science/"
   },
@@ -1533,8 +1498,8 @@
    "content": "v13_content/서울-송파구/풍납동.py",
    "issues": [
     "파일 없음",
-    "제목 중복(area/서울-송파구/방이동/high-english/)",
-    "설명 중복(area/서울-송파구/방이동/high-english/)"
+    "제목 중복(area/서울-송파구/신천동/high-english/)",
+    "설명 중복(area/서울-송파구/신천동/high-english/)"
    ],
    "note": "",
    "seo_checks": [],
