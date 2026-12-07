@@ -1517,7 +1517,47 @@
 },
 "area/서울-송파구/삼전동/": {
 "date": "2026-12-07",
-"hash": "6d440b39adef00b506ddd13cca4b8e310f15fd60"
+"hash": "961b4a30a1780eef7a5f73b5826301bd346a89d1"
+},
+"area/서울-송파구/삼전동/high-english/": {
+"date": "2026-12-07",
+"hash": "308736d6ea1e2e7dc947e1d17a003cacbb229c20"
+},
+"area/서울-송파구/삼전동/high-korean/": {
+"date": "2026-12-07",
+"hash": "2353712831849ca24fc8aa527e4084f548afa554"
+},
+"area/서울-송파구/삼전동/high-math/": {
+"date": "2026-12-07",
+"hash": "6c53b2cd4093f3975b928effd53117f98df786fd"
+},
+"area/서울-송파구/삼전동/high-science/": {
+"date": "2026-12-07",
+"hash": "ab80bb3f416a6183ed5aa5e29999611e1bc91964"
+},
+"area/서울-송파구/삼전동/high/": {
+"date": "2026-12-07",
+"hash": "c78e12a0b0e094c7dd1043c9bcdcad7ca6ba8285"
+},
+"area/서울-송파구/삼전동/middle-english/": {
+"date": "2026-12-07",
+"hash": "d1f0ffa420c2a1400d5bbf85a09a3c66793c60cd"
+},
+"area/서울-송파구/삼전동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "0f97a8ec23798cf7e3501631701b8208abbb5cc8"
+},
+"area/서울-송파구/삼전동/middle-math/": {
+"date": "2026-12-07",
+"hash": "cc495b584a675f749cc6d3934024df96b980de17"
+},
+"area/서울-송파구/삼전동/middle-science/": {
+"date": "2026-12-07",
+"hash": "67cfbe1329ecd11aba1f6d05300cfb7fb54160fa"
+},
+"area/서울-송파구/삼전동/middle/": {
+"date": "2026-12-07",
+"hash": "163cc05fb266720b6c3a2e07c215f0ffb0a8a1ae"
 },
 "area/서울-송파구/석촌동/": {
 "date": "2026-12-07",
@@ -3249,11 +3289,11 @@
 },
 "school/배명고등학교-7010168/": {
 "date": "2026-12-07",
-"hash": "6bb5efaa7da7f8769c53267be9b22114ab1382f8"
+"hash": "6b4283767efd69aba5fd153f0da88ab43875c45d"
 },
 "school/배명중학교-7130180/": {
 "date": "2026-12-07",
-"hash": "d3a4d9464758efe897e767df3ef9f5ebc4d9dd36"
+"hash": "0c02ba121d48bd3308b6c41eb3528404026da44c"
 },
 "school/보성고등학교-7010173/": {
 "date": "2026-12-07",
