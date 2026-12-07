@@ -1521,7 +1521,47 @@
 },
 "area/서울-송파구/송파동/": {
 "date": "2026-12-07",
-"hash": "bb594329cf9c8fccde3df413c6d912c1f35d7d2b"
+"hash": "745942bbd6716aece821954b4460634827ebd625"
+},
+"area/서울-송파구/송파동/high-english/": {
+"date": "2026-12-07",
+"hash": "59388422721fd31f92e34a2c2824c9e844da3dfe"
+},
+"area/서울-송파구/송파동/high-korean/": {
+"date": "2026-12-07",
+"hash": "e36b5678170d294d218abf3f398390594425103e"
+},
+"area/서울-송파구/송파동/high-math/": {
+"date": "2026-12-07",
+"hash": "7bb4747529247df68a4dcf52680993df37841613"
+},
+"area/서울-송파구/송파동/high-science/": {
+"date": "2026-12-07",
+"hash": "444fb7c9430ea80a45c7c5ae9d509fa16931cf9b"
+},
+"area/서울-송파구/송파동/high/": {
+"date": "2026-12-07",
+"hash": "53913cd843ce9f05fda0cfb73dc01c05477c3f1e"
+},
+"area/서울-송파구/송파동/middle-english/": {
+"date": "2026-12-07",
+"hash": "9289438dc798f0a2a9ca6390d36cf47199c5f22b"
+},
+"area/서울-송파구/송파동/middle-korean/": {
+"date": "2026-12-07",
+"hash": "31672c8aa5da51cfbbd0f31ce7a82ea1cdcbf010"
+},
+"area/서울-송파구/송파동/middle-math/": {
+"date": "2026-12-07",
+"hash": "f95354e12acc6d5a863ece2300262d2b718bef65"
+},
+"area/서울-송파구/송파동/middle-science/": {
+"date": "2026-12-07",
+"hash": "09d5839cfa2896939ca1a56ae0d08171ebeded67"
+},
+"area/서울-송파구/송파동/middle/": {
+"date": "2026-12-07",
+"hash": "abde6a640d6e06c74a63bf1da3066c55ca85d3cd"
 },
 "area/서울-송파구/신천동/": {
 "date": "2026-12-07",
@@ -3117,11 +3157,11 @@
 },
 "school/가락고등학교-7010057/": {
 "date": "2026-12-07",
-"hash": "3621d3b34d6442c8a872ecd0c438d3ed9a659ea8"
+"hash": "86b03436bdbb515d6b8cdd8aff90195da6b6f790"
 },
 "school/가락중학교-7130165/": {
 "date": "2026-12-07",
-"hash": "a6d37a3c9899a45abb59970f823bc04741e31cf0"
+"hash": "f07d906922dff602def56bba1d953811a4b00e69"
 },
 "school/가원중학교-7130166/": {
 "date": "2026-12-07",
@@ -3257,7 +3297,7 @@
 },
 "school/일신여자상업고등학교-7010370/": {
 "date": "2026-12-07",
-"hash": "d907dceb98243db7818989a2115f3e6a194547ad"
+"hash": "d82932c39e79cf98837955e076489b71271ce73d"
 },
 "school/잠신고등학교-7010106/": {
 "date": "2026-12-07",
@@ -3273,11 +3313,11 @@
 },
 "school/잠실여자고등학교-7010232/": {
 "date": "2026-12-07",
-"hash": "1610e994978f0bf0fe36e7a41e4a8875de7ed8e1"
+"hash": "63fafed362e27ac83d066e53516d4c96ee213014"
 },
 "school/잠실여자중학교-7130279/": {
 "date": "2026-12-07",
-"hash": "ce72374180cff69b2b064a0f42d0b15bd748f08d"
+"hash": "be4992ab99abeed60d3f5ff4420487d3225eceef"
 },
 "school/잠실중학교-7130202/": {
 "date": "2026-12-07",
