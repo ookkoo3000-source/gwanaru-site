@@ -68,7 +68,11 @@ def crumb(page_id):
             parts.append(e(p["dong"]))
     base = R.area_path(p["slug"], p["dong"])
     if p["tail"]:
-        if p["subject"]:
+        if p["subject"] and not p["dong"] and not (C.ROOT / base / p["grade"] / "index.html").exists():
+            # 구 단위 학년·과목 페이지: 구 단위 학년 대표 페이지가 없으면 링크 없이 표시
+            parts.append(e(L["grade_word"]))
+            parts.append(e(L["subject_word"]))
+        elif p["subject"]:
             parts.append(f'<a href="/{R.enc(base + p["grade"] + "/")}">{e(L["grade_word"])}</a>')
             parts.append(e(L["subject_word"]))
         else:
@@ -321,6 +325,8 @@ def render_page(page_id, d, api, available=None):
         if det and det.get("homepage"):
             about["url"] = det["homepage"] if det["homepage"].startswith("http") else "http://" + det["homepage"]
         ld["about"] = about
+    if p["kind"] == "area" and not p["dong"] and p["subject"]:
+        lds += gu_subject_ld(page_id, d, site)
     depth = page_id.count("/")
     s = api["head"](title, desc, page_id, depth=depth, jsonld=lds) + body + api["foot"](depth)
     s = add_assets(patch_price(s))
@@ -330,6 +336,26 @@ def render_page(page_id, d, api, available=None):
     assert re.search(r'<link rel="canonical"[^>]+>', s), page_id
     assert "data-tuition" in s and 'class="tuition-data"' in s, (page_id, "수업료 계산기 누락")
     return s, body
+
+
+def gu_subject_ld(page_id, d, site):
+    """구 단위 학년·과목 페이지 전용 구조화 데이터(Service·BreadcrumbList). 기존 동·학교 페이지 출력은 바꾸지 않는다."""
+    L = labels(page_id)
+    reg = L["region"]
+    area = f"{reg['sido']} {reg['sgg']}"
+    service_name = f"{reg['sgg']} {C.GRADE_SHORT[L['p']['grade']]} {L['subject_word']} 과외"
+    url = site + R.enc(R.url(page_id))
+    service = {"@context": "https://schema.org", "@type": "Service", "name": service_name,
+               "serviceType": f"{C.GRADES[L['p']['grade']]} {L['subject_word']} 1:1 과외(방문·화상)",
+               "description": d["description"], "url": url,
+               "areaServed": {"@type": "AdministrativeArea", "name": area},
+               "provider": {"@type": "Organization", "name": "과외나루", "url": site + "/"},
+               "availableChannel": {"@type": "ServiceChannel", "serviceUrl": site + "/contact/"}}
+    crumbs = [("홈", site + "/"), ("지역별 과외", site + "/area/"), (reg["sido_short"], site + "/" + R.enc(sido_link(reg))),
+              (reg["sgg"], site + R.enc(R.url(R.area_path(L["p"]["slug"])))), (service_name, url)]
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
+    return [service, bc]
 
 
 def core_text(body_html):

@@ -87,5 +87,40 @@ def apply(api):
     done = E.write_pages(ids, contents, api, lastmod_prior=prior, available=set(ids))   # 링크는 이번 배포분 + 운영 트리에 있는 파일만
     for i, reason in skipped:
         print(f"V13 건너뜀: {i} — {reason}")
+    link_gu_subject_pages(api, ids, contents)
     print(f"V13: 운영 페이지 {len(done)}개 생성")
     return done
+
+
+def link_gu_subject_pages(api, ids, contents):
+    """구 단위 학년·과목 페이지(area/<구>/high-math/ 등)가 있으면 그 구 대표 페이지 리드 문단 뒤에 링크 목록을 넣는다.
+    해당 페이지가 없는 구의 대표 페이지는 바뀜지 않는다."""
+    import html
+    order = [f"{g}-{s}" for g in C.GRADES for s in C.SUBJECTS]
+    by_slug = {}
+    for i in ids:
+        p = R.parse_id(i)
+        if p["kind"] == "area" and not p["dong"] and p["subject"]:
+            by_slug.setdefault(p["slug"], []).append(i)
+    for slug, pages in sorted(by_slug.items()):
+        hub = R.area_path(slug)
+        target = C.ROOT / hub / "index.html"
+        if not target.exists():
+            continue
+        s = target.read_text(encoding="utf-8")
+        if 'data-gu-subject="1"' in s:
+            continue
+        sgg = R.region(slug)["sgg"]
+        pages.sort(key=lambda i: order.index(R.parse_id(i)["tail"]))
+        items = "".join(f'<li><a href="{R.enc(R.url(i))}">{html.escape(contents[i][0]["h1"])}</a></li>' for i in pages)
+        block = (f'<section class="gu-subject-links" data-gu-subject="1"><h2>{html.escape(sgg)} 학년·과목별 과외 안내</h2>'
+                 f'<ul class="plain">{items}</ul></section>')
+        h1 = s.find("<h1")
+        end = s.find("</p>", h1)
+        if h1 < 0 or end < 0:
+            continue
+        end += len("</p>")
+        s = s[:end] + block + s[end:]
+        # lastmod는 구 대표 본문 기준 값을 그대로 둠(매 빌드 날짜가 바뀌는 것을 막기 위해)
+        api["write"](hub + "index.html", s)
+        print(f"V13: {hub} 에 구 단위 학년·과목 링크 {len(pages)}개 추가")
