@@ -76,3 +76,25 @@ jobs:
           SITE: ${{ steps.deployment.outputs.page_url }}
         run: |
           printf '## GitHub Pages\n\n- Commit: `%s`\n- Deployment: %s\n- Site: %s\n' "$GITHUB_SHA" "$RESULT" "$SITE" >> "$GITHUB_STEP_SUMMARY"
+      - name: IndexNow 알림(최근 변경 URL)
+        if: steps.deployment.outcome == 'success'
+        continue-on-error: true
+        run: |
+          sleep 45
+          python3 - <<'PY'
+          import datetime, json, os, re, time, urllib.request
+          site = "https://edumegong.co.kr"
+          key = "467861ed9a065ca9742b565950b28f94"
+          xml = urllib.request.urlopen(f"{site}/sitemap.xml?t={int(time.time())}", timeout=30).read().decode("utf-8")
+          now = datetime.datetime.now(datetime.timezone.utc)
+          recent = {(now - datetime.timedelta(days=d)).strftime("%Y-%m-%d") for d in range(2)}
+          urls = [loc for loc, mod in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", xml) if mod[:10] in recent]
+          print(f"최근 변경 URL {len(urls)}개")
+          if urls:
+              body = json.dumps({"host": "edumegong.co.kr", "key": key, "keyLocation": f"{site}/{key}.txt", "urlList": urls[:10000]}).encode("utf-8")
+              req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+              with urllib.request.urlopen(req, timeout=30) as res:
+                  print("IndexNow 응답", res.status)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                  f.write(f"\n## IndexNow\n\n- 제출 URL {len(urls)}개\n")
+          PY
