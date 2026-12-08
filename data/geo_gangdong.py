@@ -98,15 +98,15 @@ def render(region, names, source, api):
                      api["head"](title, desc, path, depth=3, jsonld=[ld, api["faq_ld"](faq)])
                      + f'<div class="page container"><article class="page__main">{body}</article></div>' + api["foot"](3))
         api["pages"].append((path, api["lastmod_for"](path, body), "0.6"))
-        links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 중·고등 4과목·학년별 안내</a> · 소재 학교 {len(schools)}곳</li>')
+        links.append(f'<li><a href="{urllib.parse.quote(dong)}/">{esc(dong)} 학교·과외 안내</a> · 소재 학교 {len(schools)}곳</li>')
 
     group_faq = [
         ("강동구 거주 동과 재학 학교가 달라도 되나요?", "네. 고덕동·상일동·암사동·강일동 등 실제 거주지와 학교 소재지를 따로 확인합니다. 학교별 교과서와 최근 시험 범위가 상담 기준입니다."),
         ("중1~중3과 고1~고3 국어·과학도 상담하나요?", "네. 4과목 모두 상담 주제입니다. 실제 학생의 이수 과목과 수업 방식에 맞는 선생님 가능 여부는 상담 후 확인합니다."),
         ("선생님 선정, 무료 체험과 비용은 어떻게 확인하나요?", D.PRICE_NOTE + " 선생님 지도 범위, 과제·오답 관리와 무료 체험의 시간·조건도 상담에서 확인합니다."),
     ]
-    return ('<h2>강동구 9개 법정동 중·고등 8개 과목 안내</h2>'
-            + '<p>강동구 9개 법정동 모두에 현재 학교 소재 정보가 있어 각각 중1~중3·고1~고3의 4과목 상세 안내를 제공합니다. 학교의 소재 정보는 학생 거주지나 실제 수업 가능 선생님을 보장하지 않습니다.</p>'
+    return ('<h2>강동구 9개 법정동 학교·과외 안내</h2>'
+            + '<p>강동구 9개 법정동의 학교 목록과 상담 안내를 볼 수 있습니다. 천호동에서는 중·고등 학년별·과목별 상세 안내도 확인할 수 있고, 강동구 전체에 적용되는 수학·영어·국어·과학 안내는 아래에 있습니다. 방문과외는 거주 동·과목·희망 시간에 맞는 선생님이 있는지 상담에서 확인합니다. 화상과외는 강동구 어디서나 상담할 수 있습니다.</p>'
             + '<ul class="schools">' + "".join(links) + '</ul>'
             + '<h2>강동구 전체 중1~중3·고1~고3 수학·영어·국어·과학 학습 안내</h2>'
             + sections("강동구", 2)
