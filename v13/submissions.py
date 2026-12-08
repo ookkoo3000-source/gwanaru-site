@@ -86,5 +86,9 @@ def materialize(page_id, spec, library):
         sections.append(section)
     resolved = dict(spec, shared_sections=sections, v13_mark=True)
     if p["kind"] == "school":
-        resolved["school_info_after"] = 0
+        # A manuscript may omit the auto school-info block when its sources are stated in the body.
+        info_after = spec.get("school_info_after", 0)
+        if info_after is not None and (type(info_after) is not int or not 0 <= info_after < len(spec["sections"])):
+            raise ValueError("학교정보 표의 위치는 유효한 본문 섹션 번호 또는 null이어야 합니다.")
+        resolved["school_info_after"] = info_after
     return resolved
