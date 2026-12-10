@@ -17,6 +17,28 @@ function track(name, params) {
   if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, params || {}));
   visitReport(name);
 }
+// 상담 신청 전송: 1순위 구글 웹 앱(시트 기록 + Gmail로 바로 메일), 실패하거나 12초 안에 답이 없으면 FormSubmit으로 다시 보냄.
+// 화면은 서버를 기다리지 않고 바로 '접수 완료'로 넘어가고, 전송은 뒤에서 끝까지 진행(keepalive: 창을 닫아도 계속).
+// 두 곳 모두 실패한 것이 확인될 때만 신청서를 다시 보여 주고 전화 안내.
+const LEAD_URL = 'https://script.google.com/macros/s/AKfycbxHS7EFXZ78KR0ELkyaZBQ5JhEK8n0QpnNkr7JI0jArQwIes0A8JrZwj60AkCJWAcRUag/exec';
+async function postLead(url, body, headers, ms) {
+  const ac = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ac ? setTimeout(() => ac.abort(), ms) : 0;
+  try {
+    const res = await fetch(url, { method: 'POST', headers, body, keepalive: true, signal: ac ? ac.signal : undefined });
+    let json = null; try { json = await res.json(); } catch (_) {}
+    return !!(res.ok && json && String(json.success) === 'true');
+  } catch (_) { return false; } finally { if (timer) clearTimeout(timer); }
+}
+async function deliverLead(data, backupUrl) {
+  const body = JSON.stringify(data);
+  if (LEAD_URL && await postLead(LEAD_URL, body, { 'Content-Type': 'text/plain;charset=utf-8' }, 12000)) return 'sheet';
+  if (backupUrl && await postLead(backupUrl, body, { 'Content-Type': 'application/json', 'Accept': 'application/json' }, 20000)) return 'formsubmit';
+  return '';
+}
+function leadId() { return 'GN-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(); }
+const offline = () => ('onLine' in navigator) && navigator.onLine === false;
+
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-track]');
   if (a) track(a.dataset.track, { page_path: location.pathname });
@@ -46,7 +68,7 @@ document.addEventListener('click', (e) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('menu-open')) btn.click(); });
 })();
 
-// 2. 상담 신청서: 서버(FormSubmit)가 성공을 돌려줄 때만 완료 화면. 검증, 중복 전송 방지, 허니팟.
+// 2. 상담 신청서: 검증 → 바로 완료 화면 → 뒤에서 구글 웹 앱(시트+메일) 전송, 실패 시 FormSubmit. 둘 다 실패해야 신청서로 돌아감. 중복 전송 방지, 허니팟.
 (() => {
   const form = document.getElementById('apply-form');
   if (!form) return;
@@ -99,19 +121,22 @@ document.addEventListener('click', (e) => {
     data['부모님 연락처'] = digits.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
     data['접수시각'] = new Date().toLocaleString('ko-KR');
 
-    sending = true; submit.disabled = true; const label = submit.textContent; submit.textContent = '보내는 중…';
-    try {
-      const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
-      let json = null; try { json = await res.json(); } catch (_) {}
-      const ok = res.ok && json && String(json.success) === 'true';
-      if (!ok) throw new Error((json && json.message) || ('서버 응답 ' + res.status));
-      form.hidden = true; done.hidden = false; done.focus();
-      track('form_submit_success', { page_path: location.pathname });
-    } catch (ex) {
+    if (!data['신청경로']) data['신청경로'] = '신청서';
+    data['접수번호'] = leadId();
+    if (offline()) return showError('인터넷 연결이 끊겨 있습니다. 연결을 확인하시거나 전화 010-2068-5776로 연락 주세요.');
+
+    // 서버를 기다리지 않고 바로 완료 화면. 전송은 뒤에서 진행.
+    sending = true; submit.disabled = true;
+    form.hidden = true; done.hidden = false; done.focus();
+    const via = await deliverLead(data, form.action);
+    if (via) {
+      track('form_submit_success', { page_path: location.pathname, via });
+    } else {
       track('form_submit_error', { page_path: location.pathname });
-      showError('전송에 실패했습니다. 잠시 후 다시 시도하시거나, 전화 010-2068-5776 또는 문자로 남겨 주세요.');
-      submit.disabled = false; submit.textContent = label; sending = false;
+      done.hidden = true; form.hidden = false;
+      showError('전송이 확인되지 않았습니다. 입력하신 내용은 그대로 있으니 한 번 더 눌러 주시거나, 전화 010-2068-5776 또는 문자로 남겨 주세요.');
     }
+    submit.disabled = false; sending = false;
   });
 })();
 
@@ -189,20 +214,20 @@ document.addEventListener('click', (e) => {
     data['신청 페이지'] = location.href;
     try { data['처음 들어온 페이지'] = sessionStorage.getItem('landing') || location.href; data['유입 경로'] = sessionStorage.getItem('referrer') || '(확인 안 됨)'; } catch (_) {}
     data['접수시각'] = new Date().toLocaleString('ko-KR');
-    const submit = box.querySelector('.q-submit'); const label = submit.textContent;
-    sending = true; submit.disabled = true; submit.textContent = '보내는 중…';
-    try {
-      const res = await fetch(box.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
-      let json = null; try { json = await res.json(); } catch (_) {}
-      if (!(res.ok && json && String(json.success) === 'true')) throw new Error((json && json.message) || ('서버 응답 ' + res.status));
-      show('s3'); steps.s3.focus();
-      track('form_submit_success', { page_path: location.pathname, form: 'quick' });
-    } catch (ex) {
+    data['접수번호'] = leadId();
+    if (offline()) return showError('인터넷 연결이 끊겨 있습니다. 연결을 확인하시거나 전화 010-2068-5776로 연락 주세요.');
+    // 서버를 기다리지 않고 바로 완료 화면. 전송은 뒤에서 진행.
+    sending = true;
+    show('s3'); steps.s3.focus();
+    const via = await deliverLead(data, box.action);
+    if (via) {
+      track('form_submit_success', { page_path: location.pathname, form: 'quick', via });
+    } else {
       track('form_submit_error', { page_path: location.pathname, form: 'quick' });
-      showError('전송에 실패했습니다. 잠시 후 다시 시도하시거나, 전화 010-2068-5776로 연락 주세요.');
-    } finally {
-      submit.disabled = false; submit.textContent = label; sending = false;
+      show('s2');
+      showError('전송이 확인되지 않았습니다. 입력하신 내용은 그대로 있으니 한 번 더 눌러 주시거나, 전화 010-2068-5776로 연락 주세요.');
     }
+    sending = false;
   });
 })();
 
