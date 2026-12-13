@@ -3517,6 +3517,14 @@ def build_area(posts):
 
 
 # ---------------------------------------------------------------- 블로그 치환: 학교별 시험 일정표 ({{EXAM_TABLE:slug}})
+def _schedule_backlink(slug, kind):
+    """서울 구 일정표 아래 구 단위 중등 과외 페이지 링크(v13/engine.schedule_backlink, 공개 일정 이후만)."""
+    try:
+        from v13 import engine as _v13e
+        return _v13e.schedule_backlink(slug, kind)
+    except Exception:
+        return ""
+
 def exam_table(slug):
     f = ROOT / "data" / "exam_schedule.json"
     if not f.exists(): return ""
@@ -3534,7 +3542,7 @@ def exam_table(slug):
     reg_n = sum(1 for x in r["schools"] if x["events"])
     frm, to = r["range"]
     cap = f'{esc(r["sido"])} {esc(r["sgg"])} {esc(r["level"])} {len(r["schools"])}곳의 {int(frm[4:6])}월~{int(to[4:6])}월 시험 관련 학사일정 (나이스 교육정보 개방포털 학사일정, {E["fetched"].get(slug, "")} 조회). 일정을 등록한 학교 {reg_n}곳. 학교 사정으로 바뀔 수 있으니 학교 공지가 우선입니다.'
-    return f'<div class="exam-wrap"><table class="exam"><caption>{cap}</caption><thead><tr><th scope="col">학교</th><th scope="col">시험 일정</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    return f'<div class="exam-wrap"><table class="exam"><caption>{cap}</caption><thead><tr><th scope="col">학교</th><th scope="col">시험 일정</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>' + _schedule_backlink(slug, "exam")
 
 def vacation_table(slug):
     """학교별 겨울방학 일정표 ({{VACATION_TABLE:slug}}). data/vacation_schedule.json(tools_vacation_schedule.py)."""
@@ -3554,7 +3562,7 @@ def vacation_table(slug):
     reg_n = sum(1 for x in r["schools"] if x["events"])
     frm, to = r["range"]
     cap = f'{esc(r["sido"])} {esc(r["sgg"])} {esc(r["level"])} {len(r["schools"])}곳의 {int(frm[:4])}년 {int(frm[4:6])}월~{int(to[:4])}년 {int(to[4:6])}월 방학·종업식·졸업식·개학 학사일정 (나이스 교육정보 개방포털 학사일정, {E["fetched"].get(slug, "")} 조회). 일정을 등록한 학교 {reg_n}곳. 학교 사정으로 바뀔 수 있으니 학교 공지가 우선입니다.'
-    return f'<div class="exam-wrap"><table class="exam"><caption>{cap}</caption><thead><tr><th scope="col">학교</th><th scope="col">겨울방학 관련 일정</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    return f'<div class="exam-wrap"><table class="exam"><caption>{cap}</caption><thead><tr><th scope="col">학교</th><th scope="col">겨울방학 관련 일정</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>' + _schedule_backlink(slug, "vacation")
 
 def expand_shortcodes(html_text):
     html_text = re.sub(r"\{\{EXAM_TABLE:([^}]+)\}\}", lambda m: exam_table(m.group(1).strip()), html_text)
