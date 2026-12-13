@@ -440,7 +440,8 @@ def schedule_backlink(slug, kind):
         return ""
     sub = "middle-math" if kind == "vacation" else "middle-english"
     pid = R.area_path(slug, "", sub)
-    if not (C.ROOT / pid / "index.html").exists():
+    # CI에서는 블로그가 V13 페이지보다 먼저 만들어지므로 출력 파일이 아니라 원고 파일로 확인한다.
+    if not (C.ROOT / pid / "index.html").exists() and not (C.CONTENT_DIR / slug / f"gu-{sub}.json").exists():
         return ""
     reg = R.region(slug)
     word = "중등 수학" if sub == "middle-math" else "중등 영어"
