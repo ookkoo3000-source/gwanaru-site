@@ -282,6 +282,172 @@ def dong_schools_section(page_id, available=None, alt=True):
             "</div></section>")
 
 
+# ---------------------------------------------------------------- 구 단위 중등 페이지: 학교별 학사일정 자동 섹션
+# 중등 수학 → 겨울방학 일정(data/vacation_schedule.json), 중등 영어 → 2학기 시험 일정(data/exam_schedule.json).
+# 블로그 일정 글과 같은 나이스 수집 자료를 쓰고, 해당 블로그 글과 서로 링크한다.
+# 공개 시점은 data/v13/schedule_rollout.json({지역 slug: "YYYY-MM-DD"})의 날짜(한국 시간) 이후 빌드부터.
+
+SCHEDULE_KINDS = {"math": ("vacation", "vacation_schedule.json", "VACATION_TABLE"),
+                  "english": ("exam", "exam_schedule.json", "EXAM_TABLE")}
+_SCHED_CACHE = {}
+
+
+def _sched_data(fname):
+    if fname not in _SCHED_CACHE:
+        f = C.ROOT / "data" / fname
+        _SCHED_CACHE[fname] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"regions": {}, "fetched": {}}
+    return _SCHED_CACHE[fname]
+
+
+def schedule_enabled(slug):
+    f = C.DATA_DIR / "schedule_rollout.json"
+    if not f.exists():
+        return False
+    when = json.loads(f.read_text(encoding="utf-8")).get("regions", {}).get(slug)
+    if not when:
+        return False
+    from .schedules import korea_today
+    return when <= korea_today().isoformat()
+
+
+def schedule_post(slug, kind):
+    """{{VACATION_TABLE:slug}} 또는 {{EXAM_TABLE:slug}}를 쓰는 블로그 글의 URL. 없으면 ''."""
+    key = ("posts", kind)
+    if key not in _SCHED_CACHE:
+        tag = SCHEDULE_KINDS["math" if kind == "vacation" else "english"][2]
+        found = {}
+        for path in sorted((C.ROOT / "posts").glob("*.md")):
+            for m in re.finditer(r"\{\{" + tag + r":([^}]+)\}\}", path.read_text(encoding="utf-8")):
+                found.setdefault(m.group(1).strip(), "/blog/" + path.stem + "/")
+        _SCHED_CACHE[key] = found
+    url = _SCHED_CACHE[key].get(slug, "")
+    return url if url and (C.ROOT / url.strip("/") / "index.html").exists() else ""
+
+
+def _md(iso):
+    return f"{int(iso[5:7])}월 {int(iso[8:10])}일"
+
+
+def _counts(dates):
+    out = {}
+    for x in dates:
+        out[x] = out.get(x, 0) + 1
+    return sorted(out.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+def _vacation_lead(reg, schools):
+    sgg = reg["sgg"]
+    starts, ends = [], []
+    for s in schools:
+        ev = [x for x in s["events"] if "겨울방학" in x["name"] and "식" not in x["name"]]
+        if ev:
+            starts.append(ev[0]["start"])
+            ends.append(ev[-1]["end"])
+    n, regd = len(schools), sum(1 for s in schools if s["events"])
+    parts = [f"나이스 학사일정에 {e(sgg)} 중학교 {n}곳 가운데 {regd}곳이 이번 겨울 방학·종업식·졸업식·개학 일정을 올렸습니다."]
+    if starts:
+        top = _counts(starts)[:2]
+        tops = ", ".join(f"{_md(d)} {c}곳" for d, c in top)
+        parts.append(f"겨울방학 기간이 등록된 {len(starts)}곳의 방학 시작일은 {tops} 순으로 많고, 가장 이른 날은 {_md(min(starts))}, 가장 늦은 날은 {_md(max(starts))}입니다.")
+        late = sum(1 for x in ends if x[5:7] == "02" and int(x[8:10]) >= 20)
+        early = len(ends) - late
+        if early:
+            parts.append(f"방학이 2월 하순까지 이어지는 학교가 {late}곳, 그보다 먼저 방학을 마치고 개학하는 학교가 {early}곳이라 같은 구 안에서도 겨울 일정의 길이가 다릅니다.")
+        else:
+            parts.append(f"방학 기간이 등록된 학교는 모두 2월 하순까지 방학이 이어집니다.")
+    parts.append("과외 일정은 아이 학교의 방학 시작 주에 맞춰 요일을 정하고, 개학 전 두 주는 다음 학년 첫 단원 준비로 잡는 식으로 학교별 날짜에 맞춰 상담합니다.")
+    return " ".join(parts)
+
+
+def _exam_lead(reg, schools):
+    sgg = reg["sgg"]
+    last = []
+    for s in schools:
+        ex = [x for x in s["events"] if "고사" in x["name"] or "시험" in x["name"] or "평가" in x["name"]]
+        if ex:
+            last.append(max(x["start"] for x in ex))
+    n, regd = len(schools), sum(1 for s in schools if s["events"])
+    parts = [f"나이스 학사일정에 {e(sgg)} 중학교 {n}곳 가운데 {regd}곳이 11~12월 시험 관련 일정을 올렸습니다."]
+    if last:
+        top = _counts(last)[:2]
+        tops = ", ".join(f"{_md(d)} {c}곳" for d, c in top)
+        parts.append(f"학교별로 가장 늦게 시작하는 시험을 기준으로 보면 {tops}이 많고, 그 범위는 {_md(min(last))}부터 {_md(max(last))}까지입니다.")
+        dec = sum(1 for x in last if x[5:7] == "12")
+        parts.append(f"{len(last)}곳 가운데 {dec}곳은 마지막 시험이 12월에 있어, 3학년과 1·2학년의 시험 날짜가 다른 학교는 표에서 학년 표기를 함께 보셔야 합니다.")
+    parts.append("영어 수업은 아이 학교의 시험 날짜를 기준으로 본문 정리, 서술형 연습, 직전 점검 순서를 거꾸로 배치합니다.")
+    return " ".join(parts)
+
+
+def region_schedule_section(page_id, available=None):
+    """구 단위 중등 수학·영어 페이지 자동 섹션. 조건이 안 맞으면 ''(기존 출력 그대로)."""
+    p = R.parse_id(page_id)
+    if p["kind"] != "area" or p["dong"] or p["grade"] != "middle" or p["subject"] not in SCHEDULE_KINDS:
+        return ""
+    if not schedule_enabled(p["slug"]):
+        return ""
+    kind, fname, _ = SCHEDULE_KINDS[p["subject"]]
+    data = _sched_data(fname)
+    reg_s = data["regions"].get(p["slug"])
+    if not reg_s or not reg_s.get("schools"):
+        return ""
+    reg = R.region(p["slug"])
+    by_name = {s["name"]: s["code"] for s in R.region_schools(p["slug"])}
+    rows = []
+    for s in reg_s["schools"]:
+        name = e(s["name"])
+        code = by_name.get(s["name"])
+        if code:
+            pid = R.school_path(code)
+            if (available is not None and pid in available) or (C.ROOT / pid / "index.html").exists():
+                name = f'<a href="{R.enc(R.url(pid))}">{name}</a>'
+        kind_txt = " · ".join(x for x in (s.get("type", ""), s.get("dong", "")) if x)
+        cell = "<br>".join(f'{e(x["name"])} {_md(x["start"])}' + (f' ~ {_md(x["end"])}' if x["end"] != x["start"] else "") for x in s["events"]) \
+            or "나이스 학사일정 미등록"
+        rows.append(f"<tr><td>{name}</td><td>{e(kind_txt)}</td><td>{cell}</td></tr>")
+    if kind == "vacation":
+        h2 = f'{reg["sgg"]} 중학교 학교별 겨울방학 일정'
+        col = "겨울방학 관련 일정"
+        lead = _vacation_lead(reg, reg_s["schools"])
+        post_word = "겨울방학 일정과 방학 공부 계획"
+    else:
+        h2 = f'{reg["sgg"]} 중학교 학교별 2학기 시험 일정'
+        col = "시험 관련 일정"
+        lead = _exam_lead(reg, reg_s["schools"])
+        post_word = "2학기 기말고사 일정과 시험 준비 방법"
+    frm, to = reg_s["range"]
+    fetched = data["fetched"].get(p["slug"], "")
+    links = []
+    post = schedule_post(p["slug"], kind)
+    if post:
+        links.append(f'{e(reg["sgg"])} 중학교 {post_word}은 <a href="{R.enc(post)}">과외나루 블로그 글</a>에 학교별로 더 자세히 정리했습니다.')
+    other = R.area_path(p["slug"], "", "middle-english" if p["subject"] == "math" else "middle-math")
+    if (available is not None and other in available) or (C.ROOT / other / "index.html").exists():
+        word = "중등 영어" if p["subject"] == "math" else "중등 수학"
+        links.append(f'같은 구의 <a href="{R.enc(R.url(other))}">{e(reg["sgg"])} {word} 과외 안내</a>에서는 {"2학기 시험 일정" if p["subject"] == "math" else "겨울방학 일정"}을 학교별로 볼 수 있습니다.')
+    note = (f'자료: 나이스 교육정보 개방포털 학사일정({frm[:4]}-{frm[4:6]}-{frm[6:]} ~ {to[:4]}-{to[4:6]}-{to[6:]} 범위, {e(fetched)} 조회). '
+            f'학교가 등록한 일정명을 그대로 옮겼고, 학교 사정으로 바뀔 수 있으니 학교 공지가 우선입니다. {C.DISCLAIMER}.')
+    return (f'<section class="r-section alt" data-auto="1"><div class="r-wrap" data-schedule="{kind}"><h2>{e(h2)}</h2>'
+            f'<p class="r-lead">{lead}</p>'
+            f'<div class="r-table"><table><thead><tr><th scope="col">학교</th><th scope="col">설립·소재 동</th><th scope="col">{e(col)}</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            + (f'<div class="r-prose"><p>{" ".join(links)}</p></div>' if links else "")
+            + f'<p class="r-note">{note}</p></div></section>')
+
+
+def schedule_backlink(slug, kind):
+    """블로그 일정표 아래에 붙는 구 단위 과외 페이지 링크(공개된 지역만)."""
+    if not slug.startswith("서울-") or not schedule_enabled(slug):
+        return ""
+    sub = "middle-math" if kind == "vacation" else "middle-english"
+    pid = R.area_path(slug, "", sub)
+    if not (C.ROOT / pid / "index.html").exists():
+        return ""
+    reg = R.region(slug)
+    word = "중등 수학" if sub == "middle-math" else "중등 영어"
+    return (f'<p class="muted" data-schedule-link="1">{e(reg["sgg"])} 중학생 1:1 과외는 '
+            f'<a href="{R.enc(R.url(pid))}">{e(reg["sgg"])} {word} 과외 안내</a>에서 학교별 일정과 함께 볼 수 있습니다.</p>')
+
+
 # ---------------------------------------------------------------- 본문·전체 페이지
 
 def render_body(page_id, d, tuition_block, available=None):
@@ -301,6 +467,7 @@ def render_body(page_id, d, tuition_block, available=None):
         if i == cut:
             body.append(tuition_block(int(d["grade"]), d["tuition_title"]))
     body.extend(section_html(sec, shared=True) for sec in d.get("shared_sections", ()))
+    body.append(region_schedule_section(page_id, available))
     body += [faq_block(d["faq"]), related(page_id, available), end_block(d), "</div>"]
     return "".join(body)
 
