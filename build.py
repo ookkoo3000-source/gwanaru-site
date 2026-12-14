@@ -25,10 +25,117 @@ except Exception: LASTMOD = {}
 
 def read(p): return (ROOT / p).read_text(encoding="utf-8")
 def write(p, s):
+    s = _with_dong_schedule(str(p), s)
     p = OUT / p; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(s, encoding="utf-8")
+
+# ---------------------------------------------------------------- 동 안내 페이지: 학교별 겨울방학·2학기 시험 일정
+# data/v13/schedule_rollout.json 의 "dongs" {"서울-강남구/대치동": "YYYY-MM-DD"} 에 있는 동만, 그 날짜(한국 시간) 이후 빌드부터.
+# 동 페이지는 구마다 만드는 함수가 달라서, 쓰기 단계에서 '자주 묻는 질문' 제목 앞에 끼워 넣는다. lastmod 해시에도 반영한다.
+_DONG_SCHED = {}
+
+def _korea_today():
+    return (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date().isoformat()
+
+def _dong_schedule_cfg():
+    if "cfg" not in _DONG_SCHED:
+        try: cfg = json.loads((ROOT / "data" / "v13" / "schedule_rollout.json").read_text(encoding="utf-8")).get("dongs", {})
+        except Exception: cfg = {}
+        today = _korea_today()
+        _DONG_SCHED["cfg"] = {k: v for k, v in cfg.items() if v <= today}
+    return _DONG_SCHED["cfg"]
+
+def _dong_key(path):
+    m = re.match(r"^area/(서울-[^/]+)/([^/]+)/(index\.html)?$", path.replace("\\", "/"))
+    if not m: return None
+    key = m.group(1) + "/" + m.group(2)
+    return key if key in _dong_schedule_cfg() else None
+
+def _sched_json(name):
+    if name not in _DONG_SCHED:
+        try: _DONG_SCHED[name] = json.loads((ROOT / "data" / f"{name}.json").read_text(encoding="utf-8"))
+        except Exception: _DONG_SCHED[name] = {"regions": {}, "fetched": {}}
+    return _DONG_SCHED[name]
+
+def _md_ko(iso): return f"{int(iso[5:7])}월 {int(iso[8:10])}일"
+
+def dong_schedule_section(key):
+    if key in _DONG_SCHED: return _DONG_SCHED[key]
+    slug, dong = key.split("/")
+    V, X = _sched_json("vacation_schedule"), _sched_json("exam_schedule")
+    vr, xr = V["regions"].get(slug), X["regions"].get(slug)
+    out = ""
+    if vr:
+        vs = [s for s in vr["schools"] if s.get("dong") == dong]
+        xs = {s["name"]: s for s in (xr["schools"] if xr else []) if s.get("dong") == dong}
+        if vs:
+            gu = vr["sgg"]
+            def fmt(ev):
+                return "<br>".join(f'{esc(e["name"])} <span class="muted">{_md_ko(e["start"])}{(" ~ " + _md_ko(e["end"])) if e["end"] != e["start"] else ""}</span>' for e in ev)
+            NA = '<span class="muted">나이스 학사일정 미등록</span>'
+            starts, rows, x_last = [], [], []
+            for s in vs:
+                ev = s["events"] or []
+                vac = [e for e in ev if "겨울방학" in e["name"] and "식" not in e["name"]]
+                if vac: starts.append((vac[0]["start"], s["name"]))
+                xev = (xs.get(s["name"]) or {}).get("events") or []
+                ex = [e for e in xev if "고사" in e["name"] or "시험" in e["name"] or "평가" in e["name"]]
+                if ex: x_last.append(max(e["start"] for e in ex))
+                rows.append(f'<tr><th scope="row">{esc(s["name"])}<small>{esc(s["type"])}</small></th>'
+                            f'<td>{fmt(ev) or NA}</td>'
+                            f'<td>{fmt(xev) or NA}</td></tr>')
+            names = "·".join(re.sub(r"(여자)?중학교$", lambda m: "여중" if m.group(1) else "중", s["name"]) for s in vs)
+            lead = [f"나이스 학교 자료에 {esc(dong)} 소재로 기록된 중학교는 {len(vs)}곳({esc(names)})입니다."]
+            if starts:
+                ds = sorted(d for d, _ in starts)
+                if ds[0] == ds[-1]:
+                    lead.append(f"겨울방학 기간을 올린 {len(ds)}곳은 모두 {_md_ko(ds[0])}부터 방학입니다.")
+                else:
+                    first = sorted(n for d, n in starts if d == ds[0])
+                    gap = (datetime.date.fromisoformat(ds[-1]) - datetime.date.fromisoformat(ds[0])).days
+                    lead.append(f"겨울방학 기간을 올린 {len(ds)}곳의 방학 시작일은 {_md_ko(ds[0])}부터 {_md_ko(ds[-1])}까지로, 같은 동 안에서도 {gap}일 차이가 납니다. 가장 먼저 방학하는 학교는 {esc('·'.join(first))}입니다.")
+            if x_last:
+                xl = sorted(x_last)
+                lead.append(f"2학기 시험 일정은 {len(xl)}곳이 올렸고, 학교별 마지막 시험 시작일은 {_md_ko(xl[0])}" + (f"부터 {_md_ko(xl[-1])}까지입니다." if xl[0] != xl[-1] else "로 같습니다."))
+            lead.append("과외 요일과 방학 중 수업량은 동 이름이 아니라 아이가 다니는 학교의 방학·개학 날짜를 기준으로 정합니다.")
+            enc = lambda p: urllib.parse.quote(p, safe="/-_.")
+            links = []
+            for sub, word in (("middle-math", "중등 수학"), ("middle-english", "중등 영어"), ("high-math", "고등 수학"), ("high-english", "고등 영어")):
+                if (ROOT / "v13_content" / slug / f"gu-{sub}.json").exists():
+                    links.append(f'<a href="{enc(f"/area/{slug}/{sub}/")}">{esc(gu)} {word} 과외</a>')
+            more = []
+            if links:
+                more.append(f'{esc(gu)} 전체 중학교의 방학·시험 일정과 과목별 수업 안내는 ' + " · ".join(links) + " 페이지에서 볼 수 있습니다.")
+            try:
+                from v13 import engine as _v13e
+                post = _v13e.schedule_post(slug, "vacation")
+            except Exception:
+                post = ""
+            if post:
+                more.append(f'{esc(gu)} 중학교 겨울방학 공부 계획은 <a href="{enc(post)}">과외나루 블로그 글</a>에 정리했습니다.')
+            vf, xf = vr["range"], (xr["range"] if xr else None)
+            cap = (f'{esc(dong)} 소재 중학교 {len(vs)}곳. 나이스 교육정보 개방포털 학사일정(겨울방학 {vf[0][:4]}.{vf[0][4:6]}~{vf[1][:4]}.{vf[1][4:6]} 범위 {V["fetched"].get(slug, "")} 조회'
+                   + (f', 시험 {xf[0][4:6]}~{xf[1][4:6]}월 범위 {X["fetched"].get(slug, "")} 조회' if xf else "")
+                   + '). 학교가 등록한 일정명을 그대로 옮겼고 학교 사정으로 바뀔 수 있으니 학교 공지가 우선입니다. 과외나루는 학교와 관계가 없습니다.')
+            out = (f'<h2 data-dong-schedule="1">{esc(dong)} 중학교 겨울방학·2학기 시험 일정</h2><p>{" ".join(lead)}</p>'
+                   f'<div class="exam-wrap"><table class="exam"><caption>{cap}</caption><thead><tr><th scope="col">학교</th><th scope="col">겨울방학 관련 일정</th><th scope="col">2학기 시험 일정</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                   + (f'<p>{" ".join(more)}</p>' if more else ""))
+    _DONG_SCHED[key] = out
+    return out
+
+_FAQ_H2 = re.compile(r"<h2[^>]*>[^<]*자주 묻는 질문</h2>")
+
+def _with_dong_schedule(path, s):
+    key = _dong_key(path)
+    if not key: return s
+    sec = dong_schedule_section(key)
+    m = _FAQ_H2.search(s)
+    if not sec or not m: return s
+    return s[:m.start()] + sec + s[m.start():]
 
 def lastmod_for(path, body, fixed=None):
     """본문 해시가 바뀐 날을 lastmod로. fixed(블로그 글 날짜)가 있으면 그 날과 변경일 중 늦은 쪽."""
+    _k = _dong_key(path)
+    if _k: body = body + dong_schedule_section(_k)   # 동 학사일정 섹션이 붙는 날 lastmod 갱신
     h = hashlib.sha1(body.replace("\r\n", "\n").encode("utf-8")).hexdigest()   # OS별 줄바꿈 차이로 해시가 달라지지 않게
     rec = LASTMOD.get(path)
     if not rec or rec.get("hash") != h:
