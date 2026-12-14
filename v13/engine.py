@@ -423,7 +423,12 @@ def region_schedule_section(page_id, available=None):
     other = R.area_path(p["slug"], "", "middle-english" if p["subject"] == "math" else "middle-math")
     if (available is not None and other in available) or (C.ROOT / other / "index.html").exists():
         word = "중등 영어" if p["subject"] == "math" else "중등 수학"
-        links.append(f'같은 구의 <a href="{R.enc(R.url(other))}">{e(reg["sgg"])} {word} 과외 안내</a>에서는 {"2학기 시험 일정" if p["subject"] == "math" else "겨울방학 일정"}을 학교별로 볼 수 있습니다.')
+        same = "같은 구의" if reg["sgg"].endswith("구") else "같은 지역의"
+        other_fname = SCHEDULE_KINDS["english" if p["subject"] == "math" else "math"][1]
+        if (_sched_data(other_fname)["regions"].get(p["slug"]) or {}).get("schools"):
+            links.append(f'{same} <a href="{R.enc(R.url(other))}">{e(reg["sgg"])} {word} 과외 안내</a>에서는 {"2학기 시험 일정" if p["subject"] == "math" else "겨울방학 일정"}을 학교별로 볼 수 있습니다.')
+        else:
+            links.append(f'{same} <a href="{R.enc(R.url(other))}">{e(reg["sgg"])} {word} 과외 안내</a>도 함께 보실 수 있습니다.')
     note = (f'자료: 나이스 교육정보 개방포털 학사일정({frm[:4]}-{frm[4:6]}-{frm[6:]} ~ {to[:4]}-{to[4:6]}-{to[6:]} 범위, {e(fetched)} 조회). '
             f'학교가 등록한 일정명을 그대로 옮겼고, 학교 사정으로 바뀔 수 있으니 학교 공지가 우선입니다. {C.DISCLAIMER}.')
     return (f'<section class="r-section alt" data-auto="1"><div class="r-wrap" data-schedule="{kind}"><h2>{e(h2)}</h2>'
@@ -436,7 +441,7 @@ def region_schedule_section(page_id, available=None):
 
 def schedule_backlink(slug, kind):
     """블로그 일정표 아래에 붙는 구 단위 과외 페이지 링크(공개된 지역만)."""
-    if not slug.startswith("서울-") or not schedule_enabled(slug):
+    if not slug.startswith(("서울-", "경기-")) or not schedule_enabled(slug):
         return ""
     sub = "middle-math" if kind == "vacation" else "middle-english"
     pid = R.area_path(slug, "", sub)
