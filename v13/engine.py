@@ -339,7 +339,7 @@ def _vacation_lead(reg, schools):
     sgg = reg["sgg"]
     starts, ends = [], []
     for s in schools:
-        ev = [x for x in s["events"] if "겨울방학" in x["name"] and "식" not in x["name"]]
+        ev = [x for x in (s["events"] or []) if "겨울방학" in x["name"] and "식" not in x["name"]]
         if ev:
             starts.append(ev[0]["start"])
             ends.append(ev[-1]["end"])
@@ -363,7 +363,7 @@ def _exam_lead(reg, schools):
     sgg = reg["sgg"]
     last = []
     for s in schools:
-        ex = [x for x in s["events"] if "고사" in x["name"] or "시험" in x["name"] or "평가" in x["name"]]
+        ex = [x for x in (s["events"] or []) if "고사" in x["name"] or "시험" in x["name"] or "평가" in x["name"]]
         if ex:
             last.append(max(x["start"] for x in ex))
     n, regd = len(schools), sum(1 for s in schools if s["events"])
@@ -401,7 +401,7 @@ def region_schedule_section(page_id, available=None):
             if (available is not None and pid in available) or (C.ROOT / pid / "index.html").exists():
                 name = f'<a href="{R.enc(R.url(pid))}">{name}</a>'
         kind_txt = " · ".join(x for x in (s.get("type", ""), s.get("dong", "")) if x)
-        cell = "<br>".join(f'{e(x["name"])} {_md(x["start"])}' + (f' ~ {_md(x["end"])}' if x["end"] != x["start"] else "") for x in s["events"]) \
+        cell = "<br>".join(f'{e(x["name"])} {_md(x["start"])}' + (f' ~ {_md(x["end"])}' if x["end"] != x["start"] else "") for x in (s["events"] or [])) \
             or "나이스 학사일정 미등록"
         rows.append(f"<tr><td>{name}</td><td>{e(kind_txt)}</td><td>{cell}</td></tr>")
     if kind == "vacation":
