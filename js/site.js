@@ -140,7 +140,7 @@ document.addEventListener('click', (e) => {
   });
 })();
 
-// 4. 빠른 상담 신청 팝업: 들어오면 세션당 1회 자동으로 열림(신청서 페이지 제외), 왼쪽 아래 버튼으로 다시 열기.
+// 4. 빠른 상담 신청 팝업: 절반 스크롤 또는 40초 뒤 세션당 1회 자동으로 열림(신청서 페이지 제외), 왼쪽 아래 버튼으로 다시 열기.
 //    과목 → 학년·방식·아이 이름·부모님 연락처·자택 주소·상세 주소 → 전송(메인 신청서와 같은 FormSubmit AJAX, 성공 응답일 때만 완료 화면).
 (() => {
   const modal = document.getElementById('qModal');
@@ -172,7 +172,23 @@ document.addEventListener('click', (e) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
   modal.addEventListener('click', (e) => { if (e.target.closest('[data-chat]')) close(); });   // 실시간 상담으로 넘어가면 팝업은 닫기
   try {
-    if (modal.dataset.auto === '1' && !sessionStorage.getItem('gn_quick')) { sessionStorage.setItem('gn_quick', '1'); setTimeout(open, 1400); }
+    // 들어오자마자 화면을 가리지 않도록, 페이지를 절반쯤 읽었거나 40초가 지났을 때 세션당 한 번만 연다.
+    // 전화·상담 신청·실시간 상담 버튼을 이미 누른 방문자에게는 띄우지 않는다.
+    if (modal.dataset.auto === '1' && !sessionStorage.getItem('gn_quick')) {
+      let done = false, timer = 0;
+      const stop = () => { done = true; clearTimeout(timer); window.removeEventListener('scroll', onScroll); };
+      const fire = () => {
+        if (done) return; stop();
+        if (sessionStorage.getItem('gn_quick') || modal.classList.contains('open')) return;
+        sessionStorage.setItem('gn_quick', '1'); open();
+      };
+      const onScroll = () => { const h = document.documentElement.scrollHeight - window.innerHeight; if (h > 0 && window.scrollY / h >= 0.5) fire(); };
+      timer = setTimeout(fire, 40000);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('click', (e) => {
+        if (!done && e.target.closest('a[href^="tel:"], a[href*="contact/"], [data-chat], #qFab')) { stop(); try { sessionStorage.setItem('gn_quick', '1'); } catch (_) {} }
+      }, true);
+    }
   } catch (_) {}
 
   box.querySelectorAll('.q-tiles button').forEach((b) => b.addEventListener('click', () => {
