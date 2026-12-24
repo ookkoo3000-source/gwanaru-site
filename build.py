@@ -24,8 +24,25 @@ try: LASTMOD = json.loads(LASTMOD_FILE.read_text(encoding="utf-8"))
 except Exception: LASTMOD = {}
 
 def read(p): return (ROOT / p).read_text(encoding="utf-8")
+_GOOGLE_NOINDEX = None
+
+def _google_noindex(p, s):
+    """data/v13/google_noindex.json 의 pages(예: "area/부산-강서구/")에 있는 페이지만 Google 검색에서 빼는 표시를 붙인다.
+    robots(index) 는 그대로라 Bing·ChatGPT·방문자에게는 변화가 없다. sitemap 에는 남겨 Google 이 다시 들러 표시를 읽게 한다."""
+    global _GOOGLE_NOINDEX
+    if _GOOGLE_NOINDEX is None:
+        try: _GOOGLE_NOINDEX = set(json.loads((ROOT / "data" / "v13" / "google_noindex.json").read_text(encoding="utf-8")).get("pages", []))
+        except Exception: _GOOGLE_NOINDEX = set()
+    key = str(p).replace("\\", "/")
+    if not key.endswith("index.html") or key[:-len("index.html")] not in _GOOGLE_NOINDEX: return s
+    tag = '<meta name="robots" content="index, follow">'
+    if tag in s and 'name="googlebot"' not in s:
+        s = s.replace(tag, tag + '\n<meta name="googlebot" content="noindex, follow">', 1)
+    return s
+
 def write(p, s):
     s = _with_dong_schedule(str(p), s)
+    s = _google_noindex(p, s)
     p = OUT / p; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(s, encoding="utf-8")
 
 # ---------------------------------------------------------------- 동 안내 페이지: 학교별 겨울방학·2학기 시험 일정
