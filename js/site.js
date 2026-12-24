@@ -101,9 +101,8 @@ document.addEventListener('click', (e) => {
     if (!form.querySelector('input[name="과목"]:checked')) return showError('희망 과목을 하나 이상 선택해 주세요.', form.querySelector('input[name="과목"]'));
     const mode = form.querySelector('input[name="방식"]:checked');
     if (!mode) return showError('수업 방식을 선택해 주세요.', form.querySelector('input[name="방식"]'));
-    if (address.value.trim().length < 5) return showError('자택 주소를 시·구·동과 도로명 또는 아파트·건물명까지 입력해 주세요.', address);
-    if (!address2.value.trim()) return showError('상세 주소(동·호수, 층 등)를 입력해 주세요.', address2);
-    const agree = form.querySelector('input[name="개인정보동의"]');
+    if (address.value.trim().length < 2) return showError('사는 동네(구·동)를 입력해 주세요. 예: 양천구 목동', address);
+        const agree = form.querySelector('input[name="개인정보동의"]');
     if (!agree.checked) return showError('개인정보 수집·이용에 동의해 주세요.', agree);
 
     // 신청 페이지 = 실제 현재 주소, 처음 들어온 페이지·유입 경로는 별도 항목
@@ -141,7 +140,7 @@ document.addEventListener('click', (e) => {
 })();
 
 // 4. 빠른 상담 신청 팝업: 절반 스크롤 또는 40초 뒤 세션당 1회 자동으로 열림(신청서 페이지 제외), 왼쪽 아래 버튼으로 다시 열기.
-//    과목 → 학년·방식·아이 이름·부모님 연락처·자택 주소·상세 주소 → 전송(메인 신청서와 같은 FormSubmit AJAX, 성공 응답일 때만 완료 화면).
+//    과목 → 학년·방식·아이 이름·부모님 연락처·사는 동네(필수)·상세 주소(선택) → 전송(메인 신청서와 같은 FormSubmit AJAX, 성공 응답일 때만 완료 화면).
 (() => {
   const modal = document.getElementById('qModal');
   if (!modal) return;
@@ -219,9 +218,8 @@ document.addEventListener('click', (e) => {
     if (name.value.trim().length < 2) return showError('아이 이름을 입력해 주세요.', name);
     const digits = phone.value.replace(/\D/g, '');
     if (digits.length < 9 || digits.length > 11) return showError('부모님 연락처를 숫자 9~11자리로 입력해 주세요.', phone);
-    if (address.value.trim().length < 5) return showError('자택 주소를 시·구·동과 도로명 또는 아파트·건물명까지 입력해 주세요.', address);
-    if (!address2.value.trim()) return showError('상세 주소(동·호수, 층 등)를 입력해 주세요.', address2);
-    const agree = box.querySelector('input[name="개인정보동의"]');
+    if (address.value.trim().length < 2) return showError('사는 동네(구·동)를 입력해 주세요. 예: 양천구 목동', address);
+        const agree = box.querySelector('input[name="개인정보동의"]');
     if (!agree.checked) return showError('개인정보 수집·이용에 동의해 주세요.', agree);
     const data = {};
     for (const [k, v] of new FormData(box).entries()) { if (k !== '_honey') data[k] = v; }
