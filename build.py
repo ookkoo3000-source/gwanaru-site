@@ -281,11 +281,11 @@ def quick_modal(rel="", auto=True):
       <input type="text" class="q-field" id="q-name" name="아이 이름" autocomplete="off" placeholder="예: 김민준" maxlength="20" required>
       <label class="q-lbl" for="q-phone">부모님 연락처 <b>*</b></label>
       <input type="tel" id="q-phone" name="부모님 연락처" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
-      <label class="q-lbl" for="q-address">자택 주소 <b>*</b> <small>(시·구·동 + 도로명 또는 아파트·건물명)</small></label>
-      <input type="text" class="q-field" id="q-address" name="자택 주소" autocomplete="street-address" placeholder="예: 서울 양천구 목동 목동서로 OO아파트" maxlength="120" required>
-      <label class="q-lbl" for="q-address2">상세 주소 <b>*</b> <small>(동·호수, 층 등)</small></label>
-      <input type="text" class="q-field" id="q-address2" name="상세 주소" autocomplete="address-line2" placeholder="예: 101동 1203호" maxlength="60" required>
-      <label class="q-agree"><input type="checkbox" name="개인정보동의" value="동의" required> <span>개인정보 수집·이용에 동의합니다. <b>*</b> <small>수집 항목: 아이 이름, 부모님 연락처, 자택 주소, 학년, 과목, 수업 방식 · 목적: 과외 상담 연락과 선생님 배정</small></span></label>
+      <label class="q-lbl" for="q-address">사는 동네 <b>*</b> <small>(구·동까지만 적어도 돼요)</small></label>
+      <input type="text" class="q-field" id="q-address" name="자택 주소" autocomplete="street-address" placeholder="예: 서울 양천구 목동" maxlength="120" required>
+      <label class="q-lbl" for="q-address2">상세 주소 <small>(선택 · 상담 통화 때 알려 주셔도 돼요)</small></label>
+      <input type="text" class="q-field" id="q-address2" name="상세 주소" autocomplete="address-line2" placeholder="예: OO아파트 101동" maxlength="60">
+      <label class="q-agree"><input type="checkbox" name="개인정보동의" value="동의" required> <span>개인정보 수집·이용에 동의합니다. <b>*</b> <small>수집 항목: 아이 이름, 부모님 연락처, 사는 동네(상세 주소는 선택), 학년, 과목, 수업 방식 · 목적: 과외 상담 연락과 선생님 배정</small></span></label>
       <p class="q-error" role="alert" hidden></p>
       <button type="submit" class="q-submit">{D.TRIAL} 신청하기</button>
       <p class="q-note">상담과 체험 수업에는 비용이 없습니다. 수업료는 상담을 통해 안내해 드립니다.</p>
@@ -384,12 +384,12 @@ def form_html(rel="", page_url=None):
   </div>
   <div class="apply__grid apply__grid--addr">
     <div class="field-wrap">
-      <label for="f-address">자택 주소 <b>*</b> <small>(시·구·동 + 도로명 또는 아파트·건물명)</small></label>
-      <input class="field" id="f-address" name="자택 주소" type="text" autocomplete="street-address" placeholder="예: 서울 양천구 목동 목동서로 OO아파트" maxlength="120" required>
+      <label for="f-address">사는 동네 <b>*</b> <small>(구·동까지만 적어도 돼요)</small></label>
+      <input class="field" id="f-address" name="자택 주소" type="text" autocomplete="street-address" placeholder="예: 서울 양천구 목동" maxlength="120" required>
     </div>
     <div class="field-wrap">
-      <label for="f-address2">상세 주소 <b>*</b> <small>(동·호수, 층 등)</small></label>
-      <input class="field" id="f-address2" name="상세 주소" type="text" autocomplete="address-line2" placeholder="예: 101동 1203호" maxlength="60" required>
+      <label for="f-address2">상세 주소 <small>(선택 · 상담 통화 때 알려 주셔도 돼요)</small></label>
+      <input class="field" id="f-address2" name="상세 주소" type="text" autocomplete="address-line2" placeholder="예: OO아파트 101동" maxlength="60">
     </div>
   </div>
   <fieldset class="field-wrap">
@@ -409,7 +409,7 @@ def form_html(rel="", page_url=None):
     <textarea class="field" id="f-note" name="내용" rows="3" placeholder="예: 중2 수학 함수 단원부터 막혀요 / 평일 저녁 7시 이후 통화 가능"></textarea>
   </div>
   <label class="chk chk--agree"><input type="checkbox" name="개인정보동의" value="동의" required> <span>개인정보 수집·이용에 동의합니다. <b>*</b></span></label>
-  <p class="apply__privacy">수집 항목: 아이 이름, 부모님 연락처, 자택 주소(상세 주소 포함), 학년, 희망 과목, 수업 방식, 남기신 내용 · 목적: 과외 상담 연락과 선생님 배정 · 상담 목적 외에는 사용하지 않으며, 삭제를 원하시면 {D.PHONE}로 알려주세요.</p>
+  <p class="apply__privacy">수집 항목: 아이 이름, 부모님 연락처, 사는 동네(상세 주소는 선택), 학년, 희망 과목, 수업 방식, 남기신 내용 · 목적: 과외 상담 연락과 선생님 배정 · 상담 목적 외에는 사용하지 않으며, 삭제를 원하시면 {D.PHONE}로 알려주세요.</p>
   <p class="apply__error" id="apply-error" role="alert" hidden></p>
   <button class="btn btn--primary btn--lg apply__submit" type="submit" id="apply-submit">상담 신청 보내기</button>
   <p class="apply__alt">문자로 남기시려면 <a href="sms:{D.PHONE_RAW}?body={html.escape('과외 상담 신청합니다. 학년/과목/지역: ')}" data-track="sms_click">문자 보내기</a> (문자 앱이 열리고 직접 전송하셔야 접수됩니다) · 전화 <a href="tel:{D.PHONE_RAW}" data-track="tel_click">{D.PHONE}</a></p>
@@ -567,7 +567,7 @@ def build_keyword_pages(posts):
          f'<p class="lead">아래 신청서를 남기시면 확인 후 연락드립니다. 전화 <a href="tel:{D.PHONE_RAW}" data-track="tel_click">{D.PHONE}</a>로 바로 상담하셔도 됩니다. 상담과 {D.TRIAL}은 무료입니다.</p>',
          form_html("../", D.SITE_URL + "/contact/"),
          f'<h2>상담에서 여쭤보는 것</h2><p>미리 생각해 두시면 상담이 빨라집니다.</p><ul class="plain">{ask}</ul>']
-    body = service_page(slug, f"상담 신청 | 초중고 1:1 과외 {D.TRIAL} | {D.SITE_NAME}", f"초·중·고 1:1 과외 무료 체험 상담 신청. 아이 이름, 부모님 연락처, 자택 주소, 학년, 희망 과목을 남기시면 확인 후 연락드립니다. 전화 {D.PHONE}", "\n".join(b),
+    body = service_page(slug, f"상담 신청 | 초중고 1:1 과외 {D.TRIAL} | {D.SITE_NAME}", f"초·중·고 1:1 과외 무료 체험 상담 신청. 아이 이름, 부모님 연락처, 사는 동네, 학년, 희망 과목을 남기시면 확인 후 연락드립니다. 전화 {D.PHONE}", "\n".join(b),
                         [(f'{o["name"]} 과외', f"{ok}/") for ok, o in D.GRADES.items()] + [("화상과외", "online/"), ("방문과외", "visit/"), ("수업료 상담 안내", "cost/")], 1)
     pages.append((slug, lastmod_for(slug, body), "0.8"))
 
