@@ -65,7 +65,11 @@ def apply(api):
     prior=json.loads(read(ROOT/'.lastmod.json')) if (ROOT/'.lastmod.json').exists() else {}
     pages=api['pages'];read_old=api['read'];write=api['write'];head=api['head'];foot=api['foot'];lastmod=api['lastmod_for'];site=api['D'].SITE_URL
     for name,url in MANIFEST.items():
-        path=url.lstrip('/');target=path+'index.html';d=get(name);body=with_price(d['body']);existing=(ROOT/target).exists();old=read_old(target) if existing else None
+        path=url.lstrip('/');target=path+'index.html';d=get(name)
+        if name=='cost.html':
+            from data.cost_guide import patch as cost_patch
+            d=cost_patch(d,json.loads(read(ROOT/'data/tuition.json')))
+        body=with_price(d['body']);existing=(ROOT/target).exists();old=read_old(target) if existing else None
         if name=='home.html':
             assert old
             # Keep real form and exact existing FAQ, blog and original header/footer/analytics.
