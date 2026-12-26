@@ -67,7 +67,8 @@ def render(region, names, source, api):
         label = f"서울 강동구 {dong}"
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 4과목 1:1 학습 상담. 실제 재학 학교 내신·서술형과 고등 수능 준비, 방문·화상, 수업료·무료 체험 조건 확인."
-        school_list = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        _li = api.get("school_li") or (lambda s: f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>')
+        school_list = "".join(_li(s) for s in schools)
         faq = [
             (f"{dong}에 방문과외가 가능한가요?", "학년·과목·방문 주소·요일에 맞는 선생님 가능 여부를 상담에서 확인합니다. 즉시 배정을 보장하지 않고 화상 수업도 비교합니다."),
             ("거주 동과 실제 재학 학교가 달라도 되나요?", "네. 거주지와 학교 소재지는 별개입니다. 실제 교과서·시험 범위·부교재·과제를 재학 학교 기준으로 확인합니다."),
