@@ -40,6 +40,31 @@ def _google_noindex(p, s):
         s = s.replace(tag, tag + '\n<meta name="googlebot" content="noindex, follow">', 1)
     return s
 
+_SCHOOL_SUBJECT_WORDS = (("math", "수학"), ("english", "영어"), ("korean", "국어"), ("science", "과학"))
+
+def school_page_links(s):
+    """학교 목록 한 줄용: V13 학교 대표 페이지가 운영 배포 대상이면 (학교명 링크, 과목 페이지 링크) 를 돌려준다.
+    학교 페이지가 없는 학교는 (이름만, "") 이라 기존 출력이 그대로다. 링크 대상은 v13.release.live_id_set()."""
+    try:
+        from v13 import release as _RL, registry as _R
+        code = (s.get("code") or "").strip()
+        if not _R.CODE_RE.match(code):
+            return esc(s["name"]), ""
+        live = _RL.live_id_set()
+        pid = _R.school_path(code)
+        if pid not in live:
+            return esc(s["name"]), ""
+        subs = "".join(f' · <a href="/{urllib.parse.quote(pid + sub + "/")}">{word}과외</a>'
+                       for sub, word in _SCHOOL_SUBJECT_WORDS if pid + sub + "/" in live)
+        return f'<a href="/{urllib.parse.quote(pid)}">{esc(s["name"])}</a>', subs
+    except Exception:
+        return esc(s["name"]), ""
+
+def school_li(s):
+    """동 페이지 학교 목록 <li>. 학교 페이지가 있으면 학교명과 과목 페이지에 링크."""
+    name, subs = school_page_links(s)
+    return f'<li>{name} <small>{esc(s["level"])} · {esc(s["type"])}</small>{subs}</li>'
+
 def write(p, s):
     s = _with_dong_schedule(str(p), s)
     s = _google_noindex(p, s)
@@ -675,7 +700,7 @@ def dongdaemun_neighborhoods(region, names, source):
         desc = f"{label} 중학생·고등학생 1:1 수학·영어·국어·과학 과외 상담. 학교별 내신과 고등 수능 준비, 방문 가능 여부 확인, 화상 수업 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
         if schools:
-            school_html = '<ul class="schools">' + "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools) + "</ul>"
+            school_html = '<ul class="schools">' + "".join(school_li(x) for x in schools) + "</ul>"
         else:
             school_html = f'<p>현재 학교 데이터에 {esc(dong)} 소재 중·고등학교가 등록되어 있지 않습니다. 다른 동에 있는 학교에 다니는 학생도 재학 학교와 학년을 기준으로 상담합니다.</p>'
         sections = []
@@ -765,7 +790,7 @@ def seongdong_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = ('<ul class="schools">' + ''.join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에 이 동 소재 중·고등학교가 등록되어 있지 않습니다. 다른 동에 있는 학교에 다니는 학생도 실제 재학 학교와 학년을 기준으로 상담합니다.</p>'
+        school_html = ('<ul class="schools">' + ''.join(school_li(s) for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에 이 동 소재 중·고등학교가 등록되어 있지 않습니다. 다른 동에 있는 학교에 다니는 학생도 실제 재학 학교와 학년을 기준으로 상담합니다.</p>'
         sections = []
         for gk, grade in (("middle", "중"), ("high", "고")):
             g = D.GRADES[gk]
@@ -837,7 +862,7 @@ def gwangjin_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = ('<ul class="schools">' + ''.join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에 이 동 소재 중·고등학교가 등록되어 있지 않습니다. 다른 동에 있는 학교에 다니는 학생도 실제 재학 학교와 학년을 기준으로 상담합니다.</p>'
+        school_html = ('<ul class="schools">' + ''.join(school_li(s) for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에 이 동 소재 중·고등학교가 등록되어 있지 않습니다. 다른 동에 있는 학교에 다니는 학생도 실제 재학 학교와 학년을 기준으로 상담합니다.</p>'
         sections = []
         for gk, grade in (("middle", "중"), ("high", "고")):
             g = D.GRADES[gk]
@@ -908,7 +933,7 @@ def jungnang_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = ('<ul class="schools">' + ''.join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
+        school_html = ('<ul class="schools">' + ''.join(school_li(s) for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
         sections = []
         for gk, grade in (("middle", "중"), ("high", "고")):
             g = D.GRADES[gk]
@@ -977,7 +1002,7 @@ def gangbuk_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = ('<ul class="schools">' + ''.join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
+        school_html = ('<ul class="schools">' + ''.join(school_li(s) for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
         sections = []
         for gk, grade in (("middle", "중"), ("high", "고")):
             g = D.GRADES[gk]
@@ -1046,7 +1071,7 @@ def dobong_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = ('<ul class="schools">' + ''.join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
+        school_html = ('<ul class="schools">' + ''.join(school_li(s) for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
         sections = []
         for gk, grade in (("middle", "중"), ("high", "고")):
             g = D.GRADES[gk]
@@ -1116,7 +1141,7 @@ def nowon_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = ('<ul class="schools">' + ''.join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
+        school_html = ('<ul class="schools">' + ''.join(school_li(s) for s in schools) + '</ul>') if schools else '<p>현재 학교 자료에서 이 동 소재 중·고등학교를 확인하지 못했습니다. 실제 학교명과 학년을 기준으로 상담합니다.</p>'
         sections = []
         for gk, grade in (("middle", "중"), ("high", "고")):
             g = D.GRADES[gk]
@@ -1222,7 +1247,7 @@ def seongbuk_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = '<ul class="schools">' + "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>'
+        school_html = '<ul class="schools">' + "".join(school_li(s) for s in schools) + '</ul>'
         faq = [
             (f"{dong} 방문과외가 가능한가요?", "학년·과목·희망 시간에 맞는 방문 선생님이 있는지 상담에서 확인합니다. 화상과외도 상담할 수 있습니다."),
             ("다른 동의 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 재학 학교를 구분하여 실제 교과서와 시험 범위를 확인합니다."),
@@ -1517,7 +1542,7 @@ def jongno_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = '<ul class="schools">' + "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>'
+        school_html = '<ul class="schools">' + "".join(school_li(s) for s in schools) + '</ul>'
         faq = [
             (f"{dong} 방문과외가 가능한가요?", "학년·과목·희망 시간에 맞는 방문 선생님이 있는지 상담에서 확인합니다. 화상과외도 상담할 수 있습니다."),
             ("다른 동의 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 재학 학교를 구분하여 실제 교과서와 시험 범위를 확인합니다."),
@@ -1764,7 +1789,7 @@ def jung_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = '<ul class="schools">' + "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>'
+        school_html = '<ul class="schools">' + "".join(school_li(s) for s in schools) + '</ul>'
         faq = [
             (f"{dong} 방문과외가 가능한가요?", "학년·과목·희망 시간에 맞는 방문 선생님이 있는지 상담에서 확인합니다. 화상과외도 상담할 수 있습니다."),
             ("다른 동의 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 재학 학교를 구분하여 실제 교과서와 시험 범위를 확인합니다."),
@@ -2001,7 +2026,7 @@ def yongsan_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 1:1 중등·고등 수학 영어 국어 과학 과외 상담. 학교 내신, 수능 준비, 방문 가능 여부, 화상 수업, 수업료 및 무료 체험 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_html = '<ul class="schools">' + "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools) + '</ul>'
+        school_html = '<ul class="schools">' + "".join(school_li(s) for s in schools) + '</ul>'
         faq = [
             (f"{dong} 방문과외가 가능한가요?", "학년·과목·희망 시간에 맞는 방문 선생님이 있는지 상담에서 확인합니다. 화상과외도 상담할 수 있습니다."),
             ("다른 동의 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 재학 학교를 구분하여 실제 교과서와 시험 범위를 확인합니다."),
@@ -2095,7 +2120,7 @@ def eunpyeong_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 수학 영어 국어 과학 1:1 과외 상담. 학교별 내신 및 이수 과목, 방문·화상 수업, 무료 체험과 수업료 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        items = "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools)
+        items = "".join(school_li(x) for x in schools)
         faq = [
             (f"{dong} 방문과외 가능한 선생님이 있나요?", "재학 학교, 학년, 과목, 희망 요일과 정확한 방문 위치를 알려 주시면 실제 가능한지 상담에서 확인합니다. 화상 수업도 상담할 수 있습니다."),
             ("다른 동의 중학교나 고등학교에 다녀도 되나요?", "거주지와 학교 소재지를 구분합니다. 실제 재학 학교 교과서·부교재와 최근 오답을 기준으로 상담하세요."),
@@ -2195,7 +2220,7 @@ def seodaemun_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 수학 영어 국어 과학 1:1 과외 상담. 학교별 내신 및 이수 과목, 방문·화상 수업, 무료 체험과 수업료 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        items = "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools)
+        items = "".join(school_li(x) for x in schools)
         faq = [
             (f"{dong} 방문과외 가능한 선생님이 있나요?", "재학 학교, 학년, 과목, 희망 요일과 정확한 방문 위치를 알려 주시면 실제 가능한지 상담에서 확인합니다. 화상 수업도 상담할 수 있습니다."),
             ("다른 동의 중학교나 고등학교에 다녀도 되나요?", "거주지와 학교 소재지를 구분합니다. 실제 재학 학교 교과서·부교재와 최근 오답을 기준으로 상담하세요."),
@@ -2300,7 +2325,7 @@ def mapo_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 수학 영어 국어 과학 1:1 과외 상담. 학교별 내신 및 이수 과목, 방문·화상 수업, 무료 체험과 수업료 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        items = "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools)
+        items = "".join(school_li(x) for x in schools)
         faq = [
             (f"{dong} 방문과외 가능한 선생님이 있나요?", "재학 학교, 학년, 과목, 희망 요일과 정확한 방문 위치를 알려 주시면 실제 가능한지 상담에서 확인합니다. 화상 수업도 상담할 수 있습니다."),
             ("다른 동의 중학교나 고등학교에 다녀도 되나요?", "거주지와 학교 소재지를 구분합니다. 실제 재학 학교 교과서·부교재와 최근 오답을 기준으로 상담하세요."),
@@ -2399,7 +2424,7 @@ def gangseo_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3, 고1~고3 1:1 수학·영어·국어·과학 과외 상담. 실제 학교 내신·수능 준비, 방문·화상 수업, 수업료·무료 체험 조건 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_items = "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools)
+        school_items = "".join(school_li(x) for x in schools)
         faq = [
             (f"{dong} 방문과외는 가능한가요?", "재학 학교·학년·과목·희망 요일·방문 장소를 확인해 가능한 선생님이 있는지 상담에서 확인합니다. 화상 수업도 문의할 수 있습니다."),
             ("다른 동 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 실제 재학 학교를 구분하고 교과서·부교재·최근 평가 범위를 기준으로 상담합니다."),
@@ -2489,7 +2514,7 @@ def yangcheon_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3, 고1~고3 1:1 수학·영어·국어·과학 과외 상담. 실제 학교 내신·수능 준비, 방문·화상 수업, 수업료·무료 체험 조건 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_items = "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools)
+        school_items = "".join(school_li(x) for x in schools)
         faq = [
             (f"{dong} 방문과외는 가능한가요?", "재학 학교·학년·과목·희망 요일·방문 장소를 확인해 가능한 선생님이 있는지 상담에서 확인합니다. 화상 수업도 문의할 수 있습니다."),
             ("다른 동 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 실제 재학 학교를 구분하고 교과서·부교재·최근 평가 범위를 기준으로 상담합니다."),
@@ -2609,7 +2634,7 @@ def yeongdeungpo_neighborhoods(region, names, source):
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3, 고1~고3 1:1 수학·영어·국어·과학 과외 상담. 실제 학교 내신·수능 준비, 방문·화상 수업, 수업료·무료 체험 조건 안내."
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
-        school_items = "".join(f'<li>{esc(x["name"])} <small>{esc(x["level"])} · {esc(x["type"])}</small></li>' for x in schools)
+        school_items = "".join(school_li(x) for x in schools)
         faq = [
             (f"{dong} 방문과외는 가능한가요?", "재학 학교·학년·과목·희망 요일·방문 장소를 확인해 가능한 선생님이 있는지 상담에서 확인합니다. 화상 수업도 문의할 수 있습니다."),
             ("다른 동 학교에 다녀도 상담할 수 있나요?", "네. 거주지와 실제 재학 학교를 구분하고 교과서·부교재·최근 평가 범위를 기준으로 상담합니다."),
@@ -2702,7 +2727,7 @@ def guro_neighborhoods(region, names, source):
         label = f"서울 {district} {dong}"
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 수학 영어 국어 과학 과외 상담. 학교별 내신·실제 이수 과목, 방문·화상 수업, 무료 체험과 수업료 확인."
-        school_items = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        school_items = "".join(school_li(s) for s in schools)
         faq = [
             (f"{dong} 방문과외는 가능한가요?", "정확한 방문 장소, 실제 재학 학교·학년·과목·희망 요일을 확인한 뒤 가능한 선생님이 있는지 상담합니다. 화상 수업도 비교할 수 있습니다."),
             ("거주지와 재학 학교가 달라도 괜찮나요?", "네. 이 페이지의 목록은 해당 법정동에 소재하는 학교 정보이며 학생의 학교 배정이 아닙니다. 실제 재학 학교의 교과서와 시험 범위를 알려 주세요."),
@@ -2786,7 +2811,7 @@ def geumcheon_neighborhoods(region, names, source):
         label = f"서울 {district} {dong}"
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 수학 영어 국어 과학 과외 상담. 학교별 내신·실제 이수 과목, 방문·화상 수업, 무료 체험과 수업료 확인."
-        school_items = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        school_items = "".join(school_li(s) for s in schools)
         faq = [
             (f"{dong} 방문과외는 가능한가요?", "정확한 방문 장소, 실제 재학 학교·학년·과목·희망 요일을 확인한 뒤 가능한 선생님이 있는지 상담합니다. 화상 수업도 비교할 수 있습니다."),
             ("거주지와 재학 학교가 달라도 괜찮나요?", "네. 이 페이지의 목록은 해당 법정동에 소재하는 학교 정보이며 학생의 학교 배정이 아닙니다. 실제 재학 학교의 교과서와 시험 범위를 알려 주세요."),
@@ -2870,7 +2895,7 @@ def gwanak_neighborhoods(region, names, source):
         label = f"서울 {district} {dong}"
         title = f"{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}"
         desc = f"{label} 중1~중3 고1~고3 수학 영어 국어 과학 과외 상담. 학교별 내신·실제 이수 과목, 방문·화상 수업, 무료 체험과 수업료 확인."
-        school_items = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        school_items = "".join(school_li(s) for s in schools)
         faq = [
             (f"{dong} 방문과외는 가능한가요?", "정확한 방문 장소, 실제 재학 학교·학년·과목·희망 요일을 확인한 뒤 가능한 선생님이 있는지 상담합니다. 화상 수업도 비교할 수 있습니다."),
             ("거주지와 재학 학교가 달라도 괜찮나요?", "네. 이 페이지의 목록은 해당 법정동에 소재하는 학교 정보이며 학생의 학교 배정이 아닙니다. 실제 재학 학교의 교과서와 시험 범위를 알려 주세요."),
@@ -2980,7 +3005,7 @@ def gangnam_neighborhoods(region, names, source):
         title = f'{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}'
         desc = f'{label} 중1~중3 고1~고3 4과목 과외. 실제 학교별 내신·서술형·수능 학습 방향, 방문·화상 가능 여부, 선생님 선정과 무료 체험 상담.'
         schools = by_dong[dong]
-        school_html = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        school_html = "".join(school_li(s) for s in schools)
         faq = [
             (f"{dong} 방문과외를 받을 수 있나요?", "방문 수업은 거주지, 학년·과목·요일에 맞는 선생님이 있는지 상담 후 확인합니다. 즉시 가능하다고 보장하지 않으며 화상 수업도 비교합니다."),
             ("강남구의 다른 동에 있는 학교에 다녀도 되나요?", "네. 거주지와 재학 학교는 다릅니다. 실제 학교의 교과서·시험 범위·과제 자료를 알려 주시면 상담에 참고합니다."),
@@ -3104,7 +3129,7 @@ def seocho_neighborhoods(region, names, source):
         title = f'{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}'
         desc = f'{label} 중1~중3 고1~고3 4과목 과외. 실제 학교별 내신·서술형·수능 학습 방향, 방문·화상 가능 여부, 선생님 선정과 무료 체험 상담.'
         schools = by_dong[dong]
-        school_html = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        school_html = "".join(school_li(s) for s in schools)
         faq = [
             (f"{dong} 방문과외를 받을 수 있나요?", "방문 수업은 거주지, 학년·과목·요일에 맞는 선생님이 있는지 상담 후 확인합니다. 즉시 가능하다고 보장하지 않으며 화상 수업도 비교합니다."),
             ("서초구의 다른 동에 있는 학교에 다녀도 되나요?", "네. 거주지와 재학 학교는 다릅니다. 실제 학교의 교과서·시험 범위·과제 자료를 알려 주시면 상담에 참고합니다."),
@@ -3216,7 +3241,7 @@ def dongjak_neighborhoods(region, names, source):
         title = f'{label} 중학생·고등학생 수학·영어·국어·과학 과외 | {D.SITE_NAME}'
         desc = f'{label} 중1~중3 고1~고3 4과목 과외. 실제 학교별 내신·서술형·수능 학습 방향, 방문·화상 가능 여부, 선생님 선정과 무료 체험 상담.'
         schools = by_dong[dong]
-        school_html = "".join(f'<li>{esc(s["name"])} <small>{esc(s["level"])} · {esc(s["type"])}</small></li>' for s in schools)
+        school_html = "".join(school_li(s) for s in schools)
         faq = [
             (f"{dong} 방문과외를 받을 수 있나요?", "방문 수업은 거주지, 학년·과목·요일에 맞는 선생님이 있는지 상담 후 확인합니다. 즉시 가능하다고 보장하지 않으며 화상 수업도 비교합니다."),
             ("동작구의 다른 동에 있는 학교에 다녀도 되나요?", "네. 거주지와 재학 학교는 다릅니다. 실제 학교의 교과서·시험 범위·과제 자료를 알려 주시면 상담에 참고합니다."),
@@ -3268,7 +3293,7 @@ def seoul_neighborhoods(region, names, source):
         return gangdong_render(region, names, source, {
             "esc": esc, "D": D, "crumbs": crumbs, "faq_html": faq_html,
             "faq_ld": faq_ld, "write": write, "head": head, "foot": foot,
-            "pages": pages, "lastmod_for": lastmod_for,
+            "pages": pages, "lastmod_for": lastmod_for, "school_li": school_li,
         })
     if region["slug"] == "서울-송파구":
         from geo_songpa import render as songpa_render
@@ -3339,7 +3364,7 @@ def seoul_neighborhoods(region, names, source):
         label = f"{district} {dong}"
         school_items = []
         for school in schools:
-            school_items.append(f'<li>{esc(school["name"])} <small>{esc(school["level"])} · {esc(school["type"])}</small></li>')
+            school_items.append(school_li(school))
         title = f"{label} 중학생·고등학생 과외 | 수학·영어 방문 수업 상담 | {D.SITE_NAME}"
         desc = f'{label}에서 1:1 방문·화상 과외를 찾는 가정을 위한 안내. {schools[0]["name"]} 등 동네 학교 목록, 중등 수학과 고등 영어 내신 수업, 방문 일정 상담을 확인하세요.'
         nav = crumbs(3, ("서울 지역별 과외", "area/서울/"), (district, f"area/{slug}/"), (dong, None))
@@ -3385,7 +3410,7 @@ def build_area(posts):
             def school_list(level):
                 items = [x for x in r["schools"] if x["level"] == level]
                 if not items: return f"<p class=\"muted\">{level} 없음</p>"
-                return '<ul class="schools">' + "".join(f'<li>{esc(x["name"])}{" <small>분교</small>" if x["branch"] else ""}<small>{esc(x["type"])}{(" · " + esc(x["dong"])) if x["dong"] else ""}</small></li>' for x in items) + "</ul>"
+                return '<ul class="schools">' + "".join(f'<li>{school_page_links(x)[0]}{" <small>분교</small>" if x["branch"] else ""}<small>{esc(x["type"])}{(" · " + esc(x["dong"])) if x["dong"] else ""}</small>{school_page_links(x)[1]}</li>' for x in items) + "</ul>"
             dongs = " · ".join(r["dongs"]) if r["dongs"] else ""
             neighborhood_guide = seoul_neighborhoods(r, seoul_dongs[r["sgg"]], src) if short == "서울" else ""
             others = sorted((o for o in lst if o is not r), key=lambda o: (o["city"] != r["city"], o["sgg"]))   # 같은 시의 다른 구 먼저
