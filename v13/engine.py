@@ -282,6 +282,38 @@ def dong_schools_section(page_id, available=None, alt=True):
             "</div></section>")
 
 
+def same_dong_schools_section(page_id, available=None):
+    """학교 대표·과목 페이지 하단 자동 삽입: 같은 동(나이스 소재 동) 다른 학교 가운데 학교 페이지가 있는 학교로 가는 링크 묶음.
+    해당 학교가 없으면 빈 문자열을 돌려 기존 출력이 바뀌지 않는다. data-auto 라 분량·중복 문장 검사에서는 빠진다."""
+    p = R.parse_id(page_id)
+    if p["kind"] != "school" or not p["dong"]:
+        return ""
+
+    def live(pid):
+        return (available is not None and pid in available) or (C.ROOT / pid / "index.html").exists()
+
+    cards = []
+    for s in dong_schools(p["slug"], p["dong"]):
+        if s["code"] == p["code"]:
+            continue
+        base = R.school_path(s["code"])
+        if not live(base):
+            continue
+        links = [f'<a href="{R.enc(R.url(base))}">{e(s["name"])} 과외 안내 →</a>']
+        links += [f'<a href="{R.enc(R.url(base + sub + "/"))}">{e(s["name"])} {e(word)}과외 →</a>'
+                  for sub, word in C.SUBJECTS.items() if live(base + sub + "/")]
+        kind = " · ".join(x for x in (s.get("level", ""), s.get("type", ""), s.get("coedu", ""), s.get("hs_type", "")) if x)
+        cards.append(f'<article class="r-card"><h3>{e(s["name"])}</h3><p>{e(kind)}<br>' + "<br>".join(links) + "</p></article>")
+    if not cards:
+        return ""
+    dpath = R.area_path(p["slug"], p["dong"])
+    more = (f' <a href="{R.enc(R.url(dpath))}">{e(p["dong"])} 과외 안내</a>에서 동 전체 학교 목록을 볼 수 있습니다.'
+            if live(dpath) else "")
+    return (f'<section class="r-section alt" data-auto="1"><div class="r-wrap" data-same-dong="1"><h2>같은 동 다른 학교 과외</h2>'
+            f'<p class="r-lead">나이스 학교기본정보에 {e(p["dong"])} 소재로 기록된 다른 학교 가운데 과외나루 학교별 안내 페이지가 있는 학교입니다.{more}</p>'
+            '<div class="r-grid">' + "".join(cards) + "</div></div></section>")
+
+
 # ---------------------------------------------------------------- 구 단위 중등 페이지: 학교별 학사일정 자동 섹션
 # 중등 수학 → 겨울방학 일정(data/vacation_schedule.json), 중등 영어 → 2학기 시험 일정(data/exam_schedule.json).
 # 블로그 일정 글과 같은 나이스 수집 자료를 쓰고, 해당 블로그 글과 서로 링크한다.
@@ -474,7 +506,10 @@ def render_body(page_id, d, tuition_block, available=None):
             body.append(tuition_block(int(d["grade"]), d["tuition_title"]))
     body.extend(section_html(sec, shared=True) for sec in d.get("shared_sections", ()))
     body.append(region_schedule_section(page_id, available))
-    body += [faq_block(d["faq"]), related(page_id, available), end_block(d), "</div>"]
+    body.append(faq_block(d["faq"]))
+    if p["kind"] == "school":
+        body.append(same_dong_schools_section(page_id, available))
+    body += [related(page_id, available), end_block(d), "</div>"]
     return "".join(body)
 
 
