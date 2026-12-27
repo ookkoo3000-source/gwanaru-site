@@ -40,7 +40,7 @@ def _google_noindex(p, s):
         s = s.replace(tag, tag + '\n<meta name="googlebot" content="noindex, follow">', 1)
     return s
 
-_SCHOOL_SUBJECT_WORDS = (("math", "수학"), ("english", "영어"), ("korean", "국어"), ("science", "과학"))
+_SCHOOL_SUBJECT_WORDS = (("math", "수학"), ("english", "영어"), ("korean", "국어"), ("science", "과학"), ("social", "사회"))   # v13.config.SCHOOL_SUBJECTS 순서
 
 def school_page_links(s):
     """학교 목록 한 줄용: V13 학교 대표 페이지가 운영 배포 대상이면 (학교명 링크, 과목 페이지 링크) 를 돌려준다.
@@ -54,8 +54,10 @@ def school_page_links(s):
         pid = _R.school_path(code)
         if pid not in live:
             return esc(s["name"]), ""
-        subs = "".join(f' · <a href="/{urllib.parse.quote(pid + sub + "/")}">{word}과외</a>'
-                       for sub, word in _SCHOOL_SUBJECT_WORDS if pid + sub + "/" in live)
+        links = [f'<a href="/{urllib.parse.quote(pid + sub + "/")}">{word}과외</a>'
+                 for sub, word in _SCHOOL_SUBJECT_WORDS if pid + sub + "/" in live]
+        # <small> 이 블록 요소라 과목 링크는 새 줄에서 시작한다. 줄 앞에 '·' 가 오지 않게 링크 사이에만 둔다.
+        subs = (' <span class="school-subs">' + " · ".join(links) + "</span>") if links else ""
         return f'<a href="/{urllib.parse.quote(pid)}">{esc(s["name"])}</a>', subs
     except Exception:
         return esc(s["name"]), ""
