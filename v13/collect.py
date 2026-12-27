@@ -83,7 +83,14 @@ def fetch_schedule(s, frm, to):
         return {"registered": False, "from": frm, "to": to, "events": []}
     header, body = d["SchoolSchedule"]
     metadata = {k: v for item in header["head"] for k, v in item.items()}
-    rows = body["row"]
+    rows = list(body["row"])
+    page = 1
+    while metadata["RESULT"]["CODE"] == "INFO-000" and rows and len(rows) < metadata["list_total_count"] and page < 20:
+        page += 1   # 한 해 일정이 500줄을 넘는 학교(예: 학년별 행사가 많은 고교)는 다음 페이지를 이어 받는다
+        more = _get("SchoolSchedule", ATPT_OFCDC_SC_CODE=s["office_code"], SD_SCHUL_CODE=s["code"], AA_FROM_YMD=frm, AA_TO_YMD=to, pIndex=page)
+        if "SchoolSchedule" not in more:
+            break
+        rows.extend(more["SchoolSchedule"][1]["row"])
     if (metadata["RESULT"]["CODE"] != "INFO-000" or not rows
             or len(rows) != metadata["list_total_count"]):
         raise ValueError("나이스 학사일정 응답의 전체 행을 확인하지 못했습니다.")
