@@ -24,8 +24,9 @@ def labels(page_id):
         place = p["school"]["name"]
     else:
         place = p["dong"] or reg["sgg"]
+    words = C.SCHOOL_SUBJECTS if p["kind"] == "school" else C.SUBJECTS
     return {"p": p, "region": reg, "place": place,
-            "grade_word": C.GRADES.get(p["grade"], ""), "subject_word": C.SUBJECTS.get(p["subject"], "")}
+            "grade_word": C.GRADES.get(p["grade"], ""), "subject_word": words.get(p["subject"], "")}
 
 
 def short_label(page_id):
@@ -89,12 +90,14 @@ def related_ids(page_id, available=None):
         base = R.school_path(p["code"])
         if p["subject"]:
             out.append(base)
-            out += [base + s + "/" for s in C.SUBJECTS if s != p["subject"]]
+            out += [base + s + "/" for s in C.SCHOOL_SUBJECTS if s != p["subject"]]
         else:
-            out += [base + s + "/" for s in C.SUBJECTS]
+            out += [base + s + "/" for s in C.SCHOOL_SUBJECTS]
         if p["school"].get("dong"):
             out.append(R.area_path(p["slug"], p["school"]["dong"]))
-            out.append(R.area_path(p["slug"], p["school"]["dong"], p["grade"] + ("-" + p["subject"] if p["subject"] else "")))
+            # 동 단위 과목 페이지는 4과목(config.SUBJECTS)만 있다. 사회 등 그 밖의 과목은 동 학년 대표 페이지로 잇는다.
+            tail = p["grade"] + ("-" + p["subject"] if p["subject"] in C.SUBJECTS else "")
+            out.append(R.area_path(p["slug"], p["school"]["dong"], tail))
     else:
         base = R.area_path(p["slug"], p["dong"])
         grades, subjects = list(C.GRADES), list(C.SUBJECTS)
@@ -124,12 +127,30 @@ def related(page_id, available=None):
 
 # ---------------------------------------------------------------- 조각(V12와 동일 출력)
 
-def hero(page_id, d):
+def _live(pid, available=None):
+    return (available is not None and pid in available) or (C.ROOT / pid / "index.html").exists()
+
+
+def school_subject_links(page_id, available=None):
+    """학교 대표 페이지 히어로의 과목 링크 줄. 실제로 있는(이번 배포분 또는 운영 트리) 과목 페이지만. 없으면 ''."""
+    p = R.parse_id(page_id)
+    if p["kind"] != "school" or p["subject"]:
+        return ""
+    base = R.school_path(p["code"])
+    links = [f'<a href="{R.enc(R.url(base + sub + "/"))}">{e(p["school"]["name"])} {e(word)}과외</a>'
+             for sub, word in C.SCHOOL_SUBJECTS.items() if _live(base + sub + "/", available)]
+    if not links:
+        return ""
+    return f'<nav class="pilot-links" data-school-subjects="1" aria-label="{e(p["school"]["name"])} 과목별 과외">' + "".join(links) + "</nav>"
+
+
+def hero(page_id, d, available=None):
     facts = "".join(f"<span>{e(x)}</span>" for x in d["facts"])
     return ('<section class="r-hero"><div class="r-wrap">' + crumb(page_id)
             + '<div class="r-kicker">GWANARU · PERSONAL TUTORING</div>'
             + f'<h1>{e(d["h1"])}</h1><p>{d["hero"]}</p>'
             + f'<div class="r-facts">{facts}</div>'
+            + school_subject_links(page_id, available)
             + '<div class="r-cta-row"><a class="r-btn" href="/contact/">우리 아이 학습 상담 →</a>'
             + '<a class="r-jump" href="#tuition">수업료 확인 ↓</a></div></div></section>')
 
@@ -301,7 +322,7 @@ def same_dong_schools_section(page_id, available=None):
             continue
         links = [f'<a href="{R.enc(R.url(base))}">{e(s["name"])} 과외 안내 →</a>']
         links += [f'<a href="{R.enc(R.url(base + sub + "/"))}">{e(s["name"])} {e(word)}과외 →</a>'
-                  for sub, word in C.SUBJECTS.items() if live(base + sub + "/")]
+                  for sub, word in C.SCHOOL_SUBJECTS.items() if live(base + sub + "/")]
         kind = " · ".join(x for x in (s.get("level", ""), s.get("type", ""), s.get("coedu", ""), s.get("hs_type", "")) if x)
         cards.append(f'<article class="r-card"><h3>{e(s["name"])}</h3><p>{e(kind)}<br>' + "<br>".join(links) + "</p></article>")
     if not cards:
@@ -491,7 +512,7 @@ def schedule_backlink(slug, kind):
 def render_body(page_id, d, tuition_block, available=None):
     p = R.parse_id(page_id)
     mark = ' data-v13="1"' if d.get("v13_mark", True) else ""
-    body = [f'<div class="gn-v10-region"{mark}>', hero(page_id, d)]
+    body = [f'<div class="gn-v10-region"{mark}>', hero(page_id, d, available)]
     sections = list(d["sections"])
     cut = d.get("tuition_after", len(sections) - 1)
     info_after = d.get("school_info_after", 0) if p["kind"] == "school" else None

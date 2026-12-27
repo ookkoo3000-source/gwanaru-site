@@ -10,7 +10,7 @@ DATE = r"(?:20\d{2}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}월\s*(?:\d{1,2}(?:일|\s*[~�
 EVENT = r"(?:시험|고사|지필|기말|중간|방학|개학|종업|졸업|입학식)"
 EVENT_DATE = re.compile(rf"{DATE}[^.!?。]{{0,45}}{EVENT}|{EVENT}[^.!?。]{{0,45}}{DATE}")
 LINK = re.compile(r"/(?:[\w-]+/)+")
-KEY = re.compile(r"(middle|high)-(math|english|korean|science)-[a-z0-9-]+")
+KEY = re.compile(r"(middle|high)-(math|english|korean|science|social)-[a-z0-9-]+")   # shared 는 선택. 사회 공통 예제가 없어도 참조만 안 하면 된다.
 
 
 def json_object(pairs):

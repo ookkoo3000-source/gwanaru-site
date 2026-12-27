@@ -60,7 +60,7 @@ def cmd_collect(slug, frm=None, to=None):
             n += 1
     for s in R.region_schools(slug):
         if s["code"] in det:
-            for sub in [""] + list(C.SUBJECTS):
+            for sub in [""] + list(C.SCHOOL_SUBJECTS):
                 i = R.school_path(s["code"], sub)
                 if st["pages"].get(i, {}).get("state", "미작업") == "미작업":
                     ST.advance(st, i, "정보수집완료")

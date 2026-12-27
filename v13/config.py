@@ -16,7 +16,9 @@ RELEASE_JSON = DATA_DIR / "release.json"                 # 운영 배포 대상 
 
 GRADES = {"middle": "중학생", "high": "고등학생"}
 GRADE_SHORT = {"middle": "중등", "high": "고등"}
-SUBJECTS = {"math": "수학", "english": "영어", "korean": "국어", "science": "과학"}
+SUBJECTS = {"math": "수학", "english": "영어", "korean": "국어", "science": "과학"}   # 지역(area) 페이지 과목 체계
+# 학교 과목 페이지(school/<학교>/<과목>/) 전용. 사회는 학교 페이지에만 있고 area/.../middle-social/ 같은 지역 페이지는 만들지 않는다.
+SCHOOL_SUBJECTS = {**SUBJECTS, "social": "사회"}
 TUITION_GRADE = {"middle": 1, "high": 2}        # 수업료 계산기 기본 선택(초등0·중등1·고1·2=2·고3=3)
 
 STATES = ("미작업", "정보수집완료", "원고작성완료", "품질검사완료", "배포완료", "보완필요")
