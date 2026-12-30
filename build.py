@@ -271,11 +271,15 @@ def head(title, desc, path, extra="", depth=1, jsonld=None, og_type="website"):
 <main id="main">
 """
 
-NAV = [("초등", "elementary/"), ("중등", "middle/"), ("고등", "high/"), ("화상과외", "online/"), ("방문과외", "visit/"), ("지역별", "area/"), ("수업료 안내", "cost/"), ("블로그", "blog/")] + ([("실시간 상담", "chat/")] if CHAT_ON else [])
+GRADE_NAV = [("초등 과외", "elementary/"), ("중등 과외", "middle/"), ("고등 과외", "high/")]
+NAV = [("화상과외", "online/"), ("방문과외", "visit/"), ("지역별", "area/"), ("수업료 안내", "cost/"), ("블로그", "blog/")] + ([("실시간 상담", "chat/")] if CHAT_ON else [])
 
 def header(rel=""):
     home = rel or "./"
     links = "".join(f'<a href="{rel}{h}"{" class=\"gnb__chat\"" if h == "chat/" else ""}>{esc(t)}</a>' for t, h in NAV)
+    grade_dd = ('<div class="gnb__dd"><button type="button" class="gnb__dd-btn" aria-haspopup="true">학년별 과외</button><div class="gnb__dd-menu">'
+                + "".join(f'<a href="{rel}{h}">{esc(t)}</a>' for t, h in GRADE_NAV) + '</div></div>')
+    links = grade_dd + links
     return f"""<header class="site-head">
   <div class="container site-head__in">
     <a class="logo" href="{home}">{LOGO_MARK}<span>{D.SITE_NAME}</span></a>
