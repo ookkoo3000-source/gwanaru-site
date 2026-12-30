@@ -261,7 +261,7 @@ def head(title, desc, path, extra="", depth=1, jsonld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="{D.SITE_NAME} 블로그" href="{D.SITE_URL}/rss.xml">
 {FAVICON}
 {FONTS}
-<link rel="stylesheet" href="{rel}css/site.css">
+<link rel="stylesheet" href="{rel}css/site.css?v={CSS_VER}">
 {ld}
 {analytics()}
 </head>
@@ -271,6 +271,7 @@ def head(title, desc, path, extra="", depth=1, jsonld=None, og_type="website"):
 <main id="main">
 """
 
+CSS_VER = __import__("hashlib").md5((ROOT / "css" / "site.css").read_bytes()).hexdigest()[:8] if (ROOT / "css" / "site.css").exists() else "1"  # CSS 바뀌면 주소가 바뀌어 옛 캐시를 안 씀
 GRADE_NAV = [("초등 과외", "elementary/"), ("중등 과외", "middle/"), ("고등 과외", "high/")]
 NAV = [("화상과외", "online/"), ("방문과외", "visit/"), ("지역별", "area/"), ("수업료 안내", "cost/"), ("블로그", "blog/")] + ([("실시간 상담", "chat/")] if CHAT_ON else [])
 
