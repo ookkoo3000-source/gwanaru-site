@@ -48,6 +48,9 @@ def section(s, ident):
 def add_assets(s,home=False):
     css='/css/v10-home.css' if home else '/css/v10-region.css'
     scripts='<script src="/js/v10-tuition.js" defer></script>' + ('<script src="/js/v10-home.js" defer></script>' if home else '')
+    import hashlib
+    ver=hashlib.md5((ROOT/'css'/'site.css').read_bytes()).hexdigest()[:8]
+    s=re.sub(r'href="((?:\.\./)*|/)?css/site\.css(?:\?v=[0-9a-f]+)?"',lambda m:'href="'+(m[1] or '')+'css/site.css?v='+ver+'"',s)
     return s.replace('</head>',f'<link rel="stylesheet" href="{css}">\n</head>',1).replace('</body>',scripts+'\n</body>',1)
 
 def main_replace(s,body):
