@@ -412,6 +412,25 @@ body.q-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* 학년별 과외 드롭다운 (2026-12-30: 초등·중등·고등 메뉴 합침) */
+.gnb__dd { position: relative; display: flex; }
+.gnb__dd-btn { padding: 8px 11px; border: 0; background: none; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; }
+.gnb__dd-btn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+.gnb__dd-btn:hover { background: var(--paper); color: var(--navy); }
+.gnb__dd-menu { display: none; position: absolute; top: 100%; left: 0; min-width: 150px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 28px rgba(16,36,58,.12); flex-direction: column; z-index: 60; }
+.gnb__dd:hover .gnb__dd-menu, .gnb__dd:focus-within .gnb__dd-menu { display: flex; }
+.gnb .gnb__dd-menu a { white-space: nowrap; }
+@media (max-width: 1080px) { .gnb__dd-btn { padding: 8px 8px; font-size: 14px; } }
+@media (max-width: 900px) {
+  .gnb__dd { flex-direction: column; }
+  .gnb__dd-btn { padding: 14px 4px 6px; font-size: 13px; color: var(--muted, #6b7785); text-align: left; cursor: default; }
+  .gnb__dd-btn::after { display: none; }
+  .gnb__dd-btn:hover { background: none; color: var(--muted, #6b7785); }
+  .gnb__dd-menu { display: flex; position: static; min-width: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .gnb .gnb__dd-menu a { padding-left: 14px; }
+}
+
 @media print {
   .site-head, .quickbar, .chat-fab, .q-fab, .q-modal, .site-foot, .page__aside, .cta-box { display: none; }
 }
