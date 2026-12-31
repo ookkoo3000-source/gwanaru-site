@@ -121,7 +121,10 @@ def check_page(page_id, s, spec, out_root):
     if p["kind"] == "school" and '"@type": "School"' not in s:
         issues.append("School 구조화 데이터")
     low = s.lower()
-    hits = [w for w in C.FORBIDDEN if w.lower() in low] + [w for w in C.CLAIM_FORBIDDEN if w in body]
+    claim_body = body
+    for term in getattr(C, "CLAIM_TERM_OK", ()):
+        claim_body = claim_body.replace(term, "")
+    hits = [w for w in C.FORBIDDEN if w.lower() in low] + [w for w in C.CLAIM_FORBIDDEN if w in claim_body]
     if hits:
         issues.append(f"금지 문구 {hits}")
     # 출처: 나이스 + 날짜가 r-note에 있어야 함(학교·동 페이지)
