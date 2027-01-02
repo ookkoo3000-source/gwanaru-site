@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT / "data")); import content as D  # noqa
 
 SKIP_DIRS = {".git", "audit", "data", "posts", "templates", "tools", "__pycache__", ".github", "build_v13"}
-files = [p for p in ROOT.rglob("*.html") if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS)]
+files = [p for p in ROOT.rglob("*.html") if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS) and "<!-- gwanaru-redirect -->" not in p.read_text(encoding="utf-8")[:80]]
 problems, titles, descs = [], {}, {}
 def rel_url(p):
     r = p.relative_to(ROOT).as_posix()

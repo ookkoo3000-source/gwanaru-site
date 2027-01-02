@@ -3818,6 +3818,22 @@ def build_feeds(posts):
     write("robots.txt", f"User-agent: *\nAllow: /\nUser-agent: Yeti\nAllow: /\n\nSitemap: {D.SITE_URL}/sitemap.xml\n")
     LASTMOD_FILE.write_text(json.dumps(LASTMOD, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
 
+def build_redirects():
+    """data/redirects.json 의 옛 주소에 새 주소로 즉시 이동하는 페이지를 만든다(GitHub Pages는 서버 리다이렉트 불가). 사이트맵 제외."""
+    f = ROOT / "data" / "redirects.json"
+    if not f.exists():
+        return 0
+    n = 0
+    for old, new in json.loads(f.read_text(encoding="utf-8"))["map"].items():
+        if not (OUT / new / "index.html").exists() or (OUT / old / "index.html").exists():
+            continue
+        url = f"{D.SITE_URL}/{urllib.parse.quote(new, safe='/-_.')}"
+        write(old + "index.html", f'<!doctype html>\n<!-- gwanaru-redirect -->\n<html lang="ko"><head><meta charset="utf-8"><title>주소가 바뀌었습니다 | {D.SITE_NAME}</title>'
+              f'<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}"><script>location.replace("{url}")</script></head>'
+              f'<body><p>이 페이지는 <a href="{url}">새 주소</a>로 옮겼습니다.</p></body></html>\n')
+        n += 1
+    return n
+
 if __name__ == "__main__":
     posts = load_posts()
     build_index(posts)
@@ -3831,5 +3847,7 @@ if __name__ == "__main__":
     from v13.release import apply as apply_v13
     apply_v13(globals())
     build_feeds(posts)
+    n_red = build_redirects()
+    print(f"옛 주소 이동 페이지 {n_red}개")
     sys.stdout.reconfigure(encoding="utf-8")
     print(f"완료: 페이지 {len(pages)}개 (블로그 글 {len(posts)}개) → {OUT}")
